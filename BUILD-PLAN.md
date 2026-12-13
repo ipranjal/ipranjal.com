@@ -67,7 +67,7 @@ ipranjal-website/
 - **Done when:** `grep -ri "kit\.com\|topmate\|gumroad\|razorpay\|/guide\|/kit\|individuals\|newsletter\|insight" src public` returns nothing relevant, and the site builds.
 
 ## Phase 2: Data model
-- [ ] Add a **`work`** collection in `src/content.config.ts`:
+- [x] Add a **`work`** collection in `src/content.config.ts`:
   ```ts
   work: glob('**/*.md', base './src/content/work'), schema:
     title, slug?, oneLiner, category: enum(['AI','Fintech','Social','Foodtech','HealthTech','Enterprise','Platforms']),
@@ -78,9 +78,9 @@ ipranjal-website/
     quote?: {text, name, role}, hero?: {image: image(), alt, device: enum(['laptop','phone'])},
     gallery: {image: image(), alt, device}[] = [], status?: string, draft: boolean = false
   ```
-- [ ] Create `src/content/work/`: `taskflo.md`, `travelbaba.md`, `2xcrypto.md`, `bakbak.md`, `ordercoro.md` (featured, `hasPage: true`, order 1–5 in that order) + `umotif.md`, `insurance-ai-workflows.md`, `insurance-document-extraction.md`, `corpusvision.md` (`featured: false`; `hasPage: false` until their content is confirmed). Fill only from content file §1–§3; omit `[CONFIRM]` values and log them.
-- [ ] Rewrite `src/data/site.ts` for v4: `site` (name, email, url, linkedin, github, scholar, taskflo, call), `navigation` (Work, Work with me, About, Notes), `stats` (4 proof tiles), `offers` (3), `steps` (4 "how it works" steps), `timelineShort` (home, 8 rows incl. PureSoftware and Happiest Minds), `timeline` (full, from `about.md`), `beliefs` (only if used), `faq` (5), `notFit` (3 chips), `doors` (2).
-- [ ] Add `src/lib/work.ts`: `featuredWork()`, `allWork()`, `workPages()`, sorted by `order`.
+- [x] Create `src/content/work/`: `taskflo.md`, `travelbaba.md`, `2xcrypto.md`, `bakbak.md`, `ordercoro.md` (featured, `hasPage: true`, order 1–5 in that order) + `umotif.md`, `insurance-ai-workflows.md`, `insurance-document-extraction.md`, `corpusvision.md` (`featured: false`; `hasPage: false` until their content is confirmed). Fill only from content file §1–§3; omit `[CONFIRM]` values and log them.
+- [x] Rewrite `src/data/site.ts` for v4: `site` (name, email, url, linkedin, github, scholar, taskflo, call), `navigation` (Work, Work with me, About, Notes), `stats` (4 proof tiles), `offers` (3), `steps` (4 "how it works" steps), `timelineShort` (home, 8 rows incl. PureSoftware and Happiest Minds), `timeline` (full, from `about.md`), `beliefs` (only if used), `faq` (5), `notFit` (3 chips), `doors` (2).
+- [x] Add `src/lib/work.ts`: `featuredWork()`, `allWork()`, `workPages()`, sorted by `order`.
 - **Done when:** the collection type-checks and every fact traces back to `docs/v4`.
 
 ## Phase 3: Layout & globals
