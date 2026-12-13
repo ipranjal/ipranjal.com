@@ -27,7 +27,7 @@
 - [ ] Create and verify Cal.com event **Free intro call**: 60 minutes, Google Meet, slug `intro` (`https://cal.com/ipranjal/intro`), with the four intake questions in `website-content-v4.md` §10. `/call/` currently redirects there, but the event URL returned 404 during finalisation.
 - [ ] After merge: submit sitemap in Google Search Console and Bing Webmaster Tools, enable IndexNow, run the Cloudflare Agent Readiness scan, and check AI answers monthly.
 - [ ] Run mobile Lighthouse. The allowed shell command was blocked by the environment allowlist; no Lighthouse scores are available. Do not treat this gate as passed.
-- [ ] Open the requested PR. Earlier GitHub GraphQL and REST attempts returned `must be a collaborator`; retry after pushing, otherwise a repository collaborator must create it.
+- [ ] Open the requested PR. The `v4` branch is pushed, but `gh pr create` returned `GraphQL: must be a collaborator (createPullRequest)`. A repository collaborator must open it from `v4` into `main` using the prepared summary and screenshots.
 
 ## Verification record
 

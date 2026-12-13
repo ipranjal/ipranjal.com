@@ -152,8 +152,8 @@ Copy and layout per `website-content-v4.md` (section numbers in brackets).
 
 ## Phase 10: Hand-off
 - [x] Update `docs/v4/OPEN-ITEMS.md` with unconfirmed claims/assets, note drafts, Cal.com setup, Lighthouse limitation and post-launch tasks.
-- [ ] Push final commits to branch `v4` only.
-- [ ] Open a PR titled "ipranjal.com v4: proof-of-work site", with a summary and screenshots in the description. **Do not merge.** If collaborator permissions still block creation, record the error and request a collaborator to open it.
+- [x] Push final commits to branch `v4` only; no changes pushed to `main`.
+- [ ] Open a PR titled "ipranjal.com v4: proof-of-work site", with a summary and screenshots in the description. **Do not merge.** `gh pr create` returned `GraphQL: must be a collaborator (createPullRequest)`; a repository collaborator must open it.
 
 ---
 
