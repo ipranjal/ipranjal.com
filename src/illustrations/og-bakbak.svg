@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="og-title">
+  <title id="og-title">BakBak architecture</title>
+  <rect width="1200" height="630" fill="#05060F"/>
+  <svg x="65.52" y="71.00" width="1068.95" height="488.00" viewBox="0 0 920 420" preserveAspectRatio="xMidYMid meet">
+    <title id="bakbak-architecture-title">BakBak's location-first network connects a nearby feed to civic issues, local shops and communities</title>
+  <g fill="none" stroke="#B6D9FC" stroke-width="2">
+    <rect x="32" y="164" width="132" height="76" rx="8"/>
+    <rect x="210" y="164" width="148" height="76" rx="8"/>
+    <rect x="408" y="164" width="156" height="76" rx="8"/>
+    <rect x="620" y="82" width="244" height="52" rx="8"/>
+    <rect x="620" y="176" width="244" height="52" rx="8"/>
+    <rect x="620" y="270" width="244" height="52" rx="8"/>
+    <path d="M164 202h46M358 202h50M564 202h30v-94h26M594 202h26M594 202v94h26"/>
+  </g>
+  <g fill="none" stroke="#663AF3" stroke-width="3">
+    <path d="M164 202h46M358 202h50M564 202h30v-94h26M594 202h26M594 202v94h26"/>
+  </g>
+  <g fill="#D8ECF8" font-family="IBM Plex Mono, monospace" font-size="14" text-anchor="middle">
+    <text x="98" y="196">LOCATION</text><text x="98" y="218">Signal</text>
+    <text x="284" y="196">GEO INDEX</text><text x="284" y="218">Nearby</text>
+    <text x="486" y="196">NEARBY FEED</text><text x="742" y="114">MUDDA · CIVIC ISSUES</text>
+    <text x="742" y="208">DUKAAN · LOCAL SHOPS</text>
+    <text x="742" y="302">COMMUNITIES</text>
+  </g>
+  <g fill="#A48BFF" font-family="IBM Plex Mono, monospace" font-size="13" text-anchor="middle">
+    <text x="468" y="366">TRANSLATION · 8 LANGUAGES</text>
+  </g>
+  </svg>
+</svg>

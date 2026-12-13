@@ -14,6 +14,7 @@ const { Content } = await render(entry);
 <Layout
   title={entry.data.seo_title ?? `${entry.data.title} | Pranjal Pandey`}
   description={entry.data.description}
+  markdownHref={`/notes/${entry.id}.md`}
   article={{ headline: entry.data.title, tags: entry.data.tags, published: entry.data.published, updated: entry.data.updated }}
 >
   <article class="wrap essay">

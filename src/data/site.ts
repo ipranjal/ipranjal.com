@@ -71,6 +71,30 @@ export const timeline = [
   { date: 'Jun 2026–present', role: 'Partner Consultant', organisation: 'Happiest Minds Technologies', detail: 'US insurance brokerage work; the client stays anonymised.' },
 ];
 
+export const aboutIntro = [
+  "I built my first social network at 15. I founded a company at 19 and shipped apps for other businesses for four years. Then I was a CTO, then a systems architect at PureSoftware, building enterprise platforms and early AI integrations. Now I'm a Partner Consultant at Happiest Minds and founder of Taskflo AI.",
+  "Since 2023 I've been at IIT Jodhpur doing an M.Tech + PhD in AI and Multi-Agent Systems: how many agents share resources fairly. It turned out to be the same question I work on every day, which is how to make AI agents do real work safely.",
+];
+
+export const agentFacts = [
+  { value: 'India (IST)', label: 'Based in' },
+  { value: 'Global', label: 'Works with teams' },
+  { value: 'Free · 60 min', label: 'Intro call' },
+];
+
+export const intakeQuestions = [
+  'What are you building or fixing?',
+  'Company needing a build / founder / investor',
+  'When do you want to start?',
+  'Link (optional)',
+];
+
+export const agentSummary = 'He designs and builds AI systems that ship: agent workflows, AI products and the platforms underneath them. He is founder of Taskflo AI and a Partner Consultant at Happiest Minds.';
+
+export const agentBoundaries = 'No public prices. Scope work on a free one-hour call. Taskflo AI is in development and has no customers yet. Featured work is a selection of projects, not a complete list.';
+
+export const agentBookingNote = 'An agent can prepare the answers, but the human completes booking on Cal.com.';
+
 export const method = [
   { name: 'Diagnose', title: 'Find the real blocker' },
   { name: 'Decide', title: 'Make the trade-off explicit' },

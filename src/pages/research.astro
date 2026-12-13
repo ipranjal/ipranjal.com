@@ -8,7 +8,7 @@ const rendered = await Promise.all(papers.map(async paper => ({ paper, ...await 
 const dateFormat = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 const years = [...new Set(papers.map(paper => paper.data.published.getUTCFullYear()))].sort();
 ---
-<Layout title="Research | Pranjal Pandey" description="My research at IIT Jodhpur is in AI and Multi-Agent Systems: fair allocation among many agents. Papers in plain language.">
+<Layout title="Research | Pranjal Pandey" description="My research at IIT Jodhpur is in AI and Multi-Agent Systems: fair allocation among many agents. Papers in plain language." markdownHref="/research.md">
   <div class="wrap section-frame">
     <header class="page-heading research-heading">
       <div class="page-heading-copy">

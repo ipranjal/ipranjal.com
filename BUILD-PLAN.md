@@ -129,13 +129,13 @@ Copy and layout per `website-content-v4.md` (section numbers in brackets).
 - **Done when:** every page in content file §0–§9 exists with its visuals, and word budgets are met (add a test, phase 9).
 
 ## Phase 7: SEO & agent layer [§9]
-- [ ] `sitemap.xml.ts`: `/`, `/work/`, every `/work/<slug>/`, `/work-with-me/`, `/about/`, `/notes/`, every note, `/research/`, `/agents/`, `/privacy/`, each with `<lastmod>`. Exclude redirects and 404.
-- [ ] `public/robots.txt`: `User-agent: *` `Allow: /`, plus explicit `Allow: /` groups for GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-User, Claude-SearchBot, PerplexityBot, Google-Extended, Applebot-Extended; `Content-Signal: search=yes, ai-input=yes, ai-train=yes`; `Sitemap: https://ipranjal.com/sitemap.xml`.
-- [ ] `src/lib/agent-text.ts`: one function per page type that turns collection data plus `site.ts` into clean Markdown (shared by the mirrors and llms files, so nothing drifts).
-- [ ] Markdown mirrors as static endpoints: `/index.md`, `/work.md`, `/work/<slug>.md`, `/work-with-me.md`, `/about.md`, `/agents.md`, `/notes/<slug>.md`, `/research.md`. Content-Type `text/markdown; charset=utf-8`.
-- [ ] `/llms.txt` (llmstxt.org format: `# Pranjal Pandey`, `> summary`, sections: About, Work (links to .md mirrors), Work with me, Contact & booking, Optional: notes, research) and `/llms-full.txt` (all mirrors concatenated).
-- [ ] OG images: per case study, generate 1200×630 from the hero screenshot (or the architecture SVG) with `getImage`; pass it to the Layout. Home/About use the portrait.
-- [ ] RSS: `/rss.xml` points to `/notes/` URLs.
+- [x] `sitemap.xml.ts`: `/`, `/work/`, every `/work/<slug>/`, `/work-with-me/`, `/about/`, `/notes/`, every note, `/research/`, `/agents/`, `/privacy/`, each with `<lastmod>`. Exclude redirects and 404.
+- [x] `public/robots.txt`: `User-agent: *` `Allow: /`, plus explicit `Allow: /` groups for GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-User, Claude-SearchBot, PerplexityBot, Google-Extended, Applebot-Extended; `Content-Signal: search=yes, ai-input=yes, ai-train=yes`; `Sitemap: https://ipranjal.com/sitemap.xml`.
+- [x] `src/lib/agent-text.ts`: one function per page type that turns collection data plus `site.ts` into clean Markdown (shared by the mirrors and llms files, so nothing drifts).
+- [x] Markdown mirrors as static endpoints: `/index.md`, `/work.md`, `/work/<slug>.md`, `/work-with-me.md`, `/about.md`, `/agents.md`, `/notes/<slug>.md`, `/research.md`. Content-Type `text/markdown; charset=utf-8`.
+- [x] `/llms.txt` (llmstxt.org format: `# Pranjal Pandey`, `> summary`, sections: About, Work (links to .md mirrors), Work with me, Contact & booking, Optional: notes, research) and `/llms-full.txt` (all mirrors concatenated).
+- [x] OG images: per case study, generate 1200×630 from the hero screenshot (or the architecture SVG) with `getImage`; pass it to the Layout. Home/About use the portrait.
+- [x] RSS: `/rss.xml` points to `/notes/` URLs.
 - **Done when:** `dist/` contains robots.txt, sitemap.xml, llms.txt, llms-full.txt and all `.md` mirrors, and each HTML page's `alternate` link resolves.
 
 ## Phase 8: Analytics

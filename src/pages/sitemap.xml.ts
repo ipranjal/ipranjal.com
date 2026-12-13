@@ -1,9 +1,27 @@
 import type { APIRoute } from 'astro';
 import { publishedWriting } from '../lib/writing';
+import { workPages } from '../lib/work';
 import { site } from '../data/site';
 
 export const GET: APIRoute = async () => {
-  const entries = await publishedWriting();
-  const routes = ['/', '/work/', '/writing/', '/about/', '/research/', '/privacy/', ...entries.map(entry => `/writing/${entry.id}/`)];
-  return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map(route => `<url><loc>${site.url}${route}</loc></url>`).join('')}</urlset>`, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });
+  const [writing, projects] = await Promise.all([publishedWriting(), workPages()]);
+  const buildDate = new Date().toISOString().slice(0, 10);
+  const routes = [
+    ...['/', '/work/', '/work-with-me/', '/about/', '/notes/', '/research/', '/agents/', '/privacy/']
+      .map(path => ({ path, lastmod: buildDate })),
+    ...projects.map(project => ({
+      path: `/work/${project.data.slug ?? project.id}/`,
+      lastmod: buildDate,
+    })),
+    ...writing.map(entry => ({
+      path: `/notes/${entry.id}/`,
+      lastmod: (entry.data.updated ?? entry.data.published).toISOString().slice(0, 10),
+    })),
+  ];
+  const urls = routes.map(({ path, lastmod }) =>
+    `<url><loc>${site.url}${path}</loc><lastmod>${lastmod}</lastmod></url>`
+  ).join('');
+  return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`, {
+    headers: { 'Content-Type': 'application/xml; charset=utf-8' },
+  });
 };

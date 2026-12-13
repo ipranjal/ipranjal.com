@@ -10,6 +10,11 @@ import StatTiles from '../../components/StatTiles.astro';
 import WorkCard from '../../components/WorkCard.astro';
 import { site } from '../../data/site';
 import { workPages } from '../../lib/work';
+import taskfloOgImage from '../../illustrations/og-taskflo.svg';
+import travelbabaOgImage from '../../illustrations/og-travelbaba.svg';
+import twoXCryptoOgImage from '../../illustrations/og-2xcrypto.svg';
+import bakbakOgImage from '../../illustrations/og-bakbak.svg';
+import ordercoroOgImage from '../../illustrations/og-ordercoro.svg';
 
 export async function getStaticPaths() {
   return (await workPages()).map(entry => ({
@@ -21,6 +26,22 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const project = entry.data;
 const pages = await workPages();
+const ogArchitectureImage = Object.entries({
+  'arch-taskflo.svg': taskfloOgImage,
+  'arch-travelbaba.svg': travelbabaOgImage,
+  'arch-2xcrypto.svg': twoXCryptoOgImage,
+  'arch-bakbak.svg': bakbakOgImage,
+  'arch-ordercoro.svg': ordercoroOgImage,
+}).find(([filename]) => filename === project.architecture.illustration)?.[1];
+if (!ogArchitectureImage) throw new Error(`Unknown case-study architecture image: ${project.architecture.illustration}`);
+const ogImage = await getImage({
+  src: project.hero?.image ?? ogArchitectureImage,
+  width: 1200,
+  height: 630,
+  fit: 'cover',
+  format: 'jpeg',
+  quality: 80,
+});
 const currentIndex = pages.findIndex(page => page.id === entry.id);
 const nextProject = pages[(currentIndex + 1) % pages.length];
 const facts = [
@@ -60,6 +81,9 @@ const breadcrumbs = {
 <Layout
   title={`${project.title} | Pranjal Pandey`}
   description={project.oneLiner}
+  markdownHref={`/work/${project.slug ?? entry.id}.md`}
+  ogImage={ogImage.src}
+  ogImageAlt={project.hero?.alt ?? project.architecture.alt}
   structuredData={[creativeWork, breadcrumbs]}
 >
   <article class="wrap section-frame case-study">

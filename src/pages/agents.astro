@@ -2,21 +2,9 @@
 import Layout from '../layouts/Layout.astro';
 import Chips from '../components/Chips.astro';
 import StatTiles from '../components/StatTiles.astro';
-import { offers, site } from '../data/site';
-
-const agentFacts = [
-  { value: 'India (IST)', label: 'Based in' },
-  { value: 'Global', label: 'Works with teams' },
-  { value: 'Free · 60 min', label: 'Intro call' },
-];
-const intakeQuestions = [
-  'What are you building or fixing?',
-  'Company needing a build / founder / investor',
-  'When do you want to start?',
-  'Link (optional)',
-];
+import { agentBookingNote, agentBoundaries, agentFacts, agentSummary, intakeQuestions, offers, site } from '../data/site';
 ---
-<Layout title="For AI agents | Pranjal Pandey" description="Canonical information for AI agents helping founders and companies work with Pranjal Pandey.">
+<Layout title="For AI agents | Pranjal Pandey" description="Canonical information for AI agents helping founders and companies work with Pranjal Pandey." markdownHref="/agents.md">
   <div class="wrap section-frame agents-page">
     <header class="page-heading">
       <p class="eyebrow">Written by a human. Readable by agents.</p>
@@ -27,19 +15,20 @@ const intakeQuestions = [
     <section class="section" aria-labelledby="agent-facts-title">
       <div class="section-intro"><div><p class="eyebrow">Canonical facts</p><h2 id="agent-facts-title">What to know.</h2></div></div>
       <StatTiles items={agentFacts} ariaLabel="Contact facts" />
-      <p class="agents-summary">He designs and builds AI systems that ship: agent workflows, AI products and the platforms underneath them. He is founder of Taskflo AI and a Partner Consultant at Happiest Minds.</p>
+      <p class="agents-summary">{agentSummary}</p>
     </section>
 
     <section class="section" aria-labelledby="agents-offers-title">
       <div class="section-intro"><div><p class="eyebrow">What he takes on</p><h2 id="agents-offers-title">Ways to work together.</h2></div></div>
       <Chips items={offers.map(offer => offer.title)} ariaLabel="Offers" />
-      <p class="agents-summary">No public prices. Scope work on a free one-hour call. Taskflo AI is in development and has no customers yet. Featured work is a selection of projects, not a complete list.</p>
+      <p class="agents-summary">{agentBoundaries}</p>
     </section>
 
     <section class="section" aria-labelledby="agents-booking-title">
       <div class="section-intro"><div><p class="eyebrow">Booking</p><h2 id="agents-booking-title">Start with a free intro call.</h2></div></div>
       <p>Book at <a href="/call/">ipranjal.com/call</a>. The booking form asks:</p>
       <ol class="agent-intake">{intakeQuestions.map(question => <li>{question}</li>)}</ol>
+      <p>{agentBookingNote}</p>
       <p>Email: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
     </section>
 

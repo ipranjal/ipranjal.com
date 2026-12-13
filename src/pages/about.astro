@@ -2,9 +2,9 @@
 import Layout from '../layouts/Layout.astro';
 import Portrait from '../components/Portrait.astro';
 import Timeline from '../components/Timeline.astro';
-import { site, timeline } from '../data/site';
+import { aboutIntro, site, timeline } from '../data/site';
 ---
-<Layout title="About Pranjal Pandey" description="Building things since 15: from Gleron+ and Corpusvision to enterprise platforms, Taskflo AI and AI and Multi-Agent Systems research at IIT Jodhpur.">
+<Layout title="About Pranjal Pandey" description="Building things since 15: from Gleron+ and Corpusvision to enterprise platforms, Taskflo AI and AI and Multi-Agent Systems research at IIT Jodhpur." markdownHref="/about.md">
   <div class="wrap section-frame">
     <header class="page-heading">
       <p class="eyebrow">The person behind the work</p>
@@ -12,8 +12,7 @@ import { site, timeline } from '../data/site';
     </header>
     <section class="about-intro" aria-label="About Pranjal Pandey">
       <div>
-        <p>I built my first social network at 15. I founded a company at 19 and shipped apps for other businesses for four years. Then I was a CTO, then a systems architect at PureSoftware, building enterprise platforms and early AI integrations. Now I'm a Partner Consultant at Happiest Minds and founder of Taskflo AI.</p>
-        <p>Since 2023 I've been at IIT Jodhpur doing an M.Tech + PhD in AI and Multi-Agent Systems: how many agents share resources fairly. It turned out to be the same question I work on every day, which is how to make AI agents do real work safely.</p>
+        {aboutIntro.map(paragraph => <p>{paragraph}</p>)}
         <ul class="chips about-links" aria-label="More about Pranjal">
           <li><a href={site.linkedin}>LinkedIn</a></li>
           <li><a href={site.github}>GitHub</a></li>
