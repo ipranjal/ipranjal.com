@@ -54,16 +54,16 @@ ipranjal-website/
 - **Done when:** `pnpm dev` runs and `pnpm run check` passes (some pages may still be v3).
 
 ## Phase 1: Remove v3
-- [ ] Delete pages: `business`, `individuals`, `guide`, `guides`, `kit`, `thanks`, `welcome`, `links`, `press` (`src/pages/*.astro`).
-- [ ] `[shortlink].astro`: keep **only** `/call/` → `site.call`. Remove `/session`, `/strategy`, `/career`, `/playbook`, `/newsletter`.
-- [ ] Delete components: `Signup.astro`, `TaskScorer.astro`. Delete `src/data/guides.ts`, `scripts/package-guides.mjs`, `public/files/` (PDFs, zip), `assets/social-business.svg`, `assets/social-individuals.svg`, `assets/social-kit.svg`.
-- [ ] Delete illustrations that are only used by removed pages (`choose-individual`, `guide-personal`, `guide-business` and any other unreferenced ones). Check with `grep` before deleting.
-- [ ] `site.ts`: remove `strategy`, `career`, `sessions`, `kitAction`, `kitUid`, `kitHosted`. Set `call` to the new Cal.com event URL: **`https://cal.com/ipranjal/intro`** (log in OPEN-ITEMS that Pranjal must create this 60-min event; the old `ai-pilot` URL is v3).
-- [ ] `Analytics.astro`: remove the LinkedIn Insight Tag, the `/thanks` and `/welcome` page events, `download_guide`, `strategy_session_click`, `career_session_click`. Keep GA4 `G-TYBVMJLK06` and the opt-out. Events are added in phase 8.
-- [ ] `Layout.astro`: remove the Signup, audience, `hasSignup`, `campaign` and social-card props and their imports.
-- [ ] Writing collection schema: remove the `audience` field and drop it from the 3 essays' frontmatter.
-- [ ] Delete v3 tests: `latest-critique`, `final-critique`, `critique-v4`, `audiences`, `document-layout` (rewrite `site.test.mjs` and `analytics.test.mjs` in phase 9).
-- [ ] `privacy.astro`: remove Kit, newsletter and LinkedIn sections; keep GA4, the opt-out, Cal.com and email.
+- [x] Delete pages: `business`, `individuals`, `guide`, `guides`, `kit`, `thanks`, `welcome`, `links`, `press` (`src/pages/*.astro`).
+- [x] `[shortlink].astro`: keep **only** `/call/` → `site.call`. Remove `/session`, `/strategy`, `/career`, `/playbook`, `/newsletter`.
+- [x] Delete components: `Signup.astro`, `TaskScorer.astro`. Delete `src/data/guides.ts`, `scripts/package-guides.mjs`, `public/files/` (PDFs, zip), `assets/social-business.svg`, `assets/social-individuals.svg`, `assets/social-kit.svg`.
+- [x] Delete illustrations that are only used by removed pages (`choose-individual`, `guide-personal`, `guide-business` and any other unreferenced ones). Check with `grep` before deleting.
+- [x] `site.ts`: remove `strategy`, `career`, `sessions`, `kitAction`, `kitUid`, `kitHosted`. Set `call` to the new Cal.com event URL: **`https://cal.com/ipranjal/intro`** (log in OPEN-ITEMS that Pranjal must create this 60-min event; the old `ai-pilot` URL is v3).
+- [x] `Analytics.astro`: remove the LinkedIn Insight Tag, the `/thanks` and `/welcome` page events, `download_guide`, `strategy_session_click`, `career_session_click`. Keep GA4 `G-TYBVMJLK06` and the opt-out. Events are added in phase 8.
+- [x] `Layout.astro`: remove the Signup, audience, `hasSignup`, `campaign` and social-card props and their imports.
+- [x] Writing collection schema: remove the `audience` field and drop it from the 3 essays' frontmatter.
+- [x] Delete v3 tests: `latest-critique`, `final-critique`, `critique-v4`, `audiences`, `document-layout` (rewrite `site.test.mjs` and `analytics.test.mjs` in phase 9).
+- [x] `privacy.astro`: remove Kit, newsletter and LinkedIn sections; keep GA4, the opt-out, Cal.com and email.
 - **Done when:** `grep -ri "kit\.com\|topmate\|gumroad\|razorpay\|/guide\|/kit\|individuals\|newsletter\|insight" src public` returns nothing relevant, and the site builds.
 
 ## Phase 2: Data model

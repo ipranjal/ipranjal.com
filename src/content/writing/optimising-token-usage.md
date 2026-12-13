@@ -7,7 +7,6 @@ card_description: "Cut your AI bill with leaner context, simpler code and a prac
 published: 2026-10-18
 draft: false
 author: Pranjal Pandey
-audience: business
 cover:
   image: ../../assets/writing/optimising-token-usage.png
   thumbnail: ../../assets/writing/optimising-token-usage-art.png

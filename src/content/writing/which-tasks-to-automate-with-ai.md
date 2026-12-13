@@ -7,7 +7,6 @@ card_description: "A practical framework, borrowed from the maths of fair divisi
 published: 2026-10-16
 draft: false
 author: Pranjal Pandey
-audience: business
 cover:
   image: ../../assets/writing/which-tasks-to-automate-with-ai.png
   thumbnail: ../../assets/writing/which-tasks-to-automate-with-ai-art.png
@@ -105,7 +104,7 @@ You don't need a PhD to use any of this. But someone does need to ask the questi
 
 "Who should do the work?" is as old as organisations themselves. AI just made it urgent again. Luckily, a small group of mathematicians has been thinking very hard about it for decades, mostly while talking about cake.
 
-If you've already picked a task but the workflow isn't sticking, read [why AI pilots fail](/writing/why-ai-pilots-fail/). For help applying the framework, see [how I work with teams](/business/).
+If you've already picked a task but the workflow isn't sticking, read [why AI pilots fail](/writing/why-ai-pilots-fail/). For help applying the framework, see [how I work with teams](/work-with-me/).
 
 ## FAQ
 

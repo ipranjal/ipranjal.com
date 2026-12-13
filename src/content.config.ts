@@ -12,7 +12,6 @@ const writing = defineCollection({
     card_description: z.string().min(1).optional(),
     author: z.literal('Pranjal Pandey').default('Pranjal Pandey'),
     tags: z.array(z.string().min(1)).default([]),
-    audience: z.enum(['business', 'individuals', 'research']).default('business'),
     cover: z.object({ image: image(), alt: z.string().min(1), thumbnail: image().optional() }).optional(),
     published: z.coerce.date(),
     updated: z.coerce.date().optional(),

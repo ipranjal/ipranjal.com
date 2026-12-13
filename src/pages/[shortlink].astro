@@ -3,13 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import { site } from '../data/site';
 export function getStaticPaths() {
   return [
-    { params: { shortlink: 'call' }, props: { target: site.call, label: 'Book your free company intro call', provider: 'Cal.com' } },
-    { params: { shortlink: 'session' }, props: { target: site.sessions, label: 'Choose your working session', provider: 'Topmate' } },
-    { params: { shortlink: 'strategy' }, props: { target: site.strategy, label: 'Book your AI strategy session', provider: 'Topmate' } },
-    { params: { shortlink: 'career' }, props: { target: site.career, label: 'Book your career & portfolio session', provider: 'Topmate' } },
-    { params: { shortlink: 'playbook' }, props: { target: '/guides/', label: 'Explore the guides', provider: 'the guides page' } },
-    { params: { shortlink: 'newsletter' }, props: { target: '/writing/', label: 'Read about Practical AI', provider: 'the writing page' } },
-    { params: { shortlink: 'work' }, props: { target: '/business/', label: 'AI that works for your business', provider: 'the business page' } },
+    { params: { shortlink: 'call' }, props: { target: site.call, label: 'Book a free intro call', provider: 'Cal.com' } },
   ];
 }
 const { target, label, provider } = Astro.props;

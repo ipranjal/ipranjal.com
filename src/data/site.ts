@@ -6,13 +6,7 @@ export const site = {
   github: 'https://github.com/ipranjal',
   scholar: 'https://scholar.google.com/citations?user=nFk7jM8AAAAJ&hl=en',
   taskflo: 'https://taskflo.ai',
-  call: 'https://cal.com/ipranjal/ai-pilot',
-  strategy: 'https://topmate.io/itspranjal/2359698',
-  career: 'https://topmate.io/itspranjal/2359700',
-  sessions: 'https://topmate.io/itspranjal/',
-  kitAction: 'https://app.kit.com/forms/10053825/subscriptions',
-  kitUid: '1a8706f0e9',
-  kitHosted: 'https://pranjal-pandey.kit.com/9529f267b9',
+  call: 'https://cal.com/ipranjal/intro',
 };
 
 export const timeline = [

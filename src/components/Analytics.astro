@@ -26,64 +26,17 @@
       page_referrer: document.referrer ? new URL(document.referrer).origin + new URL(document.referrer).pathname : '',
       ...campaign,
     });
-    const pageEvents = {
-      '/thanks/': 'guide_signup_page_view',
-      '/welcome/': 'guide_confirmation_page_view',
-    };
-    const pageEvent = pageEvents[location.pathname];
-    if (pageEvent) gtag('event', pageEvent);
     document.addEventListener('click', event => {
       const link = event.target instanceof Element ? event.target.closest('a') : null;
       if (!link) return;
-      const guide = link.dataset.guide;
-      if (['business', 'personal', 'both'].includes(guide)) {
-        gtag('event', 'download_guide', { guide });
-      }
       if (['visit', 'workflow'].includes(link.dataset.taskflo)) {
         gtag('event', 'taskflo_click', { action: link.dataset.taskflo, location: link.dataset.taskfloLocation });
       }
-      const destination = new URL(link.href, location.origin);
-      if (destination.origin !== location.origin) return;
-      const bookingEvents = {
-        '/call/': 'intro_call_click',
-        '/strategy/': 'strategy_session_click',
-        '/career/': 'career_session_click',
-      };
-      const bookingEvent = bookingEvents[destination.pathname];
-      if (bookingEvent) gtag('event', bookingEvent);
     });
     const google = document.createElement('script');
     google.async = true;
     google.src = 'https://www.googletagmanager.com/gtag/js?id=G-TYBVMJLK06';
     document.head.append(google);
 
-    window._linkedin_partner_id = '10220252';
-    window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
-    window._linkedin_data_partner_ids.push(window._linkedin_partner_id);
-    window.lintrk = window.lintrk || function(a, b) { window.lintrk.q.push([a, b]); };
-    window.lintrk.q = window.lintrk.q || [];
-    const linkedin = document.createElement('script');
-    linkedin.async = true;
-    linkedin.src = 'https://snap.licdn.com/li.lms-analytics/insight.min.js';
-    document.head.append(linkedin);
-
-    window.fbq = window.fbq || function() {
-      if (window.fbq.callMethod) window.fbq.callMethod.apply(window.fbq, arguments);
-      else window.fbq.queue.push(arguments);
-    };
-    window._fbq = window.fbq;
-    window.fbq.push = window.fbq;
-    window.fbq.loaded = true;
-    window.fbq.version = '2.0';
-    window.fbq.queue = window.fbq.queue || [];
-    window.fbq('set', 'autoConfig', false, '1002800556174711');
-    window.fbq('init', '1002800556174711');
-    window.fbq('track', 'PageView');
-    if (location.pathname === '/thanks/') window.fbq('track', 'Lead');
-    if (location.pathname === '/welcome/') window.fbq('track', 'CompleteRegistration');
-    const meta = document.createElement('script');
-    meta.async = true;
-    meta.src = 'https://connect.facebook.net/en_US/fbevents.js';
-    document.head.append(meta);
   })();
 </script>

@@ -7,7 +7,6 @@ card_description: "It's rarely the model. Five reasons, and how to fix them."
 published: 2026-10-16
 draft: false
 author: Pranjal Pandey
-audience: business
 cover:
   image: ../../assets/writing/why-ai-pilots-fail.png
   thumbnail: ../../assets/writing/why-ai-pilots-fail-art.png
@@ -95,7 +94,7 @@ The companies getting real value from AI usually aren't the ones with the flashi
 
 Less exciting than a demo. Much more likely to still be alive in six months.
 
-For a complementary risk-management reference, see the [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework). For the task-design side, read [which tasks to automate with AI](/writing/which-tasks-to-automate-with-ai/), or explore [how I work with teams](/business/).
+For a complementary risk-management reference, see the [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework). For the task-design side, read [which tasks to automate with AI](/writing/which-tasks-to-automate-with-ai/), or explore [how I work with teams](/work-with-me/).
 
 ## FAQ
 
