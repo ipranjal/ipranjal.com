@@ -3,8 +3,17 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { featuredProjectHasHero, localTarget, verifyBuild } from '../scripts/verify-build.mjs';
 
-const workSlugs = ['taskflo', 'travelbaba', '2xcrypto', 'bakbak', 'ordercoro'];
+const workSlugs = [
+  'taskflo', 'travelbaba', '2xcrypto', 'bakbak', 'ordercoro',
+  'clinical-study-portal', 'insurance-ai-workflows', 'insurance-document-extraction', 'corpusvision',
+];
 const noteSlugs = ['optimising-token-usage', 'which-tasks-to-automate-with-ai', 'why-ai-pilots-fail'];
+const draftNoteSlugs = [
+  'document-intelligence-on-azure',
+  'running-ai-agents-inside-your-own-aws-account',
+  'the-same-agent-on-azure',
+  'agentic-workflows-that-pass-security-review',
+];
 
 async function output(path) {
   return readFile(`dist/${path}`, 'utf8');
@@ -51,12 +60,97 @@ test('build verifier requires hero frontmatter for featured projects', () => {
 });
 
 test('every work project declares a framed hero with the approved alt text', async () => {
-  const names = ['taskflo', 'travelbaba', '2xcrypto', 'bakbak', 'ordercoro', 'umotif', 'insurance-ai-workflows', 'insurance-document-extraction', 'corpusvision'];
+  const guide = await readFile('docs/v4/IMAGES.md', 'utf8');
+  const approvedAlts = new Map([...guide.matchAll(/^\| `([^`]+)` \| [^|]+ \| [^|]+ \| (.+) \|$/gm)]
+    .map(([, slug, alt]) => [slug, alt]));
+  const names = [
+    'taskflo', 'travelbaba', '2xcrypto', 'bakbak', 'ordercoro',
+    'clinical-study-portal', 'insurance-ai-workflows', 'insurance-document-extraction', 'corpusvision',
+  ];
   for (const name of names) {
     const source = await readFile(`src/content/work/${name}.md`, 'utf8');
     assert.match(source, /hero:\s*\n\s+image: \.\.\/\.\.\/assets\/work\/[^/]+\/hero\.png/);
     assert.match(source, /framed: true/);
-    assert.match(source, /alt: .+/);
+    const heroBlock = source.match(/^hero:\s*\n((?:\s+.*\n)*)/m)?.[1] ?? '';
+    const imageSlug = heroBlock.match(/image: \.\.\/\.\.\/assets\/work\/([^/]+)\/hero\.png/)?.[1];
+    const alt = heroBlock.match(/^\s+alt: "(.*)"$/m)?.[1]?.replace(/\\"/g, '"');
+    assert(imageSlug && approvedAlts.has(imageSlug), `Missing approved alt text in IMAGES.md: ${name}`);
+    assert.equal(alt, approvedAlts.get(imageSlug), `Hero alt differs from IMAGES.md: ${name}`);
+  }
+});
+
+test('all case studies have complete sections and captions, while new notes stay review-only', async () => {
+  const workIndex = await output('work/index.html');
+  assert.equal((workIndex.match(/work-card-large/g) ?? []).length, 5);
+  assert.equal((workIndex.match(/work-card-compact/g) ?? []).length, 4);
+
+  const home = await output('index.html');
+  assert.equal((home.match(/data-writing-card/g) ?? []).length, 3);
+  const homeCards = [...home.matchAll(/<article\b[^>]*data-work-card[\s\S]*?<\/article>/g)].map(([card]) => card);
+  assert.equal(homeCards.length, 5);
+  for (const [index, card] of homeCards.entries()) {
+    assert.equal(card.includes('fetchpriority="high"'), index === 0, `Unexpected priority image on home card ${index + 1}`);
+    assert.equal(card.includes('loading="eager"'), index === 0, `Unexpected eager image on home card ${index + 1}`);
+  }
+
+  for (const slug of workSlugs) {
+    const html = await output(`work/${slug}/index.html`);
+    for (const marker of ['overview-title', 'features-title', 'architecture-title', 'work-done-title', 'next-project-title']) {
+      assert(html.includes(`id="${marker}"`), `Missing ${marker} in ${slug}`);
+    }
+    assert.match(html, /<figcaption class="architecture-caption">[^<]+<\/figcaption>/, `Missing diagram caption in ${slug}`);
+  }
+  assert(!(await output('work/2xcrypto/index.html')).includes('https://2xcrypto.com'));
+
+  const archive = await output('notes/index.html');
+  const sitemap = await output('sitemap.xml');
+  const llms = await output('llms.txt');
+  for (const slug of [...noteSlugs, ...draftNoteSlugs]) {
+    const source = await readFile(`src/content/writing/${slug}.md`, 'utf8');
+    assert.match(source, /^topics:\s*\[/m, `Missing topics: ${slug}`);
+    assert.match(source, /^cloud:\s*(?:aws|azure|both|none)$/m, `Missing cloud: ${slug}`);
+    assert.match(source, /^problem:\s*.+$/m, `Missing problem: ${slug}`);
+    assert.match(source, /^diagram:\s*$/m, `Missing diagram: ${slug}`);
+    assert.match(source, /^cover:\s*$/m, `Missing banner: ${slug}`);
+  }
+  for (const slug of draftNoteSlugs) {
+    const source = await readFile(`src/content/writing/${slug}.md`, 'utf8');
+    const body = source.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '');
+    assert.match(source, /^draft:\s*true$/m, `Draft is not review-only: ${slug}`);
+    assert(!source.includes('\u2014'), `Em dash in draft note: ${slug}`);
+    assert(wordCount(body) >= 800 && wordCount(body) <= 1400, `${slug} has ${wordCount(body)} words`);
+    assert(!archive.includes(slug), `Draft note listed in archive: ${slug}`);
+    assert(!sitemap.includes(`/notes/${slug}/`), `Draft note in sitemap: ${slug}`);
+    assert(!llms.includes(`/notes/${slug}.md`), `Draft note in agent index: ${slug}`);
+    await assert.rejects(output(`notes/${slug}/index.html`), `Draft note was built: ${slug}`);
+  }
+});
+
+test('LinkedIn drafts cover every note with a diagram and alternating cloud focus', async () => {
+  const postSlugs = [
+    'document-intelligence-on-azure',
+    'running-ai-agents-inside-your-own-aws-account',
+    'the-same-agent-on-azure',
+    'agentic-workflows-that-pass-security-review',
+    'which-tasks-to-automate-with-ai',
+    'why-ai-pilots-fail',
+    'optimising-token-usage',
+  ];
+  const readme = await readFile('docs/v4/posts/README.md', 'utf8');
+  const cloudSequence = [...readme.matchAll(/^\| \d+ \| (Azure|AWS) \|/gm)].map(([, cloud]) => cloud);
+  assert.deepEqual(cloudSequence, ['Azure', 'AWS', 'Azure', 'AWS', 'Azure', 'AWS', 'Azure']);
+
+  for (const slug of postSlugs) {
+    const post = await readFile(`docs/v4/posts/${slug}.md`, 'utf8');
+    const copyBeforeImage = post.split('![', 1)[0];
+    const copyLines = copyBeforeImage.split(/\r?\n/).filter(line => line.trim() && !line.startsWith('#'));
+    const imagePath = post.match(/!\[[^\]]+\]\(([^)]+)\)/)?.[1];
+    assert(copyLines.length >= 6 && copyLines.length <= 9, `Unexpected post length: ${slug}`);
+    assert(imagePath, `Missing diagram image: ${slug}`);
+    await readFile(`docs/v4/posts/${imagePath}`, 'utf8');
+    assert(post.includes(`https://ipranjal.com/notes/${slug}/?utm_source=linkedin`), `Missing note link: ${slug}`);
+    assert(!post.includes('\u2014'), `Em dash in post: ${slug}`);
+    assert((post.match(/#/g) ?? []).length <= 3, `Too many hashtags: ${slug}`);
   }
 });
 
@@ -106,7 +200,7 @@ test('home, case studies, Work with me and About stay within copy budgets', asyn
     const html = await output(`work/${slug}/index.html`);
     const article = html.match(/<article class="wrap section-frame case-study">([\s\S]*?)<\/article>/)?.[1] ?? '';
     assert(article, `Missing case study article: ${slug}`);
-    assert(wordCount(article) <= 180, `${slug} copy exceeds 180 words: ${wordCount(article)}`);
+    assert(wordCount(article) <= 520, `${slug} copy exceeds 520 words: ${wordCount(article)}`);
   }
 
   let workWithMe = await output('work-with-me/index.html');
@@ -153,10 +247,14 @@ test('sitemap, robots, LLM files and RSS describe current public routes', async 
   for (const path of ['/index.md', '/work.md', '/work-with-me.md', '/about.md', '/research.md']) {
     assert(llms.includes(path), `Missing llms mirror link: ${path}`);
   }
+  for (const slug of workSlugs) assert(llms.includes(`/work/${slug}.md`), `Missing work in llms: ${slug}`);
+  for (const slug of noteSlugs) assert(llms.includes(`/notes/${slug}.md`), `Missing public note in llms: ${slug}`);
+  for (const slug of draftNoteSlugs) assert(!llms.includes(`/notes/${slug}.md`), `Draft note in llms: ${slug}`);
   const full = await output('llms-full.txt');
   assert(full.includes('# Pranjal Pandey'));
   assert(full.includes('# Work'));
   assert(full.includes('# For AI agents'));
+  for (const slug of workSlugs) assert(full.includes(`/work/${slug}.md`), `Missing work in llms-full: ${slug}`);
 
   const rss = await output('rss.xml');
   assert(rss.startsWith('<?xml version="1.0"'));

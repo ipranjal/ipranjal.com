@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 642" width="1120" height="642" role="img" aria-labelledby="t d">
+<title id="t">AI agent runtime inside Azure architecture</title>
+<desc id="d">A reference runtime uses Microsoft Entra identity, private networking, explicit orchestration and human approval, with Azure Monitor and application audit records supporting investigation.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6E809E"/></marker>
+<marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8B6CFF"/></marker>
+<pattern id="g" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#B6D9FC" stroke-opacity=".05"/></pattern>
+</defs>
+<rect width="1120" height="642" fill="url(#g)"/>
+<g font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace">
+<rect x="28" y="28" width="1064" height="88" rx="10" fill="#0A101D" stroke="#B6D9FC" stroke-opacity=".08"/>
+<text x="44" y="76.0" fill="#9DA7BA" font-size="10.5" letter-spacing="1.4">REQUEST</text>
+<rect x="28" y="162" width="1064" height="120" rx="10" fill="#0A101D" stroke="#B6D9FC" stroke-opacity=".08"/>
+<text x="44" y="226.0" fill="#9DA7BA" font-size="10.5" letter-spacing="1.4">IDENTITY</text>
+<rect x="28" y="328" width="1064" height="106" rx="10" fill="#0A101D" stroke="#B6D9FC" stroke-opacity=".08"/>
+<text x="44" y="385.0" fill="#9DA7BA" font-size="10.5" letter-spacing="1.4">RUNTIME</text>
+<rect x="28" y="480" width="1064" height="106" rx="10" fill="#0A101D" stroke="#B6D9FC" stroke-opacity=".08"/>
+<text x="44" y="537.0" fill="#9DA7BA" font-size="10.5" letter-spacing="1.4">EVIDENCE</text>
+<rect x="172.0" y="158.0" width="912.0" height="418.0" rx="10" fill="none" stroke="#B6D9FC" stroke-opacity=".45" stroke-dasharray="5 5"/>
+<text x="1072.0" y="174.0" text-anchor="end" fill="#B6D9FC" fill-opacity=".85" font-size="10" letter-spacing="1.3">CUSTOMER AZURE TENANT</text>
+<path d="M280.0 94.0V182.0" fill="none" stroke="#8B6CFF" stroke-width="2" marker-end="url(#h)"/>
+<path d="M280.0 260.0V348.0" fill="none" stroke="#8B6CFF" stroke-width="2" marker-end="url(#h)"/>
+<path d="M374.0 381.0H416.0" fill="none" stroke="#8B6CFF" stroke-width="2" marker-end="url(#h)"/>
+<path d="M606.0 381.0H648.0" fill="none" stroke="#6E809E" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M838.0 381.0H880.0" fill="none" stroke="#6E809E" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M976.0 403.0V500.0" fill="none" stroke="#6E809E" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M512.0 359.0V306.0H744.0V255.0" fill="none" stroke="#6E809E" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M280.0 412.0V457.0H512.0V500.0" fill="none" stroke="#6E809E" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="186.0" y="50.0" width="188.0" height="44" rx="8" fill="#0E1526" stroke="#B6D9FC" stroke-opacity=".55" stroke-width="1.2"/>
+<text x="280.0" y="75.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">APPLICATION REQUEST</text>
+<rect x="186.0" y="184.0" width="188.0" height="76" rx="8" fill="#0E1526" stroke="#8B6CFF" stroke-opacity="1" stroke-width="1.6"/>
+<text x="280.0" y="209.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">ENTRA IDENTITY</text>
+<text x="280.0" y="227.0" text-anchor="middle" fill="#9DA7BA" font-size="11">managed identity or agent</text>
+<text x="280.0" y="241.0" text-anchor="middle" fill="#9DA7BA" font-size="11">identity</text>
+<rect x="650.0" y="191.0" width="188.0" height="62" rx="8" fill="#0E1526" stroke="#B6D9FC" stroke-opacity=".55" stroke-width="1.2"/>
+<text x="744.0" y="216.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">PRIVATE LINK</text>
+<text x="744.0" y="234.0" text-anchor="middle" fill="#9DA7BA" font-size="11">private resource access</text>
+<rect x="186.0" y="350.0" width="188.0" height="62" rx="8" fill="#0E1526" stroke="#8B6CFF" stroke-opacity="1" stroke-width="1.6"/>
+<text x="280.0" y="375.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">DURABLE FUNCTIONS</text>
+<text x="280.0" y="393.0" text-anchor="middle" fill="#9DA7BA" font-size="11">orchestration and waits</text>
+<rect x="418.0" y="359.0" width="188.0" height="44" rx="8" fill="#0E1526" stroke="#8B6CFF" stroke-opacity="1" stroke-width="1.6"/>
+<text x="512.0" y="384.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">FOUNDRY AGENT SERVICE</text>
+<rect x="650.0" y="359.0" width="188.0" height="44" rx="8" fill="#0E1526" stroke="#B6D9FC" stroke-opacity=".55" stroke-width="1.2"/>
+<text x="744.0" y="384.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">AZURE OPENAI MODEL</text>
+<rect x="882.0" y="359.0" width="188.0" height="44" rx="8" fill="#0E1526" stroke="#B6D9FC" stroke-opacity=".55" stroke-width="1.2"/>
+<text x="976.0" y="384.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">HUMAN APPROVAL</text>
+<rect x="418.0" y="502.0" width="188.0" height="62" rx="8" fill="#0E1526" stroke="#B6D9FC" stroke-opacity=".55" stroke-width="1.2"/>
+<text x="512.0" y="527.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">AZURE MONITOR</text>
+<text x="512.0" y="545.0" text-anchor="middle" fill="#9DA7BA" font-size="11">telemetry</text>
+<rect x="882.0" y="502.0" width="188.0" height="62" rx="8" fill="#0E1526" stroke="#B6D9FC" stroke-opacity=".55" stroke-width="1.2"/>
+<text x="976.0" y="527.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">APPLICATION AUDIT</text>
+<text x="976.0" y="545.0" text-anchor="middle" fill="#9DA7BA" font-size="11">decision context</text>
+<path d="M28 612h26" stroke="#6E809E" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="64" y="616" fill="#9DA7BA" font-size="10.5">flow</text>
+<path d="M120 612h26" stroke="#8B6CFF" stroke-width="2" marker-end="url(#h)"/>
+<text x="156" y="616" fill="#9DA7BA" font-size="10.5">approved action path</text>
+<rect x="314.0" y="606" width="22" height="12" rx="3" fill="none" stroke="#B6D9FC" stroke-opacity=".45" stroke-dasharray="4 3"/>
+<text x="346.0" y="616" fill="#9DA7BA" font-size="10.5">boundary</text>
+</g></svg>
