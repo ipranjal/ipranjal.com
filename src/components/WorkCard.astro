@@ -7,23 +7,27 @@ interface Props {
   entry: CollectionEntry<'work'>;
   variant?: 'large' | 'compact';
   reverse?: boolean;
+  priority?: boolean;
 }
-const { entry, variant = 'compact', reverse = false } = Astro.props;
+const { entry, variant = 'compact', reverse = false, priority = false } = Astro.props;
 const project = entry.data;
 const href = `/work/${project.slug ?? entry.id}/`;
 const hero = project.hero;
-const device = hero?.device ?? (project.category === 'Social' || project.category === 'Foodtech' ? 'phone' : 'laptop');
+if (!hero) throw new Error(`Missing hero image for work card: ${project.title}`);
 ---
 <article
   class:list={['work-card', `work-card-${variant}`, { 'work-card-reverse': reverse }]}
   data-work-card
   data-category={project.category}
+  data-featured={project.featured ? 'true' : 'false'}
 >
   <DeviceFrame
-    image={hero?.image}
-    alt={hero?.alt ?? project.architecture.alt}
-    device={device}
-    illustration={project.architecture.illustration}
+    image={hero.image}
+    alt={hero.alt}
+    device={hero.device}
+    framed={hero.framed}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : undefined}
   />
   <div class="work-card-copy">
     <div class="work-card-heading">

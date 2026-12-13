@@ -12,7 +12,7 @@ interface Props {
 }
 const { entries, variant = 'vertical', ariaLabel = 'Timeline' } = Astro.props;
 ---
-<ol class:list={['timeline-v4', `timeline-v4-${variant}`]} aria-label={ariaLabel} tabindex={variant === 'horizontal' ? 0 : undefined}>
+<ol class:list={['timeline-v4', `timeline-v4-${variant}`]} aria-label={ariaLabel}>
   {entries.map(entry => (
     <li>
       <time class="mono">{entry.date}</time>

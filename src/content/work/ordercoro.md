@@ -25,5 +25,10 @@ outcomes:
   - value: Feb 2023
     label: Opened India-wide
 draft: false
+hero:
+  image: ../../assets/work/ordercoro/hero.png
+  alt: "CORO website on a laptop showing the ordering app on three phones"
+  device: laptop
+  framed: true
 ---
 

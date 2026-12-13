@@ -56,7 +56,9 @@ const projects = await featuredWork();
         <p class="mono">5 OF MANY · MORE ON <a href="/work/">/WORK</a></p>
       </header>
       <div class="selected-work-list">
-        {projects.map((entry, index) => <WorkCard entry={entry} variant="large" reverse={index % 2 === 1} />)}
+        {projects.map((entry, index) => (
+          <WorkCard entry={entry} variant={index === 0 ? 'large' : 'compact'} priority={index === 0} />
+        ))}
       </div>
     </section>
 

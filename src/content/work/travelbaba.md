@@ -15,5 +15,10 @@ architecture:
   illustration: arch-travelbaba.svg
   alt: "Supplier information feeds an itinerary and quote for a travel agent."
 draft: false
+hero:
+  image: ../../assets/work/travelbaba/hero.png
+  alt: "TravelBaba on a laptop: AI platform for travel agents with itinerary previews"
+  device: laptop
+  framed: true
 ---
 

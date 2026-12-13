@@ -15,5 +15,10 @@ architecture:
 whatIDid:
   - "Advised on AI workflows for producers and servicers."
 draft: false
+hero:
+  image: ../../assets/work/insurance-ai-workflows/hero.png
+  alt: An AI workflow canvas with intake, policy check, human approval and audit steps
+  device: laptop
+  framed: true
 ---
 

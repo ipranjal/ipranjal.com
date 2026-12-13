@@ -1,30 +1,42 @@
 ---
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import ArchitectureDiagram from './ArchitectureDiagram.astro';
 
 interface Props {
-  image?: ImageMetadata;
+  image: ImageMetadata;
   alt: string;
   device?: 'laptop' | 'phone';
-  illustration?: string;
+  framed?: boolean;
+  loading?: 'eager' | 'lazy';
+  fetchpriority?: 'high' | 'low' | 'auto';
 }
-const { image, alt, device = 'laptop', illustration } = Astro.props;
+const {
+  image,
+  alt,
+  device = 'laptop',
+  framed = false,
+  loading = 'lazy',
+  fetchpriority,
+} = Astro.props;
+const pictureProps = {
+  src: image,
+  alt,
+  widths: [640, 960, 1280, 1600],
+  sizes: '(max-width: 700px) 90vw, 48vw',
+  formats: ['avif', 'webp'],
+  loading,
+  fetchpriority,
+};
 ---
-<div class:list={['device-frame', `device-frame-${device}`]}>
-  <div class="device-shell">
-    <div class="device-screen">
-      {image ? (
-        <Image src={image} alt={alt} sizes="(max-width: 700px) 90vw, 48vw" />
-      ) : illustration ? (
-        <ArchitectureDiagram illustration={illustration} alt={alt} compact />
-      ) : (
-        <div class="device-placeholder" aria-hidden="true">
-          <span></span><span></span><span></span>
-          <i></i><i></i><i></i>
-        </div>
-      )}
+<figure class:list={['device-frame', `device-frame-${device}`, { 'device-frame-framed': framed }]}>
+  {framed ? (
+    <Picture {...pictureProps} />
+  ) : (
+    <div class="device-shell">
+      <div class="device-screen">
+        <Picture {...pictureProps} />
+      </div>
     </div>
-  </div>
-  {device === 'laptop' && <span class="device-base" aria-hidden="true"></span>}
-</div>
+  )}
+  {device === 'laptop' && !framed && <span class="device-base" aria-hidden="true"></span>}
+</figure>

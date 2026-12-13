@@ -19,8 +19,8 @@ export const navigation = [
 export const stats = [
   { value: '13', label: 'years building' },
   { value: '19', label: 'age I founded my first company' },
-  { value: 'M.Tech + PhD', label: 'AI & Multi-Agent Systems, IIT Jodhpur' },
-  { value: '5 industries', label: 'AI · fintech · social · foodtech · healthtech' },
+  { value: 'PhD', label: 'M.Tech + PhD, IIT Jodhpur', detail: 'AI and Multi-Agent Systems' },
+  { value: '5', label: 'industries', detail: 'AI · fintech · social · foodtech · healthtech' },
 ];
 
 export const offers = [

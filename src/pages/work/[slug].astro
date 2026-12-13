@@ -2,7 +2,6 @@
 import { getImage } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import ArchitectureDiagram from '../../components/ArchitectureDiagram.astro';
-import Chips from '../../components/Chips.astro';
 import DeviceFrame from '../../components/DeviceFrame.astro';
 import Gallery from '../../components/islands/Gallery.svelte';
 import QuoteCard from '../../components/QuoteCard.astro';
@@ -10,11 +9,6 @@ import StatTiles from '../../components/StatTiles.astro';
 import WorkCard from '../../components/WorkCard.astro';
 import { site } from '../../data/site';
 import { workPages } from '../../lib/work';
-import taskfloOgImage from '../../illustrations/og-taskflo.svg';
-import travelbabaOgImage from '../../illustrations/og-travelbaba.svg';
-import twoXCryptoOgImage from '../../illustrations/og-2xcrypto.svg';
-import bakbakOgImage from '../../illustrations/og-bakbak.svg';
-import ordercoroOgImage from '../../illustrations/og-ordercoro.svg';
 
 export async function getStaticPaths() {
   return (await workPages()).map(entry => ({
@@ -25,17 +19,11 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const project = entry.data;
+const hero = project.hero;
+if (!hero) throw new Error(`Missing hero image for case study: ${project.title}`);
 const pages = await workPages();
-const ogArchitectureImage = Object.entries({
-  'arch-taskflo.svg': taskfloOgImage,
-  'arch-travelbaba.svg': travelbabaOgImage,
-  'arch-2xcrypto.svg': twoXCryptoOgImage,
-  'arch-bakbak.svg': bakbakOgImage,
-  'arch-ordercoro.svg': ordercoroOgImage,
-}).find(([filename]) => filename === project.architecture.illustration)?.[1];
-if (!ogArchitectureImage) throw new Error(`Unknown case-study architecture image: ${project.architecture.illustration}`);
 const ogImage = await getImage({
-  src: project.hero?.image ?? ogArchitectureImage,
+  src: hero.image,
   width: 1200,
   height: 630,
   fit: 'cover',
@@ -45,9 +33,10 @@ const ogImage = await getImage({
 const currentIndex = pages.findIndex(page => page.id === entry.id);
 const nextProject = pages[(currentIndex + 1) % pages.length];
 const facts = [
-  { value: project.role, label: 'Role' },
-  ...(project.years ? [{ value: project.years, label: 'Years' }] : []),
-  { value: project.tags[0] ?? project.category, label: 'Industry' },
+  { label: 'Role', value: project.role },
+  ...(project.years ? [{ label: 'Years', value: project.years }] : []),
+  { label: 'Industry', value: project.tags[0] ?? project.category },
+  ...(project.stack.length ? [{ label: 'Stack', value: project.stack.join(', ') }] : []),
 ];
 const galleryImages = await Promise.all(project.gallery.map(async image => {
   const optimized = await getImage({ src: image.image, width: 1280, format: 'webp', quality: 85 });
@@ -83,16 +72,17 @@ const breadcrumbs = {
   description={project.oneLiner}
   markdownHref={`/work/${project.slug ?? entry.id}.md`}
   ogImage={ogImage.src}
-  ogImageAlt={project.hero?.alt ?? project.architecture.alt}
+  ogImageAlt={hero.alt}
   structuredData={[creativeWork, breadcrumbs]}
 >
   <article class="wrap section-frame case-study">
     <header class="case-study-hero">
       <DeviceFrame
-        image={project.hero?.image}
-        alt={project.hero?.alt ?? project.architecture.alt}
-        device={project.hero?.device ?? 'laptop'}
-        illustration={project.architecture.illustration}
+        image={hero.image}
+        alt={hero.alt}
+        device={hero.device}
+        framed={hero.framed}
+        loading="eager"
       />
       <div class="case-study-hero-copy">
         <p class="eyebrow">Selected work / {project.category}</p>
@@ -104,8 +94,9 @@ const breadcrumbs = {
 
     <section class="section" aria-labelledby="facts-title">
       <div class="section-intro"><div><p class="eyebrow">At a glance</p><h2 id="facts-title">The details.</h2></div></div>
-      <StatTiles items={facts} ariaLabel={`${project.title} at a glance`} />
-      {project.stack.length > 0 && <div class="stack-facts"><span class="stat-label">Stack</span><Chips items={project.stack} ariaLabel={`${project.title} stack`} /></div>}
+      <dl class="case-study-facts" aria-label={`${project.title} at a glance`}>
+        {facts.map(fact => <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
+      </dl>
     </section>
 
     {project.problem && <section class="section case-study-problem" aria-labelledby="problem-title">
@@ -118,7 +109,6 @@ const breadcrumbs = {
       <ArchitectureDiagram
         illustration={project.architecture.illustration}
         alt={project.architecture.alt}
-        caption={project.architecture.alt}
       />
     </section>
 

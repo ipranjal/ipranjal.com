@@ -17,5 +17,10 @@ architecture:
 whatIDid:
   - "Built document analyzers with Azure Content Understanding."
 draft: false
+hero:
+  image: ../../assets/work/insurance-document-extraction/hero.png
+  alt: Insurance documents flowing through a scan into structured data fields and a table
+  device: laptop
+  framed: true
 ---
 

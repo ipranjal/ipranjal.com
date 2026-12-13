@@ -142,12 +142,12 @@ Copy and layout per `website-content-v4.md` (section numbers in brackets).
 - [x] GA4 only, on the live domain, honouring the opt-out. Events: `call_click` (any link to `/call/` or the Cal.com URL, with a `location` param), `email_click` (`mailto:`), `case_study_view` (page view on `/work/<slug>/`, with `project`), and the existing `taskflo_click`. Nothing else.
 
 ## Phase 9: Verification
-- [ ] Rewrite `scripts/verify-build.mjs` for v4. **Required outputs:** `index.html`, `404.html`, `work/index.html`, the 5 `work/<slug>/index.html`, `work-with-me/index.html`, `about/index.html`, `notes/index.html`, `research/index.html`, `agents/index.html`, `privacy/index.html`, `call/index.html`, the redirect pages, `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, `rss.xml`, `CNAME`, `.nojekyll`, the md mirrors, and the font/GSAP licences.
+- [x] Rewrite `scripts/verify-build.mjs` for v4. **Required outputs:** `index.html`, `404.html`, `work/index.html`, the 5 `work/<slug>/index.html`, `work-with-me/index.html`, `about/index.html`, `notes/index.html`, `research/index.html`, `agents/index.html`, `privacy/index.html`, `call/index.html`, the redirect pages, `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, `rss.xml`, `CNAME`, `.nojekyll`, the md mirrors, and the font/GSAP licences.
   - Keep: one h1, no em dash, no `href="#"`, unique IDs, local links and fragments resolve, private sources not leaked (now `docs/`, `AGENTS.md`, `BUILD-PLAN.md`, `node_modules`, `.agents`). **Allow** `.md` only for the generated mirror paths.
   - Add: fail on `[CONFIRM`, `CONFIRM:`, `TODO`, `lorem`, `₹`, `$` followed by a digit (prices), `topmate`, `kit.com`, `insight.min.js`; every `<img>` has non-empty `alt`; JSON-LD blocks parse; every featured case study has a page and a mirror.
-- [ ] Rewrite `tests/site.test.mjs` (pages, nav, CTA present, word budgets for home/case study/about, no prices, robots and llms content, sitemap URLs) and `tests/analytics.test.mjs` (the 4 events only, no LinkedIn tag).
-- [ ] `pnpm run check && pnpm run build && pnpm test` all pass.
-- [ ] Manual checks (log the results in `OPEN-ITEMS.md`): 375 px and 1440 px screenshots of every page; JS disabled; keyboard tab-through; `prefers-reduced-motion`; Lighthouse (aim for ≥ 95 SEO and accessibility, ≥ 90 performance on mobile); validate JSON-LD.
+- [x] Rewrite `tests/site.test.mjs` (pages, nav, CTA present, word budgets for home/case study/about, no prices, robots and llms content, sitemap URLs) and `tests/analytics.test.mjs` (the 4 events only, no LinkedIn tag).
+- [x] `pnpm run check && pnpm run build && pnpm test` all pass.
+- [ ] Manual checks: 18 routes checked at 375 px and 1440 px with no horizontal overflow and one `h1`; JS-off, keyboard, reduced-motion and JSON-LD checks pass. Still need saved screenshots for every page and mobile Lighthouse results (aim for ≥ 95 SEO and accessibility, ≥ 90 performance).
 
 ## Phase 10: Hand-off
 - [ ] Update `docs/v4/OPEN-ITEMS.md` with: every omitted `[CONFIRM]` value (per project), screenshots needed (per project, device type), the Cal.com event to create (`/ipranjal/intro`, 60 min, 4 questions from content file §10), and the post-launch steps (Search Console and Bing submission, IndexNow, Cloudflare Agent Readiness scan, monthly AI-answer check).

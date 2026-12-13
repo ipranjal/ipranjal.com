@@ -16,7 +16,7 @@
   </g>
   <g fill="#D8ECF8" font-family="IBM Plex Mono, monospace" font-size="14" text-anchor="middle">
     <text x="91" y="204">CLIENTS</text><text x="91" y="225">Apps</text>
-    <text x="451" y="108">KYC · ADMIN</text>
+    <text x="432" y="132">KYC · ADMIN</text>
     <text x="267" y="204">API</text><text x="432" y="204">MATCHING</text><text x="432" y="225">ENGINE</text>
     <text x="602" y="204">LEDGER</text>
     <text x="821" y="204">WALLET</text><text x="821" y="225">HOT · COLD</text>

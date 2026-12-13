@@ -29,5 +29,10 @@ outcomes:
     label: Talking with banking, insurance and healthcare teams
 status: In development
 draft: false
+hero:
+  image: ../../assets/work/taskflo/hero.png
+  alt: 'Taskflo website on a laptop: "The trust layer for enterprise AI agents" with the four-check flow'
+  device: laptop
+  framed: true
 ---
 

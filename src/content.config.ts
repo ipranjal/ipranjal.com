@@ -51,7 +51,12 @@ const work = defineCollection({
     whatIDid: z.array(z.string().min(1)).max(3).default([]),
     outcomes: z.array(z.object({ value: z.string().min(1), label: z.string().min(1) })).default([]),
     quote: z.object({ text: z.string().min(1), name: z.string().min(1), role: z.string().min(1) }).optional(),
-    hero: z.object({ image: image(), alt: z.string().min(1), device: z.enum(['laptop', 'phone']) }).optional(),
+    hero: z.object({
+      image: image(),
+      alt: z.string().min(1),
+      device: z.enum(['laptop', 'phone']),
+      framed: z.boolean(),
+    }).optional(),
     gallery: z.array(z.object({ image: image(), alt: z.string().min(1), device: z.enum(['laptop', 'phone']) })).default([]),
     status: z.string().min(1).optional(),
     draft: z.boolean().default(false),

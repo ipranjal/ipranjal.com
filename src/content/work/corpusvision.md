@@ -16,5 +16,10 @@ architecture:
 whatIDid:
   - "Founded Corpusvision at 19 and built apps and platforms for multiple companies."
 draft: false
+hero:
+  image: ../../assets/work/corpusvision/hero.png
+  alt: "A set of mobile and tablet apps: social feed, analytics, delivery map and shop"
+  device: phone
+  framed: true
 ---
 

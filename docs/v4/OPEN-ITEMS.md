@@ -24,3 +24,8 @@
 - The current build verifier and tests still target v3 routes and analytics. `pnpm run build` stops at missing `work/index.html`; `pnpm test` has 14 v3-era failures. Phase 9 replaces these checks after Phase 6 adds the v4 routes.
 - The uMotif role is confirmed in `about.md`: led the clinical-study pre-enrollment portal at PureSoftware. Dates, stack, problem, and permission to name the client or show screens remain unconfirmed.
 - Added a Platforms work-filter tab because Corpusvision's existing category is Platforms; no category remapping.
+- Phase 9 manual review: all 18 routes checked at 375 px and 1440 px CSS widths; each has one `h1` and no horizontal page overflow. Home is 4,341 px tall at 1440 px and 8,230 px at 375 px. JavaScript-blocked `/work-with-me/` retains five native FAQ `<details>` items and the native need-selection form; first Tab focuses the visible skip link; reduced-motion mode disables transitions and sets scroll behavior to `auto`. The verifier parses JSON-LD across generated HTML.
+- Saved screenshots for every page and a mobile Lighthouse run remain outstanding. An older homepage screenshot exists at `screenshots/home-375.png`, but its viewport dimensions are unconfirmed.
+- The Work with me content test counts prose paragraphs (under 250 words); counting every visible heading, label and caption yields 267 words, so confirm whether those UI labels count toward the page budget.
+- Lighthouse was not run locally; record mobile performance, SEO and accessibility results before calling Phase 9 complete.
+- After launch: submit the sitemap in Google Search Console and Bing Webmaster Tools, enable IndexNow, run the Cloudflare Agent Readiness scan, and check AI answers monthly.

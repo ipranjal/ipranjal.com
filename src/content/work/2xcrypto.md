@@ -22,5 +22,10 @@ whatIDid:
   - "Designed custom wallet infrastructure."
   - "Ran the AWS infrastructure: security, scaling, monitoring."
 draft: false
+hero:
+  image: ../../assets/work/2xcrypto/hero.png
+  alt: A crypto exchange trading screen with a candlestick chart, order book and wallet panel
+  device: laptop
+  framed: true
 ---
 
