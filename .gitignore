@@ -1,20 +1,13 @@
-/about.md
-/website-pack.md
-/website-strategy.md
-/website-integrations.md
-/website-redesign-plan.md
-/website-copy.md
-/website-changes.md
-/critique.md
-/seo-article-plan.md
-/which-tasks-to-automate-with-ai.md
-/why-ai-pilots-fail.md
-/optimising-token-usage.md
-/design-overhaul.md
 /.tastemaker/
 /.agents/
 /node_modules/
 /dist/
 /.astro/
 /.venv/
+__pycache__/
 .DS_Store
+
+# Beads / Dolt files (added by bd init)
+.dolt/
+*.db
+.beads-credential-key

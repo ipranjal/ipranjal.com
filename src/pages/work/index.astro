@@ -1,0 +1,23 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import WorkFilter from '../../components/islands/WorkFilter.svelte';
+import { allWork } from '../../lib/work';
+const projects = await allWork();
+---
+<Layout title="Work | Pranjal Pandey" description="Selected projects across AI, fintech, social, foodtech and healthtech. I'm clear on each one about what I did." markdownHref="/work.md">
+  <div class="wrap section-frame">
+    <header class="page-heading">
+      <p class="eyebrow">Selected work</p>
+      <h1>Work</h1>
+      <p class="lead">Selected projects across AI, fintech, social, foodtech and healthtech. I'm clear on each one about what I did.</p>
+    </header>
+    <section class="section" aria-label="Projects by category">
+      <WorkFilter client:visible>
+        <div class="work-grid">
+          {projects.map(entry => <WorkCard entry={entry} variant="compact" />)}
+        </div>
+      </WorkFilter>
+    </section>
+  </div>
+</Layout>

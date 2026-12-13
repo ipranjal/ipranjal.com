@@ -1,112 +1,79 @@
 ---
-title: "Why AI Pilots Fail (It's Rarely the Model): 5 Reasons and How to Fix Them"
-seo_title: "Why AI Pilots Fail: 5 Reasons and Fixes | Pranjal Pandey"
-description: "AI pilots stall on ownership, messy data, security and missing metrics. Learn the five reasons AI projects fail and how to move from pilot to production."
-card_title: "Why AI pilots fail"
-card_description: "It's rarely the model. Five reasons, and how to fix them."
+title: "Why AI Pilots Stall at the Architecture Layer"
+seo_title: "Why AI Pilots Stall at the Architecture Layer"
+description: "AI pilots often reach a demo before data access, permissions, audit and operations are designed. A practical path from prototype to production."
+card_title: "Why AI pilots stall"
+card_description: "The production gap is usually in data access, permissions and operations."
+author: Pranjal Pandey
+tags: [AI pilots, production AI, system design]
+topics: [Architecture, Agentic AI, AWS, Azure]
+cloud: both
+problem: "A pilot can produce a convincing answer while using a data path and identity no production team would approve. Until the system has a clear place to run, bounded permissions, a review path and an audit record, a successful demo says little about production readiness."
+diagram:
+  illustration: arch-note-why-ai-pilots-fail.svg
+  alt: "A workflow connects company data through scoped identity and a model runtime, then branches to human review and audit."
+  caption: "Data access, identity, oversight and evidence belong in the first architecture."
 published: 2026-10-16
 draft: false
-author: Pranjal Pandey
-audience: business
 cover:
   image: ../../assets/writing/why-ai-pilots-fail.png
-  thumbnail: ../../assets/writing/why-ai-pilots-fail-art.png
-  alt: "Blueprint of a workflow dropping pieces between a promising prototype and a production system."
-tags: [AI strategy, AI pilots, AI adoption, AI implementation, leadership]
+  alt: "Blueprint showing company data, a permission boundary, an AI workflow, review and a production cloud boundary."
 ---
 
-Most AI pilots don't die. They just stop being invited to meetings. If you're wondering why AI pilots fail, start with what happens after the demo.
+## Architecture: decide where the work runs
 
-There's no dramatic funeral. The demo goes well, someone says "this is going to change everything", a few brave early users try it, and then, quietly, everyone drifts back to the old spreadsheet. Three months later the pilot is technically still "live", in the same way the treadmill in your spare room is technically still exercise equipment.
+The first architecture decision is not which model to call. It is where the workflow receives data, where it executes, and which systems it may change. In regulated work, those answers determine whether security can review a real design or only a demo.
 
-When this happens, the first instinct is to blame the technology. *The model wasn't smart enough. We picked the wrong vendor. Let's wait for the next version.*
+I use four questions to make the production boundary visible:
 
-Occasionally, sure. But after more than a decade of building software, and more recently AI systems for companies, I can tell you the model is almost never the real reason. The reasons are boring, human and very fixable. Which is great news, because boring, human and fixable problems are the best kind to have.
+1. **Which data can enter the workflow?** Name the source systems, the fields the task needs and the retention rule. A document pipeline that reads one approved bucket is easier to reason about than an agent with broad access to an entire file share.
+2. **Whose identity performs each action?** Separate the person who starts a request, the workload identity that calls a model and the identity that writes to a business system. Give each one only the permissions required for its step.
+3. **Which component controls the sequence?** A model can propose a next step, but a workflow runtime should own durable state, retries, timeouts and approvals. This keeps a model response from silently becoming an instruction to perform an irreversible action.
+4. **What evidence remains?** Record a request identifier, the policy decision, approval state, tool result and final outcome. Keep sensitive document contents out of logs unless there is a specific, protected reason to retain them.
 
-Here are the five I see most often.
+These are not cloud-specific rules. AWS and Azure each provide identity, private networking, model and observability services. The architecture still needs to say which resources are in scope and how the parts connect.
 
-## Why AI pilots fail: five checks before another demo
+## Four design decisions
 
-| Failure pattern | Check before building | What to leave behind |
-| --- | --- | --- |
-| Technology before the task | Who does this work, and how often? | One named workflow |
-| Clean demos, messy reality | Which exceptions break it? | A real-world test set |
-| No owner after launch | Who has time to maintain it? | A named owner |
-| Security joins too late | Where does data go, and who can act? | Agreed permissions |
-| No definition of success | What is the baseline? | One measurable outcome |
+### 1. Put the data boundary before the model
 
-## 1. The project started with the technology, not the work
+Start with a narrow integration that fetches only the records needed for one task. In AWS, that could mean a workload in a VPC reaching an AWS service through an interface endpoint. In Azure, a private endpoint can keep traffic to a supported resource on a private path. Private connectivity does not replace authorization, data classification or a provider's processing terms.
 
-"We should be using AI" is a perfectly normal feeling. It's also a terrible project brief.
+The trade-off is extra network and identity configuration. That work is useful when it reflects a real company policy. Adding private networking without reviewing endpoint policies, DNS and downstream permissions can create the appearance of control without the control itself.
 
-Projects that start with a tool go looking for a problem, like a person who bought a label maker and is now labelling the cat. Someone builds something impressive, then wanders the office looking for a team who needs it. The fit is usually loose, and loose fits don't survive a busy Tuesday.
+### 2. Make permissions explicit and short-lived where possible
 
-Now compare: *"Our account managers spend about fifteen hours a week rewriting the same client report."* That's a task, with a cost, a team and a frequency. You can genuinely ask whether AI helps, and if it does, you already know who'll use it.
+Use a role or managed identity for the application, then define separate permissions for reading source data, invoking the model and writing a result. A model's answer is data, not proof that the caller is allowed to perform an action.
 
-**How to fix it:** before you pick a single tool, write down the specific task, who does it and how often. If you can't fill in that sentence, you're not ready to build. You're ready to go and watch how the work actually happens.
+This adds policy design and testing. It also narrows the damage a prompt, model or integration bug can cause.
 
-## 2. The demo skipped the messy parts
+### 3. Keep workflow state outside the model
 
-Demos run on clean examples. Real work runs on chaos.
+Use a durable orchestrator for retries, long-running work and approvals. Let the model classify, extract or draft within a bounded step. The workflow decides whether the result meets the next step's requirements.
 
-Real work is the invoice with no PO number, the customer who writes in three languages in one email, and the spreadsheet where someone merged cells in 2019 and nobody has dared touch it since. A huge chunk of any real job is handling exceptions, and demos quietly leave every single one of them out.
+The trade-off is more explicit code and state. That is usually easier to review than a long prompt expected to remember every process rule.
 
-So the pilot launches, meets its first truly weird case, gets it confidently wrong, and the team learns a lesson that's very hard to unlearn: *we can't trust this thing.*
+### 4. Design the human path before launch
 
-**How to fix it:** test on real, messy, slightly embarrassing work from day one. Collect every case where it fails. Each one is a free test case for the next version, not a reason to give up.
+Choose which fields or actions need a person, what information that person sees, and how the workflow behaves while waiting. A useful review screen includes the source, extracted value, reason for the flag and a clear approve or correct action.
 
-## 3. Nobody owned it after launch
+Human review costs time. Removing it before measuring error patterns can cost more in rework and lost trust.
 
-Pilots are usually run by an enthusiastic small group: an innovation team, a curious engineer, an outside partner with very nice slides. They build it, launch it, high-five, and move on.
+## What goes wrong in practice
 
-And then the workflow is an orphan. Nobody fixes it when it breaks, nobody updates it when the process changes, and nobody defends it in the next budget meeting. Unowned software decays, and AI workflows decay faster than most, because the world they work in keeps changing underneath them.
+The common failure is a demo boundary mistaken for a production boundary. A prototype may use a developer credential, a hand-picked file and a manual restart. Those are reasonable experiments, but they are not the access model, test data or recovery behavior the production team needs to approve.
 
-**How to fix it:** name one human owner before the pilot starts. Ideally they're from the team that does the work, and they have real time set aside, not "whenever they get a minute". (Spoiler: they will never get a minute.) A committee is not an owner. "The innovation team" is definitely not an owner.
+Another failure is treating a cloud audit service as a complete application trace. Provider logs can show that an API was called. The application still needs to connect that event to a business request, the policy decision and the human approval. Keep those identifiers linked without copying sensitive content into every log.
 
-## 4. Security and compliance showed up at the end
+The third failure is building exception handling after the first exception. Decide what happens when a source is unavailable, an extraction is uncertain, an approval expires or a downstream write is rejected. A safe workflow should stop in a known state, tell an operator what is missing and avoid repeating a side effect blindly.
 
-This is the big one in larger companies.
+On an anonymised insurance workflow, the central portal and document processing were separate steps in the build. That distinction matters: a useful interface does not automatically grant the right data access, and an extraction result does not automatically qualify for a downstream action.
 
-The pilot is "basically done" when someone finally asks the obvious questions. *Where does our data go? Is it used to train someone else's model? What is this thing allowed to touch? Can we see what it did?* Nobody has good answers. Security, quite reasonably, says "not yet". The project enters a holding pattern that can last longer than some marriages.
+## Further reading
 
-Questions that would take a day to answer at the start now take months, because nothing was designed with them in mind.
+- [Amazon Bedrock interface VPC endpoints](https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html)
+- [AWS IAM security best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html)
+- [Azure managed identities overview](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview)
+- [Private Link for Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/private-link-security)
 
-**How to fix it:** invite security and compliance in week one. Treat their questions as design requirements, not a final exam. They're asking exactly what your customers will ask later. (This problem is a big reason I'm building [Taskflo AI](https://taskflo.ai): AI agent workflows that run inside a company's own cloud, with every action checked and logged.)
-
-## 5. Nobody defined what "working" means
-
-Ask a team if their AI pilot is working and you'll often get the corporate shrug: *"People seem to like it? It feels faster?"*
-
-"Feels faster" doesn't survive a budget review. Without a baseline (how long the task took before, how often it went wrong, how many people actually use the new version), you can't prove anything improved. And if you can't prove it, the pilot gets quietly deprioritised, however good it really is.
-
-**How to fix it:** measure the task *before* you change it. Pick one number that defines success in 90 days, something like "call notes ready within an hour, with under five minutes of human review". Check it weekly, like a slightly obsessive fitness tracker.
-
-## What this means if you're a founder or leader
-
-Look at those five together and notice what's missing: prompts, models, vendors, the latest benchmark everyone's arguing about online. None of them made the list.
-
-What did make it:
-
-- **Clarity** about which work you're changing, and what success looks like
-- **Ownership**, so a real person looks after the workflow once the excitement fades
-- **Trust**, built by testing on real work, keeping a human in the loop and answering security's questions early
-
-The companies getting real value from AI usually aren't the ones with the flashiest tech. They're the ones treating an AI workflow like any other important change to how people work: they plan it, own it, measure it and keep improving it.
-
-Less exciting than a demo. Much more likely to still be alive in six months.
-
-For a complementary risk-management reference, see the [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework). For the task-design side, read [which tasks to automate with AI](/writing/which-tasks-to-automate-with-ai/), or explore [how I work with teams](/business/).
-
-## FAQ
-
-### Why do most AI pilots fail?
-
-Usually not because of the AI model. The common causes are starting with a tool instead of a real task, testing only on clean data, having no owner after launch, involving security too late, and not measuring a baseline.
-
-### How do you move an AI pilot to production?
-
-Start with one specific, frequent task. Test it on real work with real users, keep a human review step at first, get security sign-off early, name an owner, and track one success metric against a baseline.
-
-### How long should an AI pilot run?
-
-For most business workflows, around 30 days of use on real work is a useful initial checkpoint to decide whether to scale it, fix it or stop it. High-risk or infrequent workflows need longer evaluation. Agree the decision criteria before you start.
+For a related build, see the [anonymised insurance workflow case study](/work/insurance-ai-workflows/) and [book a free intro call](/call/).

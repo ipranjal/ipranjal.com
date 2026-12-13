@@ -1,0 +1,42 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+  device?: 'laptop' | 'phone';
+  framed?: boolean;
+  loading?: 'eager' | 'lazy';
+  fetchpriority?: 'high' | 'low' | 'auto';
+}
+const {
+  image,
+  alt,
+  device = 'laptop',
+  framed = false,
+  loading = 'lazy',
+  fetchpriority,
+} = Astro.props;
+const pictureProps = {
+  src: image,
+  alt,
+  widths: [640, 960, 1280, 1600],
+  sizes: '(max-width: 700px) 90vw, 48vw',
+  formats: ['avif', 'webp'],
+  loading,
+  fetchpriority,
+};
+---
+<figure class:list={['device-frame', `device-frame-${device}`, { 'device-frame-framed': framed }]}>
+  {framed ? (
+    <Picture {...pictureProps} />
+  ) : (
+    <div class="device-shell">
+      <div class="device-screen">
+        <Picture {...pictureProps} />
+      </div>
+    </div>
+  )}
+  {device === 'laptop' && !framed && <span class="device-base" aria-hidden="true"></span>}
+</figure>

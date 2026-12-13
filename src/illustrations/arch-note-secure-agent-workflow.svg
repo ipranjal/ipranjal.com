@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 660" width="1120" height="660" role="img" aria-labelledby="t d">
+<title id="t">Security checks for agentic workflows architecture</title>
+<desc id="d">A bounded workflow authorizes the actor and action, evaluates policy, executes only allowed work, and attests the result, with human approval for selected actions and an audit trail.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6E809E"/></marker>
+<marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8B6CFF"/></marker>
+<pattern id="g" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#B6D9FC" stroke-opacity=".05"/></pattern>
+</defs>
+<rect width="1120" height="660" fill="url(#g)"/>
+<g font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace">
+<rect x="28" y="28" width="1064" height="120" rx="10" fill="#0A101D" stroke="#B6D9FC" stroke-opacity=".08"/>
+<text x="44" y="92.0" fill="#9DA7BA" font-size="10.5" letter-spacing="1.4">BOUNDS</text>
+<rect x="28" y="194" width="1064" height="106" rx="10" fill="#0A101D" stroke="#B6D9FC" stroke-opacity=".08"/>
+<text x="44" y="251.0" fill="#9DA7BA" font-size="10.5" letter-spacing="1.4">CHECKS</text>
+<rect x="28" y="346" width="1064" height="106" rx="10" fill="#0A101D" stroke="#B6D9FC" stroke-opacity=".08"/>
+<text x="44" y="403.0" fill="#9DA7BA" font-size="10.5" letter-spacing="1.4">ACTION</text>
+<rect x="28" y="498" width="1064" height="106" rx="10" fill="#0A101D" stroke="#B6D9FC" stroke-opacity=".08"/>
+<text x="44" y="555.0" fill="#9DA7BA" font-size="10.5" letter-spacing="1.4">EVIDENCE</text>
+<path d="M280.0 126.0V214.0" fill="none" stroke="#8B6CFF" stroke-width="2" marker-end="url(#h)"/>
+<path d="M374.0 247.0H416.0" fill="none" stroke="#8B6CFF" stroke-width="2" marker-end="url(#h)"/>
+<path d="M606.0 247.0H648.0" fill="none" stroke="#8B6CFF" stroke-width="2" marker-end="url(#h)"/>
+<path d="M838.0 247.0H880.0" fill="none" stroke="#8B6CFF" stroke-width="2" marker-end="url(#h)"/>
+<path d="M512.0 278.0V366.0" fill="none" stroke="#6E809E" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M512.0 368.0V323.0H744.0V280.0" fill="none" stroke="#6E809E" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M744.0 278.0V375.0" fill="none" stroke="#6E809E" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M976.0 278.0V399.0H628.0V518.0" fill="none" stroke="#8B6CFF" stroke-width="2" marker-end="url(#h)"/>
+<rect x="186.0" y="50.0" width="188.0" height="76" rx="8" fill="#0E1526" stroke="#B6D9FC" stroke-opacity=".55" stroke-width="1.2"/>
+<text x="280.0" y="75.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">DECLARED BOUNDS</text>
+<text x="280.0" y="93.0" text-anchor="middle" fill="#9DA7BA" font-size="11">systems · actions ·</text>
+<text x="280.0" y="107.0" text-anchor="middle" fill="#9DA7BA" font-size="11">limits</text>
+<rect x="186.0" y="216.0" width="188.0" height="62" rx="8" fill="#0E1526" stroke="#8B6CFF" stroke-opacity="1" stroke-width="1.6"/>
+<text x="280.0" y="241.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">AUTHORISE</text>
+<text x="280.0" y="259.0" text-anchor="middle" fill="#9DA7BA" font-size="11">who may act</text>
+<rect x="418.0" y="216.0" width="188.0" height="62" rx="8" fill="#0E1526" stroke="#8B6CFF" stroke-opacity="1" stroke-width="1.6"/>
+<text x="512.0" y="241.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">COMPLY</text>
+<text x="512.0" y="259.0" text-anchor="middle" fill="#9DA7BA" font-size="11">policy and constraints</text>
+<rect x="650.0" y="216.0" width="188.0" height="62" rx="8" fill="#0E1526" stroke="#8B6CFF" stroke-opacity="1" stroke-width="1.6"/>
+<text x="744.0" y="241.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">EXECUTE</text>
+<text x="744.0" y="259.0" text-anchor="middle" fill="#9DA7BA" font-size="11">narrow tool contract</text>
+<rect x="882.0" y="216.0" width="188.0" height="62" rx="8" fill="#0E1526" stroke="#8B6CFF" stroke-opacity="1" stroke-width="1.6"/>
+<text x="976.0" y="241.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">ATTEST</text>
+<text x="976.0" y="259.0" text-anchor="middle" fill="#9DA7BA" font-size="11">record outcome</text>
+<rect x="418.0" y="368.0" width="188.0" height="62" rx="8" fill="#0E1526" stroke="#B6D9FC" stroke-opacity=".55" stroke-width="1.2"/>
+<text x="512.0" y="393.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">HUMAN APPROVAL</text>
+<text x="512.0" y="411.0" text-anchor="middle" fill="#9DA7BA" font-size="11">risk-based gate</text>
+<rect x="650.0" y="377.0" width="188.0" height="44" rx="8" fill="#0E1526" stroke="#B6D9FC" stroke-opacity=".55" stroke-width="1.2"/>
+<text x="744.0" y="402.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">BUSINESS SYSTEM</text>
+<rect x="418.0" y="520.0" width="420.0" height="62" rx="8" fill="#0E1526" stroke="#B6D9FC" stroke-opacity=".55" stroke-width="1.2"/>
+<text x="628.0" y="545.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">AUDIT TRAIL</text>
+<text x="628.0" y="563.0" text-anchor="middle" fill="#9DA7BA" font-size="11">request · checks · approval · result</text>
+<path d="M28 630h26" stroke="#6E809E" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="64" y="634" fill="#9DA7BA" font-size="10.5">flow</text>
+<path d="M120 630h26" stroke="#8B6CFF" stroke-width="2" marker-end="url(#h)"/>
+<text x="156" y="634" fill="#9DA7BA" font-size="10.5">attested action</text>
+</g></svg>

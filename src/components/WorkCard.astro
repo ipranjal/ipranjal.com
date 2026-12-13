@@ -1,0 +1,45 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import DeviceFrame from './DeviceFrame.astro';
+import Chips from './Chips.astro';
+
+interface Props {
+  entry: CollectionEntry<'work'>;
+  variant?: 'large' | 'compact';
+  reverse?: boolean;
+  priority?: boolean;
+}
+const { entry, variant = 'compact', reverse = false, priority = false } = Astro.props;
+const project = entry.data;
+const href = `/work/${project.slug ?? entry.id}/`;
+const hero = project.hero;
+if (!hero) throw new Error(`Missing hero image for work card: ${project.title}`);
+---
+<article
+  class:list={['work-card', `work-card-${variant}`, { 'work-card-reverse': reverse }]}
+  data-work-card
+  data-category={project.category}
+  data-featured={project.featured ? 'true' : 'false'}
+>
+  <DeviceFrame
+    image={hero.image}
+    alt={hero.alt}
+    device={hero.device}
+    framed={hero.framed}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : undefined}
+  />
+  <div class="work-card-copy">
+    <div class="work-card-heading">
+      {project.hasPage
+        ? <h3><a href={href}>{project.title}</a></h3>
+        : <h3>{project.title}</h3>}
+      <p>{project.cardLine ?? project.oneLiner}</p>
+    </div>
+    <div class="work-card-meta">
+      <Chips items={[project.category]} ariaLabel={`${project.title} category`} />
+      <span class="role-chip">{project.role}</span>
+    </div>
+    {project.hasPage && <a class="text-link work-card-link" href={href} aria-label={`Read the ${project.title} case study`}>Read case study <span aria-hidden="true">&#8594;</span></a>}
+  </div>
+</article>

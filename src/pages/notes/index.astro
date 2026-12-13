@@ -1,0 +1,27 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import WritingCard from '../../components/WritingCard.astro';
+import NotesFilter from '../../components/islands/NotesFilter.svelte';
+import { publishedWriting } from '../../lib/writing';
+const entries = await publishedWriting();
+---
+<Layout title="Notes | Pranjal Pandey" description="Field notes on architecture, document intelligence and agentic AI on AWS and Azure.">
+  <div class="wrap section-frame notes-page">
+    <header class="page-heading">
+      <p class="eyebrow">Field notes</p>
+      <h1>Notes</h1>
+      <p class="lead">Field notes on architecture, document intelligence and agentic AI on AWS and Azure.</p>
+    </header>
+    <section class="section" aria-labelledby="notes-list-title">
+      <div class="archive-heading">
+        <h2 id="notes-list-title">All notes</h2>
+        <a class="text-link" href="/rss.xml">RSS feed <span aria-hidden="true">&#8599;</span></a>
+      </div>
+      {entries.length
+        ? <NotesFilter client:visible>
+            <div class="article-list writing-grid">{entries.map(entry => <WritingCard entry={entry} />)}</div>
+          </NotesFilter>
+        : <p class="empty-note">No notes published yet.</p>}
+    </section>
+  </div>
+</Layout>

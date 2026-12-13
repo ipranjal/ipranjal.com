@@ -1,29 +1,29 @@
 ---
-import { render } from 'astro:content';
-import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
-import Signup from '../../components/Signup.astro';
-import TaskScorer from '../../components/TaskScorer.astro';
-import { publishedWriting, formatDate } from '../../lib/writing';
+import { publishedWriting } from '../../lib/writing';
 
 export async function getStaticPaths() {
-  return (await publishedWriting()).map(entry => ({ params: { slug: entry.id }, props: { entry } }));
+  return (await publishedWriting()).map(entry => ({
+    params: { slug: entry.id },
+    props: { title: entry.data.title, target: `/notes/${entry.id}/` },
+  }));
 }
-const { entry } = Astro.props;
-const { Content } = await render(entry);
-const audience = entry.data.audience === 'research' ? 'all' : entry.data.audience;
+
+const { title, target } = Astro.props;
 ---
-<Layout title={entry.data.seo_title ?? `${entry.data.title} | Pranjal Pandey`} description={entry.data.description} audience={audience} hasSignup socialImage={entry.data.cover} article={{ headline: entry.data.title, tags: entry.data.tags, published: entry.data.published, updated: entry.data.updated }}>
-  <article class="wrap essay">
-    <header class="essay-heading"><a class="text-link" href="/writing/">All writing</a><p class="eyebrow">Practical AI / {entry.data.author}</p><h1>{entry.data.title}</h1><p class="lead">{entry.data.description}</p><p class="fine-print"><time datetime={entry.data.published.toISOString()}>{formatDate(entry.data.published)}</time>{entry.data.updated && <> / Updated <time datetime={entry.data.updated.toISOString()}>{formatDate(entry.data.updated)}</time></>}</p></header>
-    {entry.data.cover && <Image class="essay-banner" src={entry.data.cover.image} alt={entry.data.cover.alt} width={1280} widths={[400, 640, 960, 1280]} sizes="(max-width: 1280px) calc(100vw - 40px), 1200px" format="webp" quality={85} loading="eager" />}
-    <div class="essay-body"><Content />
-      {entry.id === 'which-tasks-to-automate-with-ai' && <section aria-labelledby="essay-scorer-title"><h2 id="essay-scorer-title">Try it on your own task</h2><TaskScorer id="essay-scorer" /></section>}
+<Layout
+  title={`${title} | Note moved`}
+  description="This note is now in the Notes archive."
+  noindex
+  showCta={false}
+  canonicalHref={target}
+>
+  <meta slot="head" http-equiv="refresh" content={`0;url=${target}`} />
+  <div class="wrap">
+    <div class="redirect">
+      <h1>{title}</h1>
+      <p>This note is now in the Notes archive.</p>
+      <a class="button" href={target}>Read the note <span aria-hidden="true">&#8594;</span></a>
     </div>
-    <aside class="essay-subscribe guide-signup-panel" aria-labelledby="article-signup-title">
-      <h2 id="article-signup-title">The monthly letter.</h2><p>Get new writing in your inbox, plus both free guides. Confirm your email, then choose the business guide, personal kit or both.</p>
-      <Signup id="article-email" audience="all" button="Subscribe" />
-      <div class="actions">{entry.data.audience === 'individuals' ? <a class="text-link" href="/career/">Book a career session</a> : entry.data.audience === 'business' ? <a class="text-link" href="/call/">Book a free intro call</a> : <a class="text-link" href="/research/">Explore the research</a>}</div>
-    </aside>
-  </article>
+  </div>
 </Layout>

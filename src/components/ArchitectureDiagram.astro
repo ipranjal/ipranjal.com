@@ -1,0 +1,53 @@
+---
+import taskflo from '../illustrations/arch-taskflo.svg?url';
+import travelbaba from '../illustrations/arch-travelbaba.svg?url';
+import twoXCrypto from '../illustrations/arch-2xcrypto.svg?url';
+import bakbak from '../illustrations/arch-bakbak.svg?url';
+import ordercoro from '../illustrations/arch-ordercoro.svg?url';
+import clinicalStudyPortal from '../illustrations/arch-clinical-study-portal.svg?url';
+import insuranceWorkflows from '../illustrations/arch-insurance-workflows.svg?url';
+import insuranceDocuments from '../illustrations/arch-insurance-document-extraction.svg?url';
+import corpusvision from '../illustrations/arch-corpusvision.svg?url';
+import notePilots from '../illustrations/arch-note-why-ai-pilots-fail.svg?url';
+import noteAutomation from '../illustrations/arch-note-automation-choice.svg?url';
+import noteTokenCost from '../illustrations/arch-note-token-cost-architecture.svg?url';
+import noteDocumentIntelligence from '../illustrations/arch-note-azure-document-intelligence.svg?url';
+import noteAwsAgents from '../illustrations/arch-note-aws-agent-runtime.svg?url';
+import noteAzureAgents from '../illustrations/arch-note-azure-agent-runtime.svg?url';
+import noteSecureWorkflows from '../illustrations/arch-note-secure-agent-workflow.svg?url';
+
+const diagrams: Record<string, { src: string; width: number; height: number }> = {
+  'arch-taskflo.svg': { src: taskflo, width: 1120, height: 674 },
+  'arch-travelbaba.svg': { src: travelbaba, width: 1120, height: 504 },
+  'arch-2xcrypto.svg': { src: twoXCrypto, width: 1120, height: 808 },
+  'arch-bakbak.svg': { src: bakbak, width: 1120, height: 646 },
+  'arch-ordercoro.svg': { src: ordercoro, width: 1120, height: 494 },
+  'arch-clinical-study-portal.svg': { src: clinicalStudyPortal, width: 1120, height: 626 },
+  'arch-insurance-workflows.svg': { src: insuranceWorkflows, width: 1120, height: 592 },
+  'arch-insurance-document-extraction.svg': { src: insuranceDocuments, width: 1120, height: 628 },
+  'arch-corpusvision.svg': { src: corpusvision, width: 1120, height: 628 },
+  'arch-note-why-ai-pilots-fail.svg': { src: notePilots, width: 1120, height: 674 },
+  'arch-note-automation-choice.svg': { src: noteAutomation, width: 1120, height: 642 },
+  'arch-note-token-cost-architecture.svg': { src: noteTokenCost, width: 1120, height: 628 },
+  'arch-note-azure-document-intelligence.svg': { src: noteDocumentIntelligence, width: 1120, height: 628 },
+  'arch-note-aws-agent-runtime.svg': { src: noteAwsAgents, width: 1120, height: 628 },
+  'arch-note-azure-agent-runtime.svg': { src: noteAzureAgents, width: 1120, height: 642 },
+  'arch-note-secure-agent-workflow.svg': { src: noteSecureWorkflows, width: 1120, height: 660 },
+};
+
+interface Props {
+  illustration: string;
+  alt: string;
+  caption?: string;
+}
+const { illustration, alt, caption } = Astro.props;
+const diagram = diagrams[illustration];
+if (!diagram) throw new Error(`Unknown architecture illustration: ${illustration}`);
+---
+<figure class="architecture-diagram">
+  <div class="architecture-scroll" role="region" aria-label="Scrollable architecture diagram" aria-describedby="architecture-scroll-hint" tabindex="0">
+    <img src={diagram.src} alt={alt} width={diagram.width} height={diagram.height} loading="lazy" decoding="async" />
+  </div>
+  <p class="architecture-scroll-hint" id="architecture-scroll-hint">Scroll horizontally to view the full diagram.</p>
+  {caption && <figcaption class="architecture-caption">{caption}</figcaption>}
+</figure>

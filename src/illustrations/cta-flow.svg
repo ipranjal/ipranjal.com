@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" width="720" height="240" role="img" aria-labelledby="cta-flow-title">
+  <title id="cta-flow-title">You, a one-hour call, and a clear next step</title>
+  <path d="M92 106H628" fill="none" stroke="#B6D9FC" stroke-opacity=".45" stroke-width="2"/>
+  <path d="M92 106H628" fill="none" stroke="#663AF3" stroke-width="3" stroke-dasharray="12 16"/>
+  <circle cx="92" cy="106" r="13" fill="#05060F" stroke="#B6D9FC" stroke-width="3"/>
+  <circle cx="360" cy="106" r="18" fill="#05060F" stroke="#A48BFF" stroke-width="4"/>
+  <circle cx="628" cy="106" r="13" fill="#05060F" stroke="#B6D9FC" stroke-width="3"/>
+  <path d="M622 99l12 7-12 7" fill="none" stroke="#B6D9FC" stroke-width="2"/>
+  <text x="92" y="158" fill="#D8ECF8" font-family="IBM Plex Mono, monospace" font-size="16" text-anchor="middle">YOU</text>
+  <text x="360" y="158" fill="#D8ECF8" font-family="IBM Plex Mono, monospace" font-size="16" text-anchor="middle">1-HOUR CALL</text>
+  <text x="628" y="158" fill="#D8ECF8" font-family="IBM Plex Mono, monospace" font-size="16" text-anchor="middle">CLEAR NEXT STEP</text>
+</svg>
