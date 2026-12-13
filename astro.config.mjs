@@ -9,6 +9,7 @@ export default defineConfig({
   image: { dangerouslyProcessSVG: true },
   trailingSlash: 'always',
   build: { format: 'directory' },
+  vite: { resolve: { noExternal: ['@ui-sdk/svelte'] } },
   integrations: [svelte(), {
     name: 'bundled-third-party-notices',
     hooks: {

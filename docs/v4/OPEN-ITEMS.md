@@ -20,4 +20,5 @@
 - [ ] After merge: submit the sitemap in Google Search Console and Bing Webmaster Tools, turn on IndexNow, run the Cloudflare Agent Readiness scan.
 
 ## Found during the build (agent fills this in)
-- Local `pnpm dev` starts, but `/`, `/about/` and `/privacy/` return HTTP 500 with Astro 7.4.0's `Unexpectedly unable to find a component instance for route /` error. `pnpm run check` and `pnpm run build` pass; resolve before browser checks.
+- Local `astro dev` starts, but `/`, `/about/`, `/privacy/`, and `/phase5-check/` return HTTP 500 with Astro 7.4.0's `Unexpectedly unable to find a component instance for route` error; the `/404` fallback also fails. Reproduced after `astro dev --force`. Production build and preview checks pass. This blocks dev-only `window.agent.snapshot()` verification.
+- The current build verifier and tests still target v3 routes and analytics. `pnpm run build` stops at missing `work/index.html`; `pnpm test` has 14 v3-era failures. Phase 9 replaces these checks after Phase 6 adds the v4 routes.

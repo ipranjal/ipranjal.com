@@ -45,7 +45,7 @@ if (toc) {
 
 // 4) Tabs with sliding indicator (Fluent TabList). Markup:
 // <div class="tablist" role="tablist"><button class="tab" role="tab" aria-controls="p1">…</button>…<span class="tab-indicator"></span></div>
-document.querySelectorAll('[role="tablist"]').forEach(list => {
+document.querySelectorAll('.tablist[role="tablist"]').forEach(list => {
   const tabs = [...list.querySelectorAll('[role="tab"]')];
   const ind = list.querySelector('.tab-indicator');
   const select = (t, focus) => {

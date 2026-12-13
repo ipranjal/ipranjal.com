@@ -106,12 +106,12 @@ Build in `src/components/`, styled with the existing tokens:
 
 ## Phase 5: Interactive islands (Svelte + UI SDK)
 In `src/components/islands/`. Each one is hydrated with `client:visible` (or `client:idle`). **The server-rendered fallback contains the full content.**
-- [ ] `WorkFilter.svelte`: UI SDK **Tabs**: All · AI · Fintech · Social · Foodtech · HealthTech · Enterprise; filters the `/work` grid. No-JS fallback: all cards visible.
-- [ ] `Gallery.svelte`: case-study screenshot gallery (UI SDK behaviours for roving focus and selection, keyboard-operable). Only rendered when `gallery.length > 0`.
-- [ ] `Faq.svelte`: FAQ accordion (UI SDK). No-JS fallback: `<details>` list.
-- [ ] `NeedPicker.svelte`: UI SDK **Select**: "What do you need?" (AI workflows & agents · AI product / MVP · Fractional CTO · Founder: build together · Investor: Taskflo) → updates the booking button href to `/call/` (or the Cal.com URL with a prefilled note, if Cal.com supports a query param for it; verify, and otherwise keep the plain link and log it).
-- [ ] **Agent bridge:** follow the UI SDK agent docs for Svelte (`Connect an Agent`, `WebMCP`). Register the islands' actions with WebMCP **only when the browser supports it** (feature-detect). Use the `allow` callback to permit only: switch filter tab, open/close FAQ item, select gallery item, choose a need, follow the booking link. Nothing else.
-- [ ] Add a short "For agents" note to `AGENTS.md` describing the exposed actions.
+- [x] `WorkFilter.svelte`: UI SDK **Tabs**: All · AI · Fintech · Social · Foodtech · HealthTech · Enterprise; filters the `/work` grid. No-JS fallback: all cards visible.
+- [x] `Gallery.svelte`: case-study screenshot gallery (UI SDK behaviours for roving focus and selection, keyboard-operable). Only rendered when `gallery.length > 0`.
+- [x] `Faq.svelte`: FAQ accordion (UI SDK). No-JS fallback: `<details>` list.
+- [x] `NeedPicker.svelte`: UI SDK **Select**: "What do you need?" (AI workflows & agents · AI product / MVP · Fractional CTO · Founder: build together · Investor: Taskflo) → updates the booking button href to `/call/` (or the Cal.com URL with a prefilled note, if Cal.com supports a query param for it; verify, and otherwise keep the plain link and log it).
+- [x] **Agent bridge:** follow the UI SDK agent docs for Svelte (`Connect an Agent`, `WebMCP`). Register the islands' actions with WebMCP **only when the browser supports it** (feature-detect). Use the `allow` callback to permit only: switch filter tab, open/close FAQ item, select gallery item, choose a need, follow the booking link. Nothing else.
+- [x] Add a short "For agents" note to `AGENTS.md` describing the exposed actions.
 - **Done when:** keyboard-only use works, the components show up in UI SDK's `agent.snapshot()` (or the documented Svelte equivalent) in dev, and JS-off rendering still shows everything.
 
 ## Phase 6: Pages

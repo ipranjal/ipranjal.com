@@ -1,6 +1,8 @@
 /* tastemaker: Editorial Index | technical/editorial | N2 H1 Ft5 | palette: supplied Midnight Blueprint, no seed
  * arc: promise -> blockers -> method(F4) -> evidence -> guide(C1) -> offers(F6) -> close
  * critique: ShowTell 4 | Phil 4 | Hier 5 | Spec 5 | Restr 4 | Var 4 | ColorHarm 4 | MoodTone 5 | Type 4 | Spatial 4 | Pref 4 */
+@import '@ui-sdk/core/web.css';
+
 :root {
   color-scheme: dark;
   --bg: #05060f;
@@ -34,6 +36,21 @@
   --radius: .5rem;
   --panel-radius: .75rem;
   --ease: cubic-bezier(.23, 1, .32, 1);
+  --ui-background: var(--bg);
+  --ui-foreground: var(--text);
+  --ui-muted: var(--surface);
+  --ui-muted-foreground: var(--muted);
+  --ui-border: var(--stroke-2);
+  --ui-input: var(--stroke-2);
+  --ui-primary: var(--accent);
+  --ui-primary-foreground: var(--white);
+  --ui-ring: var(--blue);
+  --ui-ring-border: var(--blue);
+  --ui-radius: var(--radius);
+  --ui-font-size: .9375rem;
+  --ui-line-height: 1.65;
+  --ui-font-sans: 'IBM Plex Sans', sans-serif;
+  --ui-font-mono: 'IBM Plex Mono', monospace;
   font: 100%/1.65 'IBM Plex Sans', sans-serif;
   font-optical-sizing: auto;
   background: var(--bg);

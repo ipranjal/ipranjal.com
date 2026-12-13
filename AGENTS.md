@@ -26,7 +26,7 @@ You are building **v4** of Pranjal Pandey's personal site: a visual-first, proof
 - Every page works with JavaScript off; islands only enhance.
 - Work on branch `v4`. **Never push to `main`** (it deploys to production). Finish with a PR.
 
-## Agent-operable UI (filled in during phase 5)
+## For agents
 The islands expose these actions to in-browser agents (WebMCP, when supported), behind an `allow` list:
 - `/work/`: switch the category filter tab
 - `/work/<slug>/`: select a gallery image
