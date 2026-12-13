@@ -26,11 +26,27 @@
       page_referrer: document.referrer ? new URL(document.referrer).origin + new URL(document.referrer).pathname : '',
       ...campaign,
     });
+    const caseStudy = location.pathname.match(/^\/work\/([^/]+)\/?$/);
+    if (caseStudy) gtag('event', 'case_study_view', { project: caseStudy[1] });
+
     document.addEventListener('click', event => {
       const link = event.target instanceof Element ? event.target.closest('a') : null;
       if (!link) return;
-      if (['visit', 'workflow'].includes(link.dataset.taskflo)) {
-        gtag('event', 'taskflo_click', { action: link.dataset.taskflo, location: link.dataset.taskfloLocation });
+      const destination = new URL(link.href, location.href);
+      const eventLocation = link.dataset.analyticsLocation || location.pathname;
+
+      if (destination.pathname === '/call/' || (
+        destination.hostname === 'cal.com' && destination.pathname === '/ipranjal/intro'
+      )) gtag('event', 'call_click', { location: eventLocation });
+      if (destination.protocol === 'mailto:') gtag('event', 'email_click', { location: eventLocation });
+
+      const taskfloAction = link.dataset.taskflo;
+      const isTaskfloLink = ['taskflo.ai', 'www.taskflo.ai'].includes(destination.hostname);
+      if (['visit', 'workflow'].includes(taskfloAction) || isTaskfloLink) {
+        gtag('event', 'taskflo_click', {
+          action: taskfloAction || 'visit',
+          location: link.dataset.taskfloLocation || eventLocation,
+        });
       }
     });
     const google = document.createElement('script');

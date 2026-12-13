@@ -139,7 +139,7 @@ Copy and layout per `website-content-v4.md` (section numbers in brackets).
 - **Done when:** `dist/` contains robots.txt, sitemap.xml, llms.txt, llms-full.txt and all `.md` mirrors, and each HTML page's `alternate` link resolves.
 
 ## Phase 8: Analytics
-- [ ] GA4 only, on the live domain, honouring the opt-out. Events: `call_click` (any link to `/call/` or the Cal.com URL, with a `location` param), `email_click` (`mailto:`), `case_study_view` (page view on `/work/<slug>/`, with `project`), and the existing `taskflo_click`. Nothing else.
+- [x] GA4 only, on the live domain, honouring the opt-out. Events: `call_click` (any link to `/call/` or the Cal.com URL, with a `location` param), `email_click` (`mailto:`), `case_study_view` (page view on `/work/<slug>/`, with `project`), and the existing `taskflo_click`. Nothing else.
 
 ## Phase 9: Verification
 - [ ] Rewrite `scripts/verify-build.mjs` for v4. **Required outputs:** `index.html`, `404.html`, `work/index.html`, the 5 `work/<slug>/index.html`, `work-with-me/index.html`, `about/index.html`, `notes/index.html`, `research/index.html`, `agents/index.html`, `privacy/index.html`, `call/index.html`, the redirect pages, `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, `rss.xml`, `CNAME`, `.nojekyll`, the md mirrors, and the font/GSAP licences.
