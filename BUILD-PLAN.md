@@ -84,11 +84,11 @@ ipranjal-website/
 - **Done when:** the collection type-checks and every fact traces back to `docs/v4`.
 
 ## Phase 3: Layout & globals
-- [ ] Nav: Work · Work with me · About · Notes · primary button **Book a free intro call ↗** → `/call/`.
-- [ ] Footer per content file §0: "Written by a human. Readable by agents." · Research · For AI agents (`/agents/`) · Taskflo AI ↗ · LinkedIn ↗ · GitHub ↗ · email · © · Privacy.
-- [ ] `CtaBlock.astro`: the global CTA (with a small blueprint diagram: you → 1-hour call → next step). Rendered at the end of every page except 404.
-- [ ] SEO in `Layout.astro`: title, description, canonical, OG/Twitter, `og:image` (per-page override, default portrait), `<link rel="alternate" type="text/markdown" href="<page>.md">` when the page has a mirror, sitemap link.
-- [ ] JSON-LD (in the layout; per-page additions via a prop): `Person` (name, url, email, jobTitle "AI systems builder · Founder, Taskflo AI", alumniOf IIT Jodhpur, sameAs LinkedIn/GitHub/Scholar, knowsAbout [AI agents, workflow automation, multi-agent systems, system architecture]) and `WebSite` on every page. Keep `BlogPosting` for notes.
+- [x] Nav: Work · Work with me · About · Notes · primary button **Book a free intro call ↗** → `/call/`.
+- [x] Footer per content file §0: "Written by a human. Readable by agents." · Research · For AI agents (`/agents/`) · Taskflo AI ↗ · LinkedIn ↗ · GitHub ↗ · email · © · Privacy.
+- [x] `CtaBlock.astro`: the global CTA (with a small blueprint diagram: you → 1-hour call → next step). Rendered at the end of every page except 404.
+- [x] SEO in `Layout.astro`: title, description, canonical, OG/Twitter, `og:image` (per-page override, default portrait), `<link rel="alternate" type="text/markdown" href="<page>.md">` when the page has a mirror, sitemap link.
+- [x] JSON-LD (in the layout; per-page additions via a prop): `Person` (name, url, email, jobTitle "AI systems builder · Founder, Taskflo AI", alumniOf IIT Jodhpur, sameAs LinkedIn/GitHub/Scholar, knowsAbout [AI agents, workflow automation, multi-agent systems, system architecture]) and `WebSite` on every page. Keep `BlogPosting` for notes.
 - **Done when:** every page shares the layout, and the Rich Results test shape is valid (check the JSON with `JSON.parse` in tests).
 
 ## Phase 4: Static visual components (Astro)
