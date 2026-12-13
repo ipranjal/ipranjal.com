@@ -151,7 +151,8 @@ Copy and layout per `website-content-v4.md` (section numbers in brackets).
 
 ## Phase 10: Hand-off
 - [ ] Update `docs/v4/OPEN-ITEMS.md` with: every omitted `[CONFIRM]` value (per project), screenshots needed (per project, device type), the Cal.com event to create (`/ipranjal/intro`, 60 min, 4 questions from content file §10), and the post-launch steps (Search Console and Bing submission, IndexNow, Cloudflare Agent Readiness scan, monthly AI-answer check).
-- [ ] Push branch `v4`, open a PR titled "ipranjal.com v4: proof-of-work site", with a summary plus screenshots in the description. **Do not merge.**
+- [x] Push branch `v4`.
+- [ ] Open a PR titled "ipranjal.com v4: proof-of-work site", with a summary plus screenshots in the description. **Do not merge.** GitHub rejected PR creation because the account must be a collaborator.
 
 ---
 

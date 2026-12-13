@@ -28,4 +28,5 @@
 - Saved screenshots for every page and a mobile Lighthouse run remain outstanding. An older homepage screenshot exists at `screenshots/home-375.png`, but its viewport dimensions are unconfirmed.
 - The Work with me content test counts prose paragraphs (under 250 words); counting every visible heading, label and caption yields 267 words, so confirm whether those UI labels count toward the page budget.
 - Lighthouse was not run locally; record mobile performance, SEO and accessibility results before calling Phase 9 complete.
+- Branch `v4` is pushed at commit `3f72016`. PR creation through GitHub GraphQL and REST was rejected with `must be a collaborator`; a repository collaborator must open it.
 - After launch: submit the sitemap in Google Search Console and Bing Webmaster Tools, enable IndexNow, run the Cloudflare Agent Readiness scan, and check AI answers monthly.
