@@ -4,6 +4,7 @@
 /dist/
 /.astro/
 /.venv/
+__pycache__/
 .DS_Store
 
 # Beads / Dolt files (added by bd init)
