@@ -1,0 +1,23 @@
+# OPEN-ITEMS: ipranjal.com v4
+
+*Things the build can't decide alone. The agent adds to this file during the build; Pranjal answers here. Items are omitted from the live site until resolved.*
+
+## Pranjal to provide
+### Per project
+| Project | Missing |
+|---|---|
+| Taskflo AI | Full stack (languages, policy engine, LLM providers); Studio screenshot or demo |
+| TravelBaba | Years; exact work done (the drafted "What I did" bullets need approval); stack; permission to show 500+ agents / 1K+ itineraries / 150+ countries; founder quote; screenshots (laptop) |
+| 2xCrypto | Years; stack; wallet details (chains, key management); team size; outcomes (users, coins, volume, uptime); founder quote; screenshots (laptop) |
+| BakBak | Years; exact architecture and AI work; stack; permission to show "1,000+ neighbours"; founder quote; screenshots (phone) |
+| CORO (Ordercoro) | App years (vs 2017 architecture); flows built; backend stack; the stats from ordercoro.com; founder quote; screenshots (phone) |
+| uMotif | Exact role; years; stack; problem; permission to name uMotif and show screens |
+| Insurance work (anonymised) | OK to show anonymised architecture diagrams |
+| Corpusvision | List or logos of client apps |
+
+### Setup
+- [ ] Create the Cal.com event **"Free intro call"**: 60 min, Google Meet, slug `intro` (→ `https://cal.com/ipranjal/intro`), with the 4 questions from content file §10. The build points `/call/` there.
+- [ ] After merge: submit the sitemap in Google Search Console and Bing Webmaster Tools, turn on IndexNow, run the Cloudflare Agent Readiness scan.
+
+## Found during the build (agent fills this in)
+- Local `pnpm dev` starts, but `/`, `/about/` and `/privacy/` return HTTP 500 with Astro 7.4.0's `Unexpectedly unable to find a component instance for route /` error. `pnpm run check` and `pnpm run build` pass; resolve before browser checks.

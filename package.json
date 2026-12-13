@@ -2,11 +2,12 @@
   "name": "ipranjal-website",
   "version": "1.0.0",
   "private": true,
+  "packageManager": "pnpm@10.32.1",
   "type": "module",
-  "engines": { "node": ">=22.12.0" },
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
-    "predev": "node scripts/package-guides.mjs",
-    "prebuild": "node scripts/package-guides.mjs",
     "dev": "astro dev",
     "check": "astro check",
     "build": "astro build && node scripts/verify-build.mjs",
@@ -14,11 +15,15 @@
     "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
+    "@astrojs/svelte": "^9.1.7",
     "@fontsource/ibm-plex-mono": "^5.2.0",
     "@fontsource/ibm-plex-sans": "^5.2.0",
     "@fontsource/syne": "^5.2.0",
+    "@ui-sdk/core": "0.1.0-beta.25",
+    "@ui-sdk/svelte": "0.1.0-beta.25",
     "astro": "^7.4.0",
-    "gsap": "^3.15.0"
+    "gsap": "^3.15.0",
+    "svelte": "^5.61.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",

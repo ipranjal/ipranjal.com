@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import svelte from '@astrojs/svelte';
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 
 export default defineConfig({
@@ -8,7 +9,7 @@ export default defineConfig({
   image: { dangerouslyProcessSVG: true },
   trailingSlash: 'always',
   build: { format: 'directory' },
-  integrations: [{
+  integrations: [svelte(), {
     name: 'bundled-third-party-notices',
     hooks: {
       'astro:build:done': async ({ dir }) => {

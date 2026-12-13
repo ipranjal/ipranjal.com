@@ -1,36 +1,35 @@
 # ipranjal.com
 
-Pranjal Pandey's personal website, built with Astro and deployed to GitHub Pages.
+Pranjal Pandey's personal site, built with Astro and Svelte 5 islands and deployed to GitHub Pages.
 
 ## Development
 
-Requires Node 24 LTS, npm, `zip` and `unzip`.
+Requires Node 22.12 or newer and pnpm 10.32.1.
 
 ```sh
-npm ci
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 Validate and preview:
 
 ```sh
-npm run check
-npm run build
-npm test
-npm run preview
+pnpm run check
+pnpm run build
+pnpm test
+pnpm run preview
 ```
 
 ## Editing
 
-- Contact details and provider URLs: [src/data/site.ts](src/data/site.ts)
-- Essays and research: [src/content/](src/content/). Writing drafts and future-dated essays stay unpublished.
-- Images: [src/assets/](src/assets/); shared styles: [src/styles/global.css](src/styles/global.css)
-- Free guides: [public/files/](public/files/). Builds regenerate the two-guide ZIP.
+- Page copy, visual specifications and canonical facts: [docs/v4/](docs/v4/)
+- Work and writing content: [src/content/](src/content/)
+- Site links and structured content: [src/data/site.ts](src/data/site.ts)
+- Images and illustrations: [src/assets/](src/assets/) and [src/illustrations/](src/illustrations/)
+- Shared styles: [src/styles/global.css](src/styles/global.css)
 
-Kit owns signup and confirmation: signup redirects to `/thanks/`, email confirmation to `/welcome/`. Configure both redirects in Kit. Keep download links on Welcome.
-
-Analytics run only on the live domain; visitors can opt out on Privacy. Verify real email delivery, bookings and tracking before release.
+The site has no newsletter, guide downloads or Kit integration.
 
 ## Deployment
 
-Pushing to `main` runs the [Pages workflow](.github/workflows/deploy.yml), validates the site and deploys only `dist/`. Local builds do not publish changes.
+The GitHub Pages workflow runs on pushes to `main` and deploys validated `dist/` output. Local builds do not publish changes.
