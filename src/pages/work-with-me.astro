@@ -58,7 +58,7 @@ const faqPage = {
       <div class="offer-grid">
         {offers.map((offer, index) => (
           <article class="offer-card">
-            <Illustration name={['method-diagnose', 'method-build', 'method-decide'][index]} />
+            <Illustration name={(['method-diagnose', 'method-build', 'method-decide'] as const)[index]} />
             <p class="offer-typical mono">{offer.typical}</p>
             <h3>{offer.title}</h3>
             <p>{offer.description}</p>
