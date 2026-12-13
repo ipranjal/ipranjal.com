@@ -72,9 +72,13 @@
 <style>
   .need-picker {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--s4);
+  }
+
+  .need-picker :global(.button),
+  .need-picker-fallback .button {
+    justify-self: start;
   }
 
   .need-picker :global([data-slot='select-label']),

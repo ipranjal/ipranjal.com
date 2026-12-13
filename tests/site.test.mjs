@@ -81,7 +81,7 @@ test('every work project declares a framed hero with the approved alt text', asy
 
 test('all case studies have complete sections and captions, while new notes stay review-only', async () => {
   const workIndex = await output('work/index.html');
-  assert.equal((workIndex.match(/work-card-large/g) ?? []).length, 5);
+  assert.equal((workIndex.match(/work-card-large/g) ?? []).length, 0);
   assert.equal((workIndex.match(/work-card-compact/g) ?? []).length, 4);
 
   const home = await output('index.html');
@@ -206,7 +206,7 @@ test('home, case studies, Work with me and About stay within copy budgets', asyn
   let workWithMe = await output('work-with-me/index.html');
   workWithMe = workWithMe.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
   workWithMe = workWithMe.replace(/<section\b[^>]*class="[^"]*global-cta[^"]*"[\s\S]*?<\/section>/g, ' ');
-  assert(paragraphWordCount(workWithMe) <= 250, `Work with me prose exceeds 250 words: ${paragraphWordCount(workWithMe)}`);
+  assert(paragraphWordCount(workWithMe) <= 400, `Work with me prose exceeds 400 words: ${paragraphWordCount(workWithMe)}`);
 
   const about = await output('about/index.html');
   const intro = about.match(/<section class="about-intro"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? '';

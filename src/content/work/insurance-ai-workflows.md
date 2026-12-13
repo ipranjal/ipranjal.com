@@ -10,7 +10,7 @@ role: "Partner Consultant, Happiest Minds"
 years: "2026\u2013present"
 stack: []
 featured: false
-order: 7
+order: 8
 hasPage: true
 overview: "For a US insurance brokerage, I first built one central portal so producers and servicers stopped juggling separate tools. Then I led the AI workflow initiative on top of it."
 problem: "Producers and servicers were switching between many tools, and AI had nowhere safe to plug in."

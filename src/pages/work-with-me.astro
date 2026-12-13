@@ -2,7 +2,6 @@
 import Layout from '../layouts/Layout.astro';
 import Faq from '../components/islands/Faq.svelte';
 import NeedPicker from '../components/islands/NeedPicker.svelte';
-import Chips from '../components/Chips.astro';
 import Illustration from '../components/Illustration.astro';
 import StepFlow from '../components/StepFlow.astro';
 import { faq, notFit, offers, site, steps } from '../data/site';
@@ -32,36 +31,40 @@ const faqPage = {
 };
 ---
 <Layout
+  showCta={false}
   title="Work with me | Pranjal Pandey"
   description="AI workflows and agents, AI products and MVPs, or a fractional CTO. Every engagement starts with a free one-hour call."
   markdownHref="/work-with-me.md"
   structuredData={[service, faqPage]}
 >
   <div class="wrap section-frame">
-    <header class="page-heading">
-      <p class="eyebrow">For founders and companies</p>
-      <h1>I build. I don't just advise.</h1>
-      <p class="lead">A few projects at a time. Every engagement starts with a free one-hour call. No rate card; we scope it together.</p>
+    <header class="page-heading wwm-hero">
+      <div class="wwm-hero-copy">
+        <p class="eyebrow">For founders and companies</p>
+        <h1>I build. I don't just advise.</h1>
+        <p class="lead">A few projects at a time. Every engagement starts with a free one-hour call. No rate card; we scope it together.</p>
+        <ul class="wwm-facts" aria-label="How engagements work">
+          <li><span class="mono">01</span>Free 1-hour call</li>
+          <li><span class="mono">02</span>Scoped together</li>
+          <li><span class="mono">03</span>Runs in your cloud</li>
+        </ul>
+        <div class="actions"><a class="button" href="/call/">Book a free intro call <span aria-hidden="true">&#8599;</span></a><a class="button button-secondary" href="/work/">See my work <span aria-hidden="true">&#8594;</span></a></div>
+      </div>
+      <Illustration name="choose-business" />
     </header>
 
     <section class="section" aria-labelledby="offers-title">
       <div class="section-intro"><div><p class="eyebrow">What I take on</p><h2 id="offers-title">Build something useful.</h2></div></div>
       <div class="offer-grid">
-        <article class="offer-card">
-          <Illustration name="method-diagnose" />
-          <h3>{offers[0].title}</h3>
-          <p>{offers[0].description}</p>
-        </article>
-        <article class="offer-card">
-          <Illustration name="method-build" />
-          <h3>{offers[1].title}</h3>
-          <p>{offers[1].description}</p>
-        </article>
-        <article class="offer-card">
-          <Illustration name="method-decide" />
-          <h3>{offers[2].title}</h3>
-          <p>{offers[2].description}</p>
-        </article>
+        {offers.map((offer, index) => (
+          <article class="offer-card">
+            <Illustration name={['method-diagnose', 'method-build', 'method-decide'][index]} />
+            <p class="offer-typical mono">{offer.typical}</p>
+            <h3>{offer.title}</h3>
+            <p>{offer.description}</p>
+            <ul class="offer-includes">{offer.includes.map(item => <li>{item}</li>)}</ul>
+          </article>
+        ))}
       </div>
       <aside class="sprint-card">
         <Illustration name="method-decide" />
@@ -98,17 +101,25 @@ const faqPage = {
 
     <section class="section not-fit-section" aria-labelledby="not-fit-title">
       <div class="section-intro"><div><p class="eyebrow">A useful boundary</p><h2 id="not-fit-title">Not a fit if…</h2></div></div>
-      <Chips items={notFit} ariaLabel="Not a fit if" />
+      <ul class="not-fit-list" aria-label="Not a fit if">
+        {notFit.map(item => <li><span class="not-fit-mark" aria-hidden="true">&#215;</span>{item}</li>)}
+      </ul>
     </section>
 
-    <section class="section" aria-labelledby="faq-title">
-      <div class="section-intro"><div><p class="eyebrow">Questions</p><h2 id="faq-title">Frequently asked.</h2></div></div>
+    <section class="section faq-section" aria-labelledby="faq-title">
+      <div class="faq-aside"><p class="eyebrow">Questions</p><h2 id="faq-title">Frequently asked.</h2><p class="muted">Something else? Email <a href={`mailto:${site.email}`}>{site.email}</a>.</p></div>
       <Faq items={faq} client:visible />
     </section>
 
     <section class="section booking-section" aria-labelledby="booking-title">
-      <div class="section-intro"><div><p class="eyebrow">Start with a conversation</p><h2 id="booking-title">What do you need?</h2></div></div>
-      <NeedPicker client:visible />
+      <div class="booking-card">
+        <div class="booking-copy">
+          <p class="eyebrow">Start with a conversation</p>
+          <h2 id="booking-title">What do you need?</h2>
+          <p class="muted">Pick one and book a free hour. It's added to the booking, so we start on the right foot.</p>
+        </div>
+        <NeedPicker client:visible />
+      </div>
     </section>
   </div>
 </Layout>

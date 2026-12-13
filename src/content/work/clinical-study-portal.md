@@ -13,7 +13,7 @@ stack:
   - "Go"
   - "PHP"
 featured: false
-order: 6
+order: 7
 hasPage: true
 overview: "A pre-enrollment portal for a clinical-study platform. Prospective participants learn about a study and answer pre-screening questions before site review."
 problem: "Studies need the right participants, and finding them by hand is slow."

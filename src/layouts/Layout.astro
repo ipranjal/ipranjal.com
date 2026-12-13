@@ -122,6 +122,7 @@ const isCurrent = (href: string) => {
     <script type="application/ld+json" set:html={jsonLd} />
     <slot name="head" />
     <Analytics />
+    <script is:inline>if (matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('motion-ok');</script>
   </head>
   <body data-home={home ? 'true' : undefined}>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -177,5 +178,6 @@ const isCurrent = (href: string) => {
       });
     </script>
     <script type="module" src="/motion.js"></script>
+    <script>import '../scripts/reveal';</script>
   </body>
 </html>

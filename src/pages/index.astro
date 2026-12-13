@@ -56,11 +56,11 @@ const notes = (await publishedWriting()).slice(0, 3);
     <section class="section selected-work" aria-labelledby="selected-work-title">
       <header class="section-intro">
         <div><p class="eyebrow">01 / SELECTED WORK</p><h2 id="selected-work-title">A few things I've built.</h2></div>
-        <p class="mono">5 OF MANY · MORE ON <a href="/work/">/WORK</a></p>
+        <p class="mono">6 OF MANY · MORE ON <a href="/work/">/WORK</a></p>
       </header>
-      <div class="selected-work-list">
+      <div class="work-grid selected-work-grid">
         {projects.map((entry, index) => (
-          <WorkCard entry={entry} variant={index === 0 ? 'large' : 'compact'} priority={index === 0} />
+          <WorkCard entry={entry} variant="compact" priority={index === 0} />
         ))}
       </div>
     </section>

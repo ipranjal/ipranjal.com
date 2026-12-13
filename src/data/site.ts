@@ -14,13 +14,14 @@ export const navigation = [
   { label: 'Work with me', href: '/work-with-me/' },
   { label: 'About', href: '/about/' },
   { label: 'Notes', href: '/notes/' },
+  { label: 'Research', href: '/research/' },
 ];
 
 export const stats = [
-  { value: '13', label: 'years building' },
+  { value: '13+', label: 'years building' },
   { value: '19', label: 'age I founded my first company' },
   { value: 'PhD', label: 'M.Tech + PhD, IIT Jodhpur', detail: 'AI and Multi-Agent Systems' },
-  { value: '5', label: 'industries', detail: 'AI · fintech · social · foodtech · healthtech' },
+  { value: '5+', label: 'industries', detail: 'AI · fintech · social · foodtech · healthtech' },
 ];
 
 export const offers = [
@@ -28,24 +29,30 @@ export const offers = [
     title: 'AI workflows & agents',
     description: 'Automate a real process, with permissions, approvals and logs. Runs in your cloud.',
     icon: 'connected-nodes',
+    typical: '4–8 weeks',
+    includes: ['Map the process and find where AI fits', 'Build with permissions, approvals and audit logs', 'Deploy in your own AWS or Azure account'],
   },
   {
     title: 'AI products & MVPs',
     description: 'From idea to launched v1: product, AI and infrastructure.',
     icon: 'rocket',
+    typical: '6–12 weeks',
+    includes: ['Product, AI and infrastructure, end to end', 'Weekly demos you can click through', 'A launch-ready v1, not a prototype'],
   },
   {
     title: 'Fractional CTO',
     description: 'Architecture, hiring, reviews and roadmap, without a full-time hire.',
     icon: 'compass',
+    typical: 'Monthly',
+    includes: ['Architecture and code reviews', 'Hiring and vendor decisions', 'A roadmap your team can run'],
   },
 ];
 
 export const steps = [
-  { number: '01', title: 'Free call', detail: '60 min' },
-  { number: '02', title: 'Written proposal', detail: '' },
-  { number: '03', title: 'Build', detail: 'With weekly demos' },
-  { number: '04', title: 'Handover & docs', detail: '' },
+  { number: '01', title: 'Free call', detail: 'One hour on your problem. You leave with a clear next step.' },
+  { number: '02', title: 'Written proposal', detail: 'Scope, timeline and price in writing within a few days.' },
+  { number: '03', title: 'Build', detail: 'Weekly demos of working software, not status reports.' },
+  { number: '04', title: 'Handover & docs', detail: 'Docs, a walkthrough and a team that can run it.' },
 ];
 
 export const timelineShort = [

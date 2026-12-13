@@ -9,8 +9,8 @@ tags:
 role: "Built the document analyzers"
 stack:
   - "Azure Content Understanding"
-featured: false
-order: 8
+featured: true
+order: 2
 hasPage: true
 overview: "Insurance work runs on documents. I built Azure Content Understanding analyzers that turn insurance documents into structured fields that other systems can use."
 problem: "Key data is locked inside PDFs, scans and attachments that people retype by hand."
