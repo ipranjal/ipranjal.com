@@ -75,10 +75,10 @@ ipranjal-website/
     featured: boolean = false, order: number, hasPage: boolean = true,
     problem?: string, architecture: { illustration: string, alt: string },   // src/illustrations/arch-<slug>.svg
     whatIDid: string[] (max 3), outcomes: {value:string,label:string}[] = [],
-    quote?: {text, name, role}, hero?: {image: image(), alt, device: enum(['laptop','phone'])},
+    quote?: {text, name, role}, hero: {image: image(), alt, device: enum(['laptop','phone']), framed: boolean},
     gallery: {image: image(), alt, device}[] = [], status?: string, draft: boolean = false
   ```
-- [x] Create `src/content/work/`: `taskflo.md`, `travelbaba.md`, `2xcrypto.md`, `bakbak.md`, `ordercoro.md` (featured, `hasPage: true`, order 1–5 in that order) + `umotif.md`, `insurance-ai-workflows.md`, `insurance-document-extraction.md`, `corpusvision.md` (`featured: false`; `hasPage: false` until their content is confirmed). Fill only from content file §1–§3; omit `[CONFIRM]` values and log them.
+- [x] Create nine `src/content/work/` entries: five featured projects (order 1–5) plus `clinical-study-portal.md`, `insurance-ai-workflows.md`, `insurance-document-extraction.md` and `corpusvision.md`. Every entry has a page and framed hero; omit unconfirmed fields and log them.
 - [x] Rewrite `src/data/site.ts` for v4: `site` (name, email, url, linkedin, github, scholar, taskflo, call), `navigation` (Work, Work with me, About, Notes), `stats` (4 proof tiles), `offers` (3), `steps` (4 "how it works" steps), `timelineShort` (home, 8 rows incl. PureSoftware and Happiest Minds), `timeline` (full, from `about.md`), `beliefs` (only if used), `faq` (5), `notFit` (3 chips), `doors` (2).
 - [x] Add `src/lib/work.ts`: `featuredWork()`, `allWork()`, `workPages()`, sorted by `order`.
 - **Done when:** the collection type-checks and every fact traces back to `docs/v4`.
@@ -88,13 +88,13 @@ ipranjal-website/
 - [x] Footer per content file §0: "Written by a human. Readable by agents." · Research · For AI agents (`/agents/`) · Taskflo AI ↗ · LinkedIn ↗ · GitHub ↗ · email · © · Privacy.
 - [x] `CtaBlock.astro`: the global CTA (with a small blueprint diagram: you → 1-hour call → next step). Rendered at the end of every page except 404.
 - [x] SEO in `Layout.astro`: title, description, canonical, OG/Twitter, `og:image` (per-page override, default portrait), `<link rel="alternate" type="text/markdown" href="<page>.md">` when the page has a mirror, sitemap link.
-- [x] JSON-LD (in the layout; per-page additions via a prop): `Person` (name, url, email, jobTitle "AI systems builder · Founder, Taskflo AI", alumniOf IIT Jodhpur, sameAs LinkedIn/GitHub/Scholar, knowsAbout [AI agents, workflow automation, multi-agent systems, system architecture]) and `WebSite` on every page. Keep `BlogPosting` for notes.
+- [x] JSON-LD (in the layout; per-page additions via a prop): `Person` (name, url, email, jobTitle "AI systems builder · Founder, Taskflo AI", alumniOf IIT Jodhpur, sameAs LinkedIn/GitHub/Scholar, knowsAbout [Document intelligence, Agentic AI, AI architecture, AWS, Azure, Multi-agent systems]) and `WebSite` on every page. Keep `BlogPosting` for notes.
 - **Done when:** every page shares the layout, and the Rich Results test shape is valid (check the JSON with `JSON.parse` in tests).
 
 ## Phase 4: Static visual components (Astro)
 Build in `src/components/`, styled with the existing tokens:
 - [x] `StatTiles.astro`: 2–4 tiles (big mono value + label). Home proof strip, case-study at-a-glance, outcomes.
-- [x] `DeviceFrame.astro`: laptop/phone frame around an `astro:assets` image, with blue-tint treatment. **If there's no image, render the project's architecture SVG inside the frame** (never an empty box, never "coming soon" text).
+- [x] `DeviceFrame.astro`: use responsive `Picture` output (AVIF/WebP) in a 16:9 container. `framed: true` renders supplied device mockup bare; CSS device shell is only for raw screenshots. Missing featured heroes fail verification. Architecture SVGs never appear in cards or heroes.
 - [x] `WorkCard.astro`: frame + name + category chip + one-liner + role chip; large/alternating variant for home, compact for `/work`.
 - [x] `ArchitectureDiagram.astro`: renders `src/illustrations/arch-<slug>.svg` full width with a caption.
 - [x] **Author 5 architecture SVGs** `arch-taskflo|travelbaba|2xcrypto|bakbak|ordercoro.svg` from the flows in content file §3. Match the existing illustration style: thin `#B6D9FC` strokes, mono labels, one violet (`#663AF3`/`#A48BFF`) highlighted path, transparent background, accessible `<title>`. Also a small `cta-flow.svg` and `steps-flow.svg` if needed.
@@ -116,9 +116,9 @@ In `src/components/islands/`. Each one is hydrated with `client:visible` (or `cl
 
 ## Phase 6: Pages
 Copy and layout per `website-content-v4.md` (section numbers in brackets).
-- [x] `/` [§1]: hero (portrait + simplified motion from `src/scripts/home.ts`; static on mobile and with `prefers-reduced-motion`) → StatTiles → 2 DoorCards → selected work (5 large alternating WorkCards + "5 OF MANY · MORE ON /WORK") → Method → TaskfloShowcase → horizontal Timeline → CtaBlock. **≤ 150 words outside the cards.**
-- [x] `/work/` [§2]: heading + line + `WorkFilter` + grid of all work (cards with `hasPage` link to their case study; others are non-link cards) → CtaBlock.
-- [x] `/work/[slug]/` [§3] (generated from `workPages()`): hero DeviceFrame + name/one-liner/link → at-a-glance StatTiles (Role · Years · Industry · Stack chips; omit missing) → problem (large) → ArchitectureDiagram → 3 bullets → Gallery (if any) → outcomes (if any) → Quote (if any) → next project → CtaBlock. Add `CreativeWork` + `BreadcrumbList` JSON-LD. **≤ 180 words.**
+- [x] `/` [§1]: hero (portrait + simplified motion from `src/scripts/home.ts`; static on mobile and with `prefers-reduced-motion`) → StatTiles → 2 DoorCards → selected work (five featured cards, first larger) → latest 3 note cards with banners → Method → TaskfloShowcase → horizontal Timeline → CtaBlock. **≤ 150 words outside the cards.**
+- [x] `/work/` [§2]: heading + `WorkFilter` + all nine case studies; five featured cards are larger and four non-featured cards compact. Each links to its case study. Server-rendered fallback shows every card.
+- [x] `/work/[slug]/` [§3] (generated from `workPages()`): hero image + facts strip → overview/problem → “What it does” → ArchitectureDiagram and caption in “How it fits together” → “What I did” → next project → CtaBlock. Add `CreativeWork` + `BreadcrumbList` JSON-LD. **≤ 180 words.**
 - [x] `/work-with-me/` [§4]: heading → 3 offer cards with icons → sprint strip → StepFlow → `#founders` (2 cards) → not-a-fit chips → `Faq` island → `NeedPicker` + CtaBlock. Add `ProfessionalService` (3 `Offer`s, **no price**), `FAQPage` JSON-LD.
 - [x] `/about/` [§5]: portrait + ≤ 120 words + vertical Timeline + links.
 - [x] `/notes/` [§6]: the existing writing index and articles moved from `/writing/` to `/notes/` (`src/pages/notes/index.astro`, `notes/[...slug].astro`); update `lib/writing.ts` links, RSS and WritingCard.
@@ -134,7 +134,7 @@ Copy and layout per `website-content-v4.md` (section numbers in brackets).
 - [x] `src/lib/agent-text.ts`: one function per page type that turns collection data plus `site.ts` into clean Markdown (shared by the mirrors and llms files, so nothing drifts).
 - [x] Markdown mirrors as static endpoints: `/index.md`, `/work.md`, `/work/<slug>.md`, `/work-with-me.md`, `/about.md`, `/agents.md`, `/notes/<slug>.md`, `/research.md`. Content-Type `text/markdown; charset=utf-8`.
 - [x] `/llms.txt` (llmstxt.org format: `# Pranjal Pandey`, `> summary`, sections: About, Work (links to .md mirrors), Work with me, Contact & booking, Optional: notes, research) and `/llms-full.txt` (all mirrors concatenated).
-- [x] OG images: per case study, generate 1200×630 from the hero screenshot (or the architecture SVG) with `getImage`; pass it to the Layout. Home/About use the portrait.
+- [x] OG images: generate each case-study image from its hero and each note image from its banner with `getImage`; pass to Layout. Home/About use the portrait.
 - [x] RSS: `/rss.xml` points to `/notes/` URLs.
 - **Done when:** `dist/` contains robots.txt, sitemap.xml, llms.txt, llms-full.txt and all `.md` mirrors, and each HTML page's `alternate` link resolves.
 
@@ -142,17 +142,18 @@ Copy and layout per `website-content-v4.md` (section numbers in brackets).
 - [x] GA4 only, on the live domain, honouring the opt-out. Events: `call_click` (any link to `/call/` or the Cal.com URL, with a `location` param), `email_click` (`mailto:`), `case_study_view` (page view on `/work/<slug>/`, with `project`), and the existing `taskflo_click`. Nothing else.
 
 ## Phase 9: Verification
-- [x] Rewrite `scripts/verify-build.mjs` for v4. **Required outputs:** `index.html`, `404.html`, `work/index.html`, the 5 `work/<slug>/index.html`, `work-with-me/index.html`, `about/index.html`, `notes/index.html`, `research/index.html`, `agents/index.html`, `privacy/index.html`, `call/index.html`, the redirect pages, `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, `rss.xml`, `CNAME`, `.nojekyll`, the md mirrors, and the font/GSAP licences.
+- [x] Rewrite `scripts/verify-build.mjs` for v4. **Required outputs:** `index.html`, `404.html`, `work/index.html`, all 9 `work/<slug>/index.html` pages, `work-with-me/index.html`, `about/index.html`, `notes/index.html`, `research/index.html`, `agents/index.html`, `privacy/index.html`, `call/index.html`, the redirect pages, `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, `rss.xml`, `CNAME`, `.nojekyll`, the md mirrors, and font/GSAP licences.
   - Keep: one h1, no em dash, no `href="#"`, unique IDs, local links and fragments resolve, private sources not leaked (now `docs/`, `AGENTS.md`, `BUILD-PLAN.md`, `node_modules`, `.agents`). **Allow** `.md` only for the generated mirror paths.
-  - Add: fail on `[CONFIRM`, `CONFIRM:`, `TODO`, `lorem`, `₹`, `$` followed by a digit (prices), `topmate`, `kit.com`, `insight.min.js`; every `<img>` has non-empty `alt`; JSON-LD blocks parse; every featured case study has a page and a mirror.
+  - Add: fail on `[CONFIRM`, `CONFIRM:`, `TODO`, `lorem`, `₹`, `$` followed by a digit (prices), `topmate`, `kit.com`, `insight.min.js`; every `<img>` has non-empty `alt`; JSON-LD blocks parse; every featured project has a hero, case-study page and Markdown mirror.
 - [x] Rewrite `tests/site.test.mjs` (pages, nav, CTA present, word budgets for home/case study/about, no prices, robots and llms content, sitemap URLs) and `tests/analytics.test.mjs` (the 4 events only, no LinkedIn tag).
 - [x] `pnpm run check && pnpm run build && pnpm test` all pass.
-- [ ] Manual checks: 18 routes checked at 375 px and 1440 px with no horizontal overflow and one `h1`; JS-off, keyboard, reduced-motion and JSON-LD checks pass. Still need saved screenshots for every page and mobile Lighthouse results (aim for ≥ 95 SEO and accessibility, ≥ 90 performance).
+- [x] Responsive sweep: 21 sitemap routes plus a 404 path checked and screenshotted at CSS widths 375 px and 1440 px; one `h1` and no horizontal page overflow. JS-off fallbacks pass; keyboard checks cover Work tabs, FAQ, NeedPicker selection and booking submission. Reduced-motion mode disables hero motion; JSON-LD parses in the verifier. Forty-two viewport captures are in the session workspace; ten representative PR screenshots are in `docs/v4/screenshots/`.
+- [ ] Mobile Lighthouse remains unrun because the environment shell allowlist blocked the command; scores are unknown.
 
 ## Phase 10: Hand-off
-- [ ] Update `docs/v4/OPEN-ITEMS.md` with: every omitted `[CONFIRM]` value (per project), screenshots needed (per project, device type), the Cal.com event to create (`/ipranjal/intro`, 60 min, 4 questions from content file §10), and the post-launch steps (Search Console and Bing submission, IndexNow, Cloudflare Agent Readiness scan, monthly AI-answer check).
-- [x] Push branch `v4`.
-- [ ] Open a PR titled "ipranjal.com v4: proof-of-work site", with a summary plus screenshots in the description. **Do not merge.** GitHub rejected PR creation because the account must be a collaborator.
+- [x] Update `docs/v4/OPEN-ITEMS.md` with unconfirmed claims/assets, note drafts, Cal.com setup, Lighthouse limitation and post-launch tasks.
+- [ ] Push final commits to branch `v4` only.
+- [ ] Open a PR titled "ipranjal.com v4: proof-of-work site", with a summary and screenshots in the description. **Do not merge.** If collaborator permissions still block creation, record the error and request a collaborator to open it.
 
 ---
 
