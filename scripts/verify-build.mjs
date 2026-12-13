@@ -5,7 +5,10 @@ import { gzipSync } from 'node:zlib';
 import { pathToFileURL } from 'node:url';
 
 const origin = 'https://ipranjal.com';
-const workSlugs = ['taskflo', 'travelbaba', '2xcrypto', 'bakbak', 'ordercoro'];
+const workSlugs = [
+  'taskflo', 'travelbaba', '2xcrypto', 'bakbak', 'ordercoro',
+  'clinical-study-portal', 'insurance-ai-workflows', 'insurance-document-extraction', 'corpusvision',
+];
 const noteSlugs = ['optimising-token-usage', 'which-tasks-to-automate-with-ai', 'why-ai-pilots-fail'];
 const markdownPaths = new Set([
   'index.md',

@@ -36,7 +36,6 @@ const facts = [
   { label: 'Role', value: project.role },
   ...(project.years ? [{ label: 'Years', value: project.years }] : []),
   { label: 'Industry', value: project.tags[0] ?? project.category },
-  ...(project.stack.length ? [{ label: 'Stack', value: project.stack.join(', ') }] : []),
 ];
 const galleryImages = await Promise.all(project.gallery.map(async image => {
   const optimized = await getImage({ src: image.image, width: 1280, format: 'webp', quality: 85 });
@@ -92,16 +91,30 @@ const breadcrumbs = {
       </div>
     </header>
 
-    <section class="section" aria-labelledby="facts-title">
-      <div class="section-intro"><div><p class="eyebrow">At a glance</p><h2 id="facts-title">The details.</h2></div></div>
-      <dl class="case-study-facts" aria-label={`${project.title} at a glance`}>
+    <section class="case-study-strip" aria-label={`${project.title} at a glance`}>
+      <dl class="case-study-facts">
         {facts.map(fact => <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
       </dl>
+      {project.stack.length > 0 && <ul class="case-study-stack" aria-label="Stack">{project.stack.map(item => <li>{item}</li>)}</ul>}
     </section>
 
-    {project.problem && <section class="section case-study-problem" aria-labelledby="problem-title">
-      <p class="eyebrow">Problem</p>
-      <h2 id="problem-title">{project.problem}</h2>
+    <section class="section case-study-overview" aria-labelledby="overview-title">
+      <div>
+        <p class="eyebrow">Overview</p>
+        <h2 id="overview-title">What it is.</h2>
+        {project.overview && <p class="case-study-overview-text">{project.overview}</p>}
+      </div>
+      {project.problem && <aside class="case-study-problem" aria-label="The problem">
+        <p class="eyebrow">The problem</p>
+        <p class="case-study-problem-text">{project.problem}</p>
+      </aside>}
+    </section>
+
+    {project.features.length > 0 && <section class="section" aria-labelledby="features-title">
+      <div class="section-intro"><div><p class="eyebrow">The product</p><h2 id="features-title">What it does.</h2></div></div>
+      <ol class="case-study-features">
+        {project.features.map((feature, index) => <li><span class="mono case-study-feature-index">{String(index + 1).padStart(2, '0')}</span><h3>{feature.title}</h3><p>{feature.text}</p></li>)}
+      </ol>
     </section>}
 
     <section class="section" aria-labelledby="architecture-title">
@@ -109,6 +122,7 @@ const breadcrumbs = {
       <ArchitectureDiagram
         illustration={project.architecture.illustration}
         alt={project.architecture.alt}
+        caption={project.architecture.caption}
       />
     </section>
 

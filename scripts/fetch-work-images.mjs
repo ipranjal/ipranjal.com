@@ -4,15 +4,15 @@ import { mkdir, writeFile } from 'node:fs/promises';
 
 const base = 'https://d8j0ntlcm91z4.cloudfront.net/user_3IBcqhZ6vyuJuM1RRt1XwgPlpMX/';
 const images = {
-  taskflo: 'hf_20261213_165410_c5b31d3b-808e-49e8-8c5c-d763ba4c3dd7.png',
-  travelbaba: 'hf_20261213_165405_ad2442c1-ecc2-40e1-a460-88f412165b62.png',
-  ordercoro: 'hf_20261213_165410_0bd62977-8a8f-460e-8c0a-c57750da162a.png',
-  bakbak: 'hf_20261213_165409_2f475f28-b322-47bc-9ca5-0f999376a88c.png',
-  '2xcrypto': 'hf_20261213_165411_1fef23f7-27a5-4a0c-8a7d-b1625aa6010c.png',
-  umotif: 'hf_20261213_165459_1d78b171-9845-4141-8516-1d9dedbe5202.png',
-  'insurance-ai-workflows': 'hf_20261213_165405_137ff439-6f8b-485f-8296-8654e30ffe80.png',
-  'insurance-document-extraction': 'hf_20261213_165404_cbdc5786-17b4-477b-b1d3-d32268ea32b0.png',
-  corpusvision: 'hf_20261213_165405_895aff5b-c34e-4067-96c9-e4b6583bd33f.png',
+  taskflo: 'hf_20261213_171248_aeb36925-0cb4-4571-97ca-9862ddd6e99e.png',
+  travelbaba: 'hf_20261213_171247_78ad82e9-c4fb-4400-aa25-ac42334f62ff.png',
+  ordercoro: 'hf_20261213_171245_fc6f4064-d82b-4840-b703-be3faf4e11db.png',
+  bakbak: 'hf_20261213_171244_28f6b77b-5d25-473b-8364-4231296d213a.png',
+  "2xcrypto": 'hf_20261213_171247_0031603e-3399-48f8-9e1a-2258f05d8e2f.png',
+  umotif: 'hf_20261213_171244_1a26a85d-3f2d-4da5-869d-ae63ea20ef6e.png',
+  "insurance-ai-workflows": 'hf_20261213_171243_e3570dfe-2c32-4045-9ecd-0cc5bb1cb939.png',
+  "insurance-document-extraction": 'hf_20261213_171245_a726d41f-26bc-4885-b292-77e31f446bdf.png',
+  corpusvision: 'hf_20261213_171616_08f3c280-c747-41b9-9662-a8e2c30c3f16.png',
 };
 
 for (const [slug, file] of Object.entries(images)) {

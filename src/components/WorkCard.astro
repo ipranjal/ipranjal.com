@@ -40,5 +40,6 @@ if (!hero) throw new Error(`Missing hero image for work card: ${project.title}`)
       <Chips items={[project.category]} ariaLabel={`${project.title} category`} />
       <span class="role-chip">{project.role}</span>
     </div>
+    {project.hasPage && <a class="text-link work-card-link" href={href} aria-label={`Read the ${project.title} case study`}>Read case study <span aria-hidden="true">&#8594;</span></a>}
   </div>
 </article>

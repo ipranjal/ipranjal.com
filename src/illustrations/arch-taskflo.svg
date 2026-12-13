@@ -1,32 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" role="img" aria-labelledby="taskflo-architecture-title">
-  <title id="taskflo-architecture-title">Taskflo separates Studio from runtime in the customer's cloud, with action checks and human approval</title>
-  <g fill="none" stroke="#B6D9FC" stroke-width="2">
-    <rect x="28" y="126" width="154" height="74" rx="8"/>
-    <rect x="224" y="126" width="176" height="74" rx="8"/>
-    <rect x="438" y="38" width="326" height="296" rx="14" stroke-dasharray="7 8"/>
-    <rect x="466" y="100" width="142" height="60" rx="6"/>
-    <rect x="466" y="180" width="142" height="60" rx="6"/>
-    <rect x="466" y="260" width="142" height="48" rx="6"/>
-    <rect x="810" y="92" width="92" height="74" rx="8"/>
-    <rect x="810" y="226" width="92" height="60" rx="8"/>
-    <path d="M182 163h42M400 163h66M608 130h202M608 210h96v46h106"/>
-    <path d="M832 166v60"/>
-  </g>
-  <g fill="none" stroke="#663AF3" stroke-width="3">
-    <path d="M182 163h42M400 163h66M608 130h202"/>
-    <path d="M608 210h96v46h106"/>
-  </g>
-  <g fill="#D8ECF8" font-family="IBM Plex Mono, monospace" font-size="15" text-anchor="middle">
-    <text x="105" y="157">STUDIO</text><text x="105" y="180">Design</text>
-    <text x="312" y="155">SIGNED SEALED</text><text x="312" y="178">Bundle</text>
-    <text x="601" y="68">CUSTOMER CLOUD</text>
-    <text x="537" y="136">Runtime</text>
-    <text x="537" y="216">Policy</text>
-    <text x="537" y="290">Audit log</text>
-    <text x="856" y="123">Enterprise</text><text x="856" y="145">systems</text>
-    <text x="856" y="251">Human</text><text x="856" y="273">approval</text>
-  </g>
-  <g fill="#A48BFF" font-family="IBM Plex Mono, monospace" font-size="13" text-anchor="middle">
-    <text x="601" y="370">AUTHORISE · COMPLY · EXECUTE · ATTEST</text>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 674" width="1120" height="674" role="img" aria-labelledby="t d">
+<title id="t">Taskflo AI architecture</title>
+<desc id="d">Workflows are designed and bounded in Taskflo Studio, signed into a sealed bundle, and run inside the customer&#x27;s own cloud, where every agent action passes four checks, gated actions go to a human, and each step is recorded.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6E809E"/></marker>
+<marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8B6CFF"/></marker>
+<pattern id="g" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#B6D9FC" stroke-opacity=".05"/></pattern>
+</defs>
+<rect width="1120" height="674" fill="url(#g)"/>
+<g font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace">
+<rect x="28" y="28" width="1064" height="120" rx="10" fill="#0A101D" stroke="#B6D9FC" stroke-opacity=".08"/>
+<text x="44" y="92.0" fill="#9DA7BA" font-size="10.5" letter-spacing="1.4">DESIGN</text>
+<rect x="28" y="194" width="1064" height="106" rx="10" fill="#0A101D" stroke="#B6D9FC" stroke-opacity=".08"/>
+<text x="44" y="251.0" fill="#9DA7BA" font-size="10.5" letter-spacing="1.4">DELIVERY</text>
+<rect x="28" y="346" width="1064" height="120" rx="10" fill="#0A101D" stroke="#B6D9FC" stroke-opacity=".08"/>
+<text x="44" y="410.0" fill="#9DA7BA" font-size="10.5" letter-spacing="1.4">RUNTIME</text>
+<rect x="28" y="512" width="1064" height="106" rx="10" fill="#0A101D" stroke="#B6D9FC" stroke-opacity=".08"/>
+<text x="44" y="569.0" fill="#9DA7BA" font-size="10.5" letter-spacing="1.4">SYSTEMS</text>
+<rect x="172.0" y="342.0" width="912.0" height="266.0" rx="10" fill="none" stroke="#B6D9FC" stroke-opacity=".45" stroke-dasharray="5 5"/>
+<text x="1072.0" y="358.0" text-anchor="end" fill="#B6D9FC" fill-opacity=".85" font-size="10" letter-spacing="1.3">CUSTOMER CLOUD · AWS / AZURE</text>
+<path d="M374.0 88.0H416.0" fill="none" stroke="#6E809E" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M606.0 88.0H648.0" fill="none" stroke="#6E809E" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M744.0 119.0V214.0" fill="none" stroke="#8B6CFF" stroke-width="2" marker-end="url(#h)"/>
+<path d="M744.0 278.0V323.0H280.0V366.0" fill="none" stroke="#8B6CFF" stroke-width="2" marker-end="url(#h)"/>
+<rect x="488.7" y="307.0" width="46.6" height="15" rx="3" fill="#0A101D"/>
+<text x="512.0" y="318.0" text-anchor="middle" fill="#8B6CFF" font-size="10">deploy</text>
+<path d="M374.0 406.0H416.0" fill="none" stroke="#8B6CFF" stroke-width="2" marker-end="url(#h)"/>
+<path d="M606.0 406.0H648.0" fill="none" stroke="#6E809E" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M838.0 406.0H880.0" fill="none" stroke="#6E809E" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="836.7" y="389.0" width="46.6" height="15" rx="3" fill="#0A101D"/>
+<text x="860.0" y="400.0" text-anchor="middle" fill="#9DA7BA" font-size="10">record</text>
+<path d="M280.0 444.0V532.0" fill="none" stroke="#6E809E" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M512.0 444.0V489.0H628.0V532.0" fill="none" stroke="#8B6CFF" stroke-width="2" marker-end="url(#h)"/>
+<rect x="522.3" y="473.0" width="95.4" height="15" rx="3" fill="#0A101D"/>
+<text x="570.0" y="484.0" text-anchor="middle" fill="#8B6CFF" font-size="10">allowed action</text>
+<rect x="186.0" y="57.0" width="188.0" height="62" rx="8" fill="#0E1526" stroke="#B6D9FC" stroke-opacity=".55" stroke-width="1.2"/>
+<text x="280.0" y="82.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">TASKFLO STUDIO</text>
+<text x="280.0" y="100.0" text-anchor="middle" fill="#9DA7BA" font-size="11">design workflows visually</text>
+<rect x="418.0" y="50.0" width="188.0" height="76" rx="8" fill="#0E1526" stroke="#B6D9FC" stroke-opacity=".55" stroke-width="1.2"/>
+<text x="512.0" y="75.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">DECLARED BOUNDS</text>
+<text x="512.0" y="93.0" text-anchor="middle" fill="#9DA7BA" font-size="11">cost · reach ·</text>
+<text x="512.0" y="107.0" text-anchor="middle" fill="#9DA7BA" font-size="11">irreversible actions</text>
+<rect x="650.0" y="57.0" width="188.0" height="62" rx="8" fill="#0E1526" stroke="#B6D9FC" stroke-opacity=".55" stroke-width="1.2"/>
+<text x="744.0" y="82.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">REVIEW &amp; SIGN</text>
+<text x="744.0" y="100.0" text-anchor="middle" fill="#9DA7BA" font-size="11">sign-off per version</text>
+<rect x="650.0" y="216.0" width="188.0" height="62" rx="8" fill="#0E1526" stroke="#8B6CFF" stroke-opacity="1" stroke-width="1.6"/>
+<text x="744.0" y="241.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">SEALED BUNDLE</text>
+<text x="744.0" y="259.0" text-anchor="middle" fill="#9DA7BA" font-size="11">signed, one-way</text>
+<rect x="186.0" y="368.0" width="188.0" height="76" rx="8" fill="#0E1526" stroke="#B6D9FC" stroke-opacity=".55" stroke-width="1.2"/>
+<text x="280.0" y="393.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">AGENT RUNTIME</text>
+<text x="280.0" y="411.0" text-anchor="middle" fill="#9DA7BA" font-size="11">durable workflows on</text>
+<text x="280.0" y="425.0" text-anchor="middle" fill="#9DA7BA" font-size="11">Temporal</text>
+<rect x="418.0" y="368.0" width="188.0" height="76" rx="8" fill="#0E1526" stroke="#8B6CFF" stroke-opacity="1" stroke-width="1.6"/>
+<text x="512.0" y="393.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">FOUR CHECKS</text>
+<text x="512.0" y="411.0" text-anchor="middle" fill="#9DA7BA" font-size="11">authorise · comply ·</text>
+<text x="512.0" y="425.0" text-anchor="middle" fill="#9DA7BA" font-size="11">execute · attest</text>
+<rect x="650.0" y="375.0" width="188.0" height="62" rx="8" fill="#0E1526" stroke="#B6D9FC" stroke-opacity=".55" stroke-width="1.2"/>
+<text x="744.0" y="400.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">HUMAN APPROVAL</text>
+<text x="744.0" y="418.0" text-anchor="middle" fill="#9DA7BA" font-size="11">for gated actions</text>
+<rect x="882.0" y="375.0" width="188.0" height="62" rx="8" fill="#0E1526" stroke="#B6D9FC" stroke-opacity=".55" stroke-width="1.2"/>
+<text x="976.0" y="400.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">AUDIT RECORD</text>
+<text x="976.0" y="418.0" text-anchor="middle" fill="#9DA7BA" font-size="11">tamper-evident</text>
+<rect x="186.0" y="534.0" width="188.0" height="62" rx="8" fill="#0E1526" stroke="#B6D9FC" stroke-opacity=".55" stroke-width="1.2"/>
+<text x="280.0" y="559.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">MODEL PROVIDERS</text>
+<text x="280.0" y="577.0" text-anchor="middle" fill="#9DA7BA" font-size="11">called from your account</text>
+<rect x="418.0" y="534.0" width="420.0" height="62" rx="8" fill="#0E1526" stroke="#B6D9FC" stroke-opacity=".55" stroke-width="1.2"/>
+<text x="628.0" y="559.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">ENTERPRISE SYSTEMS</text>
+<text x="628.0" y="577.0" text-anchor="middle" fill="#9DA7BA" font-size="11">the apps the agents act on</text>
+<rect x="882.0" y="534.0" width="188.0" height="62" rx="8" fill="#0E1526" stroke="#B6D9FC" stroke-opacity=".55" stroke-width="1.2"/>
+<text x="976.0" y="559.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">YOUR DATA</text>
+<text x="976.0" y="577.0" text-anchor="middle" fill="#9DA7BA" font-size="11">never leaves your cloud</text>
+<path d="M28 644h26" stroke="#6E809E" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="64" y="648" fill="#9DA7BA" font-size="10.5">flow</text>
+<path d="M120 644h26" stroke="#8B6CFF" stroke-width="2" marker-end="url(#h)"/>
+<text x="156" y="648" fill="#9DA7BA" font-size="10.5">governed action path</text>
+<rect x="314.0" y="638" width="22" height="12" rx="3" fill="none" stroke="#B6D9FC" stroke-opacity=".45" stroke-dasharray="4 3"/>
+<text x="346.0" y="648" fill="#9DA7BA" font-size="10.5">boundary</text>
+</g></svg>

@@ -1,25 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" role="img" aria-labelledby="bakbak-architecture-title">
-  <title id="bakbak-architecture-title">BakBak's location-first network connects a nearby feed to civic issues, local shops and communities</title>
-  <g fill="none" stroke="#B6D9FC" stroke-width="2">
-    <rect x="32" y="164" width="132" height="76" rx="8"/>
-    <rect x="210" y="164" width="148" height="76" rx="8"/>
-    <rect x="408" y="164" width="156" height="76" rx="8"/>
-    <rect x="620" y="82" width="244" height="52" rx="8"/>
-    <rect x="620" y="176" width="244" height="52" rx="8"/>
-    <rect x="620" y="270" width="244" height="52" rx="8"/>
-    <path d="M164 202h46M358 202h50M564 202h30v-94h26M594 202h26M594 202v94h26"/>
-  </g>
-  <g fill="none" stroke="#663AF3" stroke-width="3">
-    <path d="M164 202h46M358 202h50M564 202h30v-94h26M594 202h26M594 202v94h26"/>
-  </g>
-  <g fill="#D8ECF8" font-family="IBM Plex Mono, monospace" font-size="14" text-anchor="middle">
-    <text x="98" y="196">LOCATION</text><text x="98" y="218">Signal</text>
-    <text x="284" y="196">GEO INDEX</text><text x="284" y="218">Nearby</text>
-    <text x="486" y="196">NEARBY FEED</text><text x="742" y="114">MUDDA · CIVIC ISSUES</text>
-    <text x="742" y="208">DUKAAN · LOCAL SHOPS</text>
-    <text x="742" y="302">COMMUNITIES</text>
-  </g>
-  <g fill="#A48BFF" font-family="IBM Plex Mono, monospace" font-size="13" text-anchor="middle">
-    <text x="468" y="366">TRANSLATION · 8 LANGUAGES</text>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 646" width="1120" height="646" role="img" aria-labelledby="t d">
+<title id="t">BakBak architecture</title>
+<desc id="d">Residents and local shops use the BakBak app in eight Indian languages; every feature (nearby feed, Mudda civic issues, Dukaan shop pages, communities, ask and events) is scoped by a geo index to roughly one kilometre.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6E809E"/></marker>
+<marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8B6CFF"/></marker>
+<pattern id="g" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#B6D9FC" stroke-opacity=".05"/></pattern>
+</defs>
+<rect width="1120" height="646" fill="url(#g)"/>
+<g font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace">
+<rect x="28" y="28" width="1064" height="106" rx="10" fill="#0A101D" stroke="#B6D9FC" stroke-opacity=".08"/>
+<text x="44" y="85.0" fill="#9DA7BA" font-size="10.5" letter-spacing="1.4">PEOPLE</text>
+<rect x="28" y="180" width="1064" height="106" rx="10" fill="#0A101D" stroke="#B6D9FC" stroke-opacity=".08"/>
+<text x="44" y="237.0" fill="#9DA7BA" font-size="10.5" letter-spacing="1.4">APP</text>
+<rect x="28" y="332" width="1064" height="106" rx="10" fill="#0A101D" stroke="#B6D9FC" stroke-opacity=".08"/>
+<text x="44" y="389.0" fill="#9DA7BA" font-size="10.5" letter-spacing="1.4">FEATURES</text>
+<rect x="28" y="484" width="1064" height="106" rx="10" fill="#0A101D" stroke="#B6D9FC" stroke-opacity=".08"/>
+<text x="44" y="541.0" fill="#9DA7BA" font-size="10.5" letter-spacing="1.4">DATA</text>
+<path d="M442.4 112.0V157.0H628.0V200.0" fill="none" stroke="#8B6CFF" stroke-width="2" marker-end="url(#h)"/>
+<path d="M813.6 103.0V152.5H628.0V200.0" fill="none" stroke="#6E809E" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M628.0 264.0V313.5H256.8V361.0" fill="none" stroke="#8B6CFF" stroke-width="2" marker-end="url(#h)"/>
+<path d="M628.0 264.0V309.0H442.4V352.0" fill="none" stroke="#6E809E" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M628.0 264.0V352.0" fill="none" stroke="#6E809E" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M628.0 264.0V309.0H813.6V352.0" fill="none" stroke="#6E809E" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M628.0 264.0V313.5H999.2V361.0" fill="none" stroke="#6E809E" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M296.8 407.0V456.5H588.0V504.0" fill="none" stroke="#8B6CFF" stroke-width="2" marker-end="url(#h)"/>
+<path d="M628.0 416.0V504.0" fill="none" stroke="#6E809E" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M813.6 416.0V461.0H668.0V504.0" fill="none" stroke="#6E809E" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M999.2 407.0V513.0" fill="none" stroke="#6E809E" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M256.8 407.0V513.0" fill="none" stroke="#6E809E" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="360.6" y="50.0" width="163.6" height="62" rx="8" fill="#0E1526" stroke="#B6D9FC" stroke-opacity=".55" stroke-width="1.2"/>
+<text x="442.4" y="75.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">RESIDENTS</text>
+<text x="442.4" y="93.0" text-anchor="middle" fill="#9DA7BA" font-size="11">within ~1 km</text>
+<rect x="731.8" y="59.0" width="163.6" height="44" rx="8" fill="#0E1526" stroke="#B6D9FC" stroke-opacity=".55" stroke-width="1.2"/>
+<text x="813.6" y="84.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">LOCAL SHOPS &amp; RWAS</text>
+<rect x="546.2" y="202.0" width="163.6" height="62" rx="8" fill="#0E1526" stroke="#8B6CFF" stroke-opacity="1" stroke-width="1.6"/>
+<text x="628.0" y="227.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">IOS &amp; ANDROID APP</text>
+<text x="628.0" y="245.0" text-anchor="middle" fill="#9DA7BA" font-size="11">8 Indian languages</text>
+<rect x="175.0" y="363.0" width="163.6" height="44" rx="8" fill="#0E1526" stroke="#8B6CFF" stroke-opacity="1" stroke-width="1.6"/>
+<text x="256.8" y="388.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">NEARBY FEED</text>
+<rect x="360.6" y="354.0" width="163.6" height="62" rx="8" fill="#0E1526" stroke="#B6D9FC" stroke-opacity=".55" stroke-width="1.2"/>
+<text x="442.4" y="379.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">MUDDA</text>
+<text x="442.4" y="397.0" text-anchor="middle" fill="#9DA7BA" font-size="11">civic issues</text>
+<rect x="546.2" y="354.0" width="163.6" height="62" rx="8" fill="#0E1526" stroke="#B6D9FC" stroke-opacity=".55" stroke-width="1.2"/>
+<text x="628.0" y="379.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">DUKAAN</text>
+<text x="628.0" y="397.0" text-anchor="middle" fill="#9DA7BA" font-size="11">free shop pages</text>
+<rect x="731.8" y="354.0" width="163.6" height="62" rx="8" fill="#0E1526" stroke="#B6D9FC" stroke-opacity=".55" stroke-width="1.2"/>
+<text x="813.6" y="379.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">COMMUNITIES</text>
+<text x="813.6" y="397.0" text-anchor="middle" fill="#9DA7BA" font-size="11">RWAs · clubs</text>
+<rect x="917.4" y="363.0" width="163.6" height="44" rx="8" fill="#0E1526" stroke="#B6D9FC" stroke-opacity=".55" stroke-width="1.2"/>
+<text x="999.2" y="388.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">ASK &amp; EVENTS</text>
+<rect x="175.0" y="515.0" width="163.6" height="44" rx="8" fill="#0E1526" stroke="#B6D9FC" stroke-opacity=".55" stroke-width="1.2"/>
+<text x="256.8" y="540.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">PROFILES</text>
+<rect x="546.2" y="506.0" width="163.6" height="62" rx="8" fill="#0E1526" stroke="#8B6CFF" stroke-opacity="1" stroke-width="1.6"/>
+<text x="628.0" y="531.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">GEO INDEX</text>
+<text x="628.0" y="549.0" text-anchor="middle" fill="#9DA7BA" font-size="11">radius queries</text>
+<rect x="917.4" y="515.0" width="163.6" height="44" rx="8" fill="#0E1526" stroke="#B6D9FC" stroke-opacity=".55" stroke-width="1.2"/>
+<text x="999.2" y="540.0" text-anchor="middle" fill="#D8ECF8" font-size="12" font-weight="500" letter-spacing=".5">POSTS &amp; MEDIA</text>
+<path d="M28 616h26" stroke="#6E809E" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="64" y="620" fill="#9DA7BA" font-size="10.5">flow</text>
+<path d="M120 616h26" stroke="#8B6CFF" stroke-width="2" marker-end="url(#h)"/>
+<text x="156" y="620" fill="#9DA7BA" font-size="10.5">location-first path</text>
+</g></svg>
