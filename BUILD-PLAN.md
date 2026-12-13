@@ -93,15 +93,15 @@ ipranjal-website/
 
 ## Phase 4: Static visual components (Astro)
 Build in `src/components/`, styled with the existing tokens:
-- [ ] `StatTiles.astro`: 2–4 tiles (big mono value + label). Home proof strip, case-study at-a-glance, outcomes.
-- [ ] `DeviceFrame.astro`: laptop/phone frame around an `astro:assets` image, with blue-tint treatment. **If there's no image, render the project's architecture SVG inside the frame** (never an empty box, never "coming soon" text).
-- [ ] `WorkCard.astro`: frame + name + category chip + one-liner + role chip; large/alternating variant for home, compact for `/work`.
-- [ ] `ArchitectureDiagram.astro`: renders `src/illustrations/arch-<slug>.svg` full width with a caption.
-- [ ] **Author 5 architecture SVGs** `arch-taskflo|travelbaba|2xcrypto|bakbak|ordercoro.svg` from the flows in content file §3. Match the existing illustration style: thin `#B6D9FC` strokes, mono labels, one violet (`#663AF3`/`#A48BFF`) highlighted path, transparent background, accessible `<title>`. Also a small `cta-flow.svg` and `steps-flow.svg` if needed.
-- [ ] `Timeline.astro`: `horizontal` (home, dots on a blueprint line) and `vertical` (about).
-- [ ] `StepFlow.astro`: numbered horizontal steps (Work with me "How it works"; it can wrap `Method.astro` styling).
-- [ ] `DoorCard.astro`, `Chips.astro`, `QuoteCard.astro` (only renders if a quote exists).
-- [ ] Reuse `Portrait.astro`, `Illustration.astro`, `Method.astro`, `TaskfloShowcase.astro`, `WritingCard.astro`.
+- [x] `StatTiles.astro`: 2–4 tiles (big mono value + label). Home proof strip, case-study at-a-glance, outcomes.
+- [x] `DeviceFrame.astro`: laptop/phone frame around an `astro:assets` image, with blue-tint treatment. **If there's no image, render the project's architecture SVG inside the frame** (never an empty box, never "coming soon" text).
+- [x] `WorkCard.astro`: frame + name + category chip + one-liner + role chip; large/alternating variant for home, compact for `/work`.
+- [x] `ArchitectureDiagram.astro`: renders `src/illustrations/arch-<slug>.svg` full width with a caption.
+- [x] **Author 5 architecture SVGs** `arch-taskflo|travelbaba|2xcrypto|bakbak|ordercoro.svg` from the flows in content file §3. Match the existing illustration style: thin `#B6D9FC` strokes, mono labels, one violet (`#663AF3`/`#A48BFF`) highlighted path, transparent background, accessible `<title>`. Also a small `cta-flow.svg` and `steps-flow.svg` if needed.
+- [x] `Timeline.astro`: `horizontal` (home, dots on a blueprint line) and `vertical` (about).
+- [x] `StepFlow.astro`: numbered horizontal steps (Work with me "How it works"; it can wrap `Method.astro` styling).
+- [x] `DoorCard.astro`, `Chips.astro`, `QuoteCard.astro` (only renders if a quote exists).
+- [x] Reuse `Portrait.astro`, `Illustration.astro`, `Method.astro`, `TaskfloShowcase.astro`, `WritingCard.astro`.
 - **Done when:** a scratch page (deleted afterwards) renders each component at mobile and desktop widths.
 
 ## Phase 5: Interactive islands (Svelte + UI SDK)

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" role="img" aria-labelledby="crypto-architecture-title">
+  <title id="crypto-architecture-title">Crypto exchange clients connect to an AWS matching engine, ledger and custom hot and cold wallets</title>
+  <g fill="none" stroke="#B6D9FC" stroke-width="2">
+    <rect x="28" y="174" width="126" height="70" rx="8"/>
+    <rect x="194" y="84" width="514" height="280" rx="14" stroke-dasharray="7 8"/>
+    <rect x="226" y="174" width="104" height="70" rx="8"/>
+    <rect x="368" y="174" width="128" height="70" rx="8"/>
+    <rect x="534" y="174" width="136" height="70" rx="8"/>
+    <rect x="750" y="174" width="142" height="70" rx="8"/>
+    <rect x="368" y="104" width="128" height="44" rx="6"/>
+    <rect x="750" y="294" width="142" height="44" rx="6"/>
+    <path d="M154 209h40M330 209h38M496 209h38M670 209h80M496 126h126v48M821 244v50"/>
+  </g>
+  <g fill="none" stroke="#663AF3" stroke-width="3">
+    <path d="M154 209h40M330 209h38M496 209h38M670 209h80"/>
+  </g>
+  <g fill="#D8ECF8" font-family="IBM Plex Mono, monospace" font-size="14" text-anchor="middle">
+    <text x="91" y="204">CLIENTS</text><text x="91" y="225">Apps</text>
+    <text x="451" y="108">KYC · ADMIN</text>
+    <text x="267" y="204">API</text><text x="432" y="204">MATCHING</text><text x="432" y="225">ENGINE</text>
+    <text x="602" y="204">LEDGER</text>
+    <text x="821" y="204">WALLET</text><text x="821" y="225">HOT · COLD</text>
+    <text x="821" y="322">CHAINS</text>
+  </g>
+  <g fill="#A48BFF" font-family="IBM Plex Mono, monospace" font-size="13" text-anchor="middle">
+    <text x="451" y="345">AWS</text>
+  </g>
+</svg>

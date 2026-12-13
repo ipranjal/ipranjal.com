@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" role="img" aria-labelledby="ordercoro-architecture-title">
+  <title id="ordercoro-architecture-title">Ordercoro connects customer and merchant apps around orders, with digital khata and Explore feed</title>
+  <g fill="none" stroke="#B6D9FC" stroke-width="2">
+    <rect x="46" y="148" width="178" height="82" rx="8"/>
+    <rect x="370" y="148" width="178" height="82" rx="8"/>
+    <rect x="696" y="148" width="178" height="82" rx="8"/>
+    <rect x="370" y="286" width="178" height="54" rx="8"/>
+    <rect x="370" y="54" width="178" height="54" rx="8"/>
+    <path d="M224 189h146M548 189h148M459 230v56M459 108v40"/>
+  </g>
+  <g fill="none" stroke="#663AF3" stroke-width="3">
+    <path d="M224 189h146M548 189h148"/>
+  </g>
+  <g fill="#D8ECF8" font-family="IBM Plex Mono, monospace" font-size="15" text-anchor="middle">
+    <text x="135" y="181">CUSTOMER</text><text x="135" y="204">APP</text>
+    <text x="459" y="181">ORDERS</text><text x="785" y="181">MERCHANT</text><text x="785" y="204">APP</text>
+    <text x="459" y="319">DIGITAL KHATA · PAY LATER</text>
+    <text x="459" y="88">EXPLORE FEED</text>
+  </g>
+  <g fill="#A48BFF" font-family="IBM Plex Mono, monospace" font-size="13" text-anchor="middle">
+    <text x="459" y="384">ORDERCORO</text>
+  </g>
+</svg>

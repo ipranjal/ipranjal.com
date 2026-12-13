@@ -1,0 +1,31 @@
+---
+import taskflo from '../illustrations/arch-taskflo.svg?raw';
+import travelbaba from '../illustrations/arch-travelbaba.svg?raw';
+import twoXCrypto from '../illustrations/arch-2xcrypto.svg?raw';
+import bakbak from '../illustrations/arch-bakbak.svg?raw';
+import ordercoro from '../illustrations/arch-ordercoro.svg?raw';
+import { inlineSvg } from '../lib/inline-svg';
+
+const diagrams: Record<string, string> = {
+  'arch-taskflo.svg': taskflo,
+  'arch-travelbaba.svg': travelbaba,
+  'arch-2xcrypto.svg': twoXCrypto,
+  'arch-bakbak.svg': bakbak,
+  'arch-ordercoro.svg': ordercoro,
+};
+
+interface Props {
+  illustration: string;
+  alt: string;
+  caption?: string;
+  compact?: boolean;
+}
+const { illustration, alt, caption = alt, compact = false } = Astro.props;
+const source = diagrams[illustration];
+if (!source) throw new Error(`Unknown architecture illustration: ${illustration}`);
+const markup = inlineSvg(source, false);
+---
+<figure class:list={['architecture-diagram', { 'architecture-diagram-compact': compact }]}>
+  <div class="architecture-art"><Fragment set:html={markup} /></div>
+  {!compact && <figcaption>{caption}</figcaption>}
+</figure>

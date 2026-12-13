@@ -1,5 +1,5 @@
 ---
-title: uMotif study pre-enrollment portal
+title: Clinical study pre-enrollment portal
 oneLiner: Pre-screening and enrolling participants for clinical studies.
 category: HealthTech
 tags:

@@ -1,0 +1,18 @@
+---
+interface Props {
+  steps: { number: string; title: string; detail?: string }[];
+  ariaLabel?: string;
+}
+const { steps, ariaLabel = 'How it works' } = Astro.props;
+---
+<ol class="step-flow" aria-label={ariaLabel}>
+  {steps.map(step => (
+    <li>
+      <span class="step-flow-number mono">{step.number}</span>
+      <div>
+        <h3>{step.title}</h3>
+        {step.detail && <p>{step.detail}</p>}
+      </div>
+    </li>
+  ))}
+</ol>

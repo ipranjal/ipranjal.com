@@ -64,7 +64,7 @@ export const timeline = [
   { date: '2015–2018', role: 'Technical Consultant & Freelance Engineer', organisation: 'Independent', detail: 'TGConnect, Akkado, Ordercoro, Whizcrow, Nextus and Ernstaa; created Scrawler.' },
   { date: 'Mar 2018–Jul 2022', role: 'Founder & CTO', organisation: 'Corpusvision Technologies Pvt Ltd', detail: 'Founded at 19; apps and platforms for multiple companies.' },
   { date: '2021–Aug 2022', role: 'CTO', organisation: 'Mirakia Solutions Pvt Ltd', detail: 'In-house e-commerce: catalogue, orders and multi-platform sales.' },
-  { date: 'Jul 2022–Jun 2026', role: 'Systems Architect & Frontend Lead', organisation: 'PureSoftware Ltd', detail: 'Enterprise platform AI features, the uMotif pre-enrollment portal and Oracle cloud PoCs.' },
+  { date: 'Jul 2022–Jun 2026', role: 'Systems Architect & Frontend Lead', organisation: 'PureSoftware Ltd', detail: 'Enterprise platforms and early AI integrations.' },
   { date: '2023–present', role: 'M.Tech + PhD, AI and Multi-Agent Systems', organisation: 'IIT Jodhpur', detail: 'Fair division and allocation among agents.' },
   { date: 'Dec 2025–present', role: 'Independent AI Advisor', organisation: 'Independent', detail: 'AI workflows, agents and architecture.' },
   { date: 'May 2026–present', role: 'Founder', organisation: 'Taskflo AI', detail: "The trust layer for enterprise AI agents. Workflows run inside the customer's own cloud." },
@@ -104,4 +104,4 @@ export const doors = [
     href: '/work-with-me/#founders',
     illustration: 'method-build',
   },
-];
+] as const;
