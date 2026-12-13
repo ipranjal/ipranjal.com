@@ -1,6 +1,7 @@
 ---
 title: Taskflo AI
 oneLiner: The trust layer for enterprise AI agents.
+cardLine: Run AI agents in your own cloud. Every action checked and logged.
 category: AI
 tags:
   - AI infrastructure

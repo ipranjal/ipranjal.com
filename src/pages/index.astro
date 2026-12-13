@@ -2,12 +2,14 @@
 import Layout from '../layouts/Layout.astro';
 import Portrait from '../components/Portrait.astro';
 import Method from '../components/Method.astro';
-import WritingCard from '../components/WritingCard.astro';
 import Illustration from '../components/Illustration.astro';
 import TaskfloShowcase from '../components/TaskfloShowcase.astro';
-import { site } from '../data/site';
-import { publishedWriting } from '../lib/writing';
-const latestWriting = (await publishedWriting()).slice(0, 3);
+import StatTiles from '../components/StatTiles.astro';
+import Timeline from '../components/Timeline.astro';
+import WorkCard from '../components/WorkCard.astro';
+import { doors, stats, timelineShort } from '../data/site';
+import { featuredWork } from '../lib/work';
+const projects = await featuredWork();
 ---
 <Layout title="Pranjal Pandey | AI systems builder"
   description="I design and build AI systems that ship: agent workflows, AI products and the platforms underneath them." home>
@@ -24,37 +26,56 @@ const latestWriting = (await publishedWriting()).slice(0, 3);
       </div>
       <Portrait hero />
     </section>
-    <section class="audience-chooser" aria-labelledby="chooser-title">
-      <p class="eyebrow">What brings you here?</p><h2 id="chooser-title">Two ways to work together.</h2>
-      <div class="audience-doors"><a href="/work-with-me/"><Illustration name="choose-business" /><div><p class="eyebrow">For companies</p><h3>Need something built?</h3><p>AI workflows, AI products, a CTO on call.</p><span class="text-link">Work with me <span aria-hidden="true">&#8594;</span></span></div></a><a href="/work-with-me/#founders"><Illustration name="method-build" /><div><p class="eyebrow">For founders and investors</p><h3>Build together, or back Taskflo AI.</h3><p>I sometimes build with founders, and I welcome investor conversations about Taskflo AI.</p><span class="text-link">Founders and investors <span aria-hidden="true">&#8594;</span></span></div></a></div>
+
+    <section class="section" aria-label="Proof at a glance">
+      <StatTiles items={stats} ariaLabel="Proof at a glance" />
     </section>
-    <section class="section blockers band" data-reveal-group>
-      <div data-reveal><p class="eyebrow">Why pilots stall</p><h2>Everyone has an AI strategy deck. Few have AI that works.</h2></div>
-      <div class="card-grid">
-        <div class="card" data-reveal><Illustration name="problem-ideas" /><h3>Too many ideas, no priority.</h3><p>Twenty use cases, and no shared answer to which one comes first.</p></div>
-        <div class="card" data-reveal><Illustration name="problem-permissions" /><h3>Permissions are an afterthought.</h3><p>Nobody can say where the data goes or what the AI is allowed to touch.</p></div>
-        <div class="card" data-reveal><Illustration name="problem-habit" /><h3>The pilot never becomes a habit.</h3><p>The demo worked, but it didn't fit the people doing the work.</p></div>
+
+    <section class="section audience-chooser" aria-labelledby="doors-title">
+      <div class="section-intro">
+        <div><p class="eyebrow">Two ways to work together</p><h2 id="doors-title">What brings you here?</h2></div>
       </div>
-      <TaskfloShowcase compact />
+      <div class="audience-doors">
+        {doors.map((door, index) => (
+          <a href={door.href}>
+            <Illustration name={door.illustration} />
+            <div>
+              <p class="eyebrow">{index === 0 ? 'For companies' : 'For founders and investors'}</p>
+              <h3>{door.title}</h3>
+              <p>{door.description}</p>
+              <span class="text-link">{index === 0 ? 'Work with me' : 'Founders and investors'} <span aria-hidden="true">&#8594;</span></span>
+            </div>
+          </a>
+        ))}
+      </div>
     </section>
-    <section class="section method-section" id="method">
-      <div class="section-intro"><div><p class="eyebrow">How I work</p><h2>Diagnose. Decide. Build.</h2></div><p>The output is a useful next move, not a giant report.</p></div>
+
+    <section class="section selected-work" aria-labelledby="selected-work-title">
+      <header class="section-intro">
+        <div><p class="eyebrow">01 / SELECTED WORK</p><h2 id="selected-work-title">A few things I've built.</h2></div>
+        <p class="mono">5 OF MANY · MORE ON <a href="/work/">/WORK</a></p>
+      </header>
+      <div class="selected-work-list">
+        {projects.map((entry, index) => <WorkCard entry={entry} variant="large" reverse={index % 2 === 1} />)}
+      </div>
+    </section>
+
+    <section class="section method-section" id="method" aria-labelledby="method-title">
+      <div class="section-intro">
+        <div><p class="eyebrow">How I work</p><h2 id="method-title">Diagnose. Decide. Build.</h2></div>
+      </div>
       <Method />
-      <div class="actions"><a class="text-link" href="/work-with-me/">See how we can work together <span aria-hidden="true">&#8594;</span></a></div>
     </section>
-    <section class="section proof-grid">
-      <div class="proof-intro"><p class="eyebrow">Selected work</p><h2>From products to AI systems.</h2><p>I build AI workflows, AI products and the platforms underneath them.</p><a class="text-link" href="/about/">The longer story <span aria-hidden="true">&#8594;</span></a></div>
-      <div class="card-grid">
-        <a class="card ledger-entry" href="/work/"><Illustration name="choose-business" /><span class="eyebrow">AI systems</span><h3>Work across industries.</h3><p>Selected projects across AI, fintech, social, foodtech and healthtech.</p><span class="text-link">See the work <span aria-hidden="true">&#8594;</span></span></a>
-        <a class="card ledger-entry" href="/work-with-me/"><Illustration name="method-build" /><span class="eyebrow">How I work</span><h3>From architecture to production.</h3><p>I build systems teams can run.</p><span class="text-link">Work with me <span aria-hidden="true">&#8594;</span></span></a>
-        <a class="card ledger-entry" href="/research/"><Illustration name="research" /><span class="eyebrow">Research</span><h3>How should agents divide the work?</h3><p>PhD research at IIT Jodhpur in multi-agent systems and fair division.</p><span class="text-link">Explore the research <span aria-hidden="true">&#8594;</span></span></a>
+
+    <TaskfloShowcase />
+
+    <section class="section" aria-labelledby="timeline-title">
+      <div class="section-intro">
+        <div><p class="eyebrow">A few dates</p><h2 id="timeline-title">The longer story.</h2></div>
+        <a class="text-link" href="/about/">Full story <span aria-hidden="true">&#8594;</span></a>
       </div>
+      <Timeline entries={timelineShort} variant="horizontal" ariaLabel="Career timeline" />
     </section>
-    <section class="section writing-preview">
-      <div class="section-intro"><div><p class="eyebrow">Notes</p><h2>Build logs and lessons from shipping.</h2></div><a class="text-link" href="/writing/">All notes <span aria-hidden="true">&#8594;</span></a></div>
-      {latestWriting.length ? <div class="article-list writing-grid home-writing-grid">{latestWriting.map(entry => <WritingCard entry={entry} showDate={false} />)}</div> : <div class="empty-note"><p>No essays published here yet. <a href={site.linkedin}>Follow my updates on LinkedIn</a>.</p></div>}
-    </section>
-    <section class="section close band"><Illustration name="choose-business" /><h2>Building something that has to work?</h2><p>The first hour is free. You leave with a clear next step either way.</p><div class="actions"><a class="button" href="/call/">Book a free intro call <span aria-hidden="true">&#8599;</span></a><a class="button button-secondary" href={`mailto:${site.email}`}>Email me</a></div></section>
   </div>
   <script>
     import '../scripts/home';

@@ -20,6 +20,7 @@ interface Props {
   home?: boolean;
   showCta?: boolean;
   markdownHref?: string;
+  canonicalHref?: string;
   ogImage?: string;
   ogImageAlt?: string;
   structuredData?: Record<string, unknown> | Record<string, unknown>[];
@@ -33,12 +34,13 @@ const {
   home = false,
   showCta = true,
   markdownHref,
+  canonicalHref,
   ogImage,
   ogImageAlt = site.name,
   structuredData,
   article,
 } = Astro.props;
-const canonical = new URL(Astro.url.pathname === '/404/' ? '/404.html' : Astro.url.pathname, site.url);
+const canonical = new URL(canonicalHref ?? (Astro.url.pathname === '/404/' ? '/404.html' : Astro.url.pathname), site.url);
 const social = await getImage({ src: portrait, width: 1200, height: 630, fit: 'cover', format: 'jpeg', quality: 80 });
 const ogImageUrl = new URL(ogImage ?? social.src, site.url).href;
 const personId = `${site.url}/#person`;

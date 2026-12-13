@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 const preferences = gsap.matchMedia();
-preferences.add('(prefers-reduced-motion: no-preference)', () => {
+preferences.add('(min-width: 701px) and (prefers-reduced-motion: no-preference)', () => {
   const hero = gsap.timeline({ defaults: { duration: 0.28, ease: 'power2.out' } });
   hero.from('.hero-copy > *', { y: 10, stagger: 0.07, immediateRender: false });
 

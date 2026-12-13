@@ -116,16 +116,16 @@ In `src/components/islands/`. Each one is hydrated with `client:visible` (or `cl
 
 ## Phase 6: Pages
 Copy and layout per `website-content-v4.md` (section numbers in brackets).
-- [ ] `/` [§1]: hero (portrait + simplified motion from `src/scripts/home.ts`; static on mobile and with `prefers-reduced-motion`) → StatTiles → 2 DoorCards → selected work (5 large alternating WorkCards + "5 OF MANY · MORE ON /WORK") → Method → TaskfloShowcase → horizontal Timeline → CtaBlock. **≤ 150 words outside the cards.**
-- [ ] `/work/` [§2]: heading + line + `WorkFilter` + grid of all work (cards with `hasPage` link to their case study; others are non-link cards) → CtaBlock.
-- [ ] `/work/[slug]/` [§3] (generated from `workPages()`): hero DeviceFrame + name/one-liner/link → at-a-glance StatTiles (Role · Years · Industry · Stack chips; omit missing) → problem (large) → ArchitectureDiagram → 3 bullets → Gallery (if any) → outcomes (if any) → Quote (if any) → next project → CtaBlock. Add `CreativeWork` + `BreadcrumbList` JSON-LD. **≤ 180 words.**
-- [ ] `/work-with-me/` [§4]: heading → 3 offer cards with icons → sprint strip → StepFlow → `#founders` (2 cards) → not-a-fit chips → `Faq` island → `NeedPicker` + CtaBlock. Add `ProfessionalService` (3 `Offer`s, **no price**), `FAQPage` JSON-LD.
-- [ ] `/about/` [§5]: portrait + ≤ 120 words + vertical Timeline + links.
-- [ ] `/notes/` [§6]: the existing writing index and articles moved from `/writing/` to `/notes/` (`src/pages/notes/index.astro`, `notes/[...slug].astro`); update `lib/writing.ts` links, RSS and WritingCard.
-- [ ] `/research/` [§7]: keep, update the intro line.
-- [ ] `/agents/` [§9.2]: "For AI agents": canonical facts, what I take on, how to book (`/call/` + the 4 intake questions), email, what not to claim (no prices; Taskflo is pre-customer; featured work is a selection), links to `/llms.txt`, `/llms-full.txt` and the `.md` mirrors.
-- [ ] `/404` [§8]: broken-blueprint visual + 2 links.
-- [ ] Redirect pages (static, `noindex`, meta refresh + canonical + visible link; reuse the `[shortlink]` pattern): `/business/` → `/work-with-me/`; `/guide/`, `/kit/`, `/individuals/`, `/guides/`, `/thanks/`, `/welcome/`, `/links/`, `/press/` → `/`; `/writing/` and `/writing/<slug>/` → `/notes/…`.
+- [x] `/` [§1]: hero (portrait + simplified motion from `src/scripts/home.ts`; static on mobile and with `prefers-reduced-motion`) → StatTiles → 2 DoorCards → selected work (5 large alternating WorkCards + "5 OF MANY · MORE ON /WORK") → Method → TaskfloShowcase → horizontal Timeline → CtaBlock. **≤ 150 words outside the cards.**
+- [x] `/work/` [§2]: heading + line + `WorkFilter` + grid of all work (cards with `hasPage` link to their case study; others are non-link cards) → CtaBlock.
+- [x] `/work/[slug]/` [§3] (generated from `workPages()`): hero DeviceFrame + name/one-liner/link → at-a-glance StatTiles (Role · Years · Industry · Stack chips; omit missing) → problem (large) → ArchitectureDiagram → 3 bullets → Gallery (if any) → outcomes (if any) → Quote (if any) → next project → CtaBlock. Add `CreativeWork` + `BreadcrumbList` JSON-LD. **≤ 180 words.**
+- [x] `/work-with-me/` [§4]: heading → 3 offer cards with icons → sprint strip → StepFlow → `#founders` (2 cards) → not-a-fit chips → `Faq` island → `NeedPicker` + CtaBlock. Add `ProfessionalService` (3 `Offer`s, **no price**), `FAQPage` JSON-LD.
+- [x] `/about/` [§5]: portrait + ≤ 120 words + vertical Timeline + links.
+- [x] `/notes/` [§6]: the existing writing index and articles moved from `/writing/` to `/notes/` (`src/pages/notes/index.astro`, `notes/[...slug].astro`); update `lib/writing.ts` links, RSS and WritingCard.
+- [x] `/research/` [§7]: keep, update the intro line.
+- [x] `/agents/` [§9.2]: "For AI agents": canonical facts, what I take on, how to book (`/call/` + the 4 intake questions), email, what not to claim (no prices; Taskflo is pre-customer; featured work is a selection), links to `/llms.txt`, `/llms-full.txt` and the `.md` mirrors.
+- [x] `/404` [§8]: broken-blueprint visual + 2 links.
+- [x] Redirect pages (static, `noindex`, meta refresh + canonical + visible link; reuse the `[shortlink]` pattern): `/business/` → `/work-with-me/`; `/guide/`, `/kit/`, `/individuals/`, `/guides/`, `/thanks/`, `/welcome/`, `/links/`, `/press/` → `/`; `/writing/` and `/writing/<slug>/` → `/notes/…`.
 - **Done when:** every page in content file §0–§9 exists with its visuals, and word budgets are met (add a test, phase 9).
 
 ## Phase 7: SEO & agent layer [§9]

@@ -11,7 +11,7 @@
 | 2xCrypto | Years; stack; wallet details (chains, key management); team size; outcomes (users, coins, volume, uptime); founder quote; screenshots (laptop) |
 | BakBak | Years; exact architecture and AI work; stack; permission to show "1,000+ neighbours"; founder quote; screenshots (phone) |
 | CORO (Ordercoro) | App years (vs 2017 architecture); flows built; backend stack; the stats from ordercoro.com; founder quote; screenshots (phone) |
-| uMotif | Exact role; years; stack; problem; permission to name uMotif and show screens |
+| uMotif | Years; stack; problem; permission to name uMotif and show screens |
 | Insurance work (anonymised) | OK to show anonymised architecture diagrams |
 | Corpusvision | List or logos of client apps |
 
@@ -22,3 +22,5 @@
 ## Found during the build (agent fills this in)
 - Local `astro dev` starts, but `/`, `/about/`, `/privacy/`, and `/phase5-check/` return HTTP 500 with Astro 7.4.0's `Unexpectedly unable to find a component instance for route` error; the `/404` fallback also fails. Reproduced after `astro dev --force`. Production build and preview checks pass. This blocks dev-only `window.agent.snapshot()` verification.
 - The current build verifier and tests still target v3 routes and analytics. `pnpm run build` stops at missing `work/index.html`; `pnpm test` has 14 v3-era failures. Phase 9 replaces these checks after Phase 6 adds the v4 routes.
+- The uMotif role is confirmed in `about.md`: led the clinical-study pre-enrollment portal at PureSoftware. Dates, stack, problem, and permission to name the client or show screens remain unconfirmed.
+- Added a Platforms work-filter tab because Corpusvision's existing category is Platforms; no category remapping.

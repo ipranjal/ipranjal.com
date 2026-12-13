@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" role="img" aria-labelledby="insurance-workflows-title">
+  <title id="insurance-workflows-title">Producer and servicer work with agent workflows inside a regulated business</title>
+  <g fill="none" stroke="#B6D9FC" stroke-width="2">
+    <rect x="70" y="76" width="780" height="268" rx="18" stroke-dasharray="7 8"/>
+    <rect x="128" y="164" width="190" height="96" rx="8"/>
+    <rect x="365" y="164" width="190" height="96" rx="8"/>
+    <rect x="602" y="164" width="190" height="96" rx="8"/>
+  </g>
+  <g fill="#D8ECF8" font-family="IBM Plex Mono, monospace" font-size="16" text-anchor="middle">
+    <text x="460" y="114">REGULATED BUSINESS</text>
+    <text x="223" y="207">PRODUCERS</text>
+    <text x="460" y="207">SERVICERS</text>
+    <text x="697" y="207">AGENT</text>
+    <text x="697" y="234">WORKFLOWS</text>
+  </g>
+</svg>

@@ -1,0 +1,123 @@
+---
+import { getImage } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import ArchitectureDiagram from '../../components/ArchitectureDiagram.astro';
+import Chips from '../../components/Chips.astro';
+import DeviceFrame from '../../components/DeviceFrame.astro';
+import Gallery from '../../components/islands/Gallery.svelte';
+import QuoteCard from '../../components/QuoteCard.astro';
+import StatTiles from '../../components/StatTiles.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import { site } from '../../data/site';
+import { workPages } from '../../lib/work';
+
+export async function getStaticPaths() {
+  return (await workPages()).map(entry => ({
+    params: { slug: entry.data.slug ?? entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const project = entry.data;
+const pages = await workPages();
+const currentIndex = pages.findIndex(page => page.id === entry.id);
+const nextProject = pages[(currentIndex + 1) % pages.length];
+const facts = [
+  { value: project.role, label: 'Role' },
+  ...(project.years ? [{ value: project.years, label: 'Years' }] : []),
+  { value: project.tags[0] ?? project.category, label: 'Industry' },
+];
+const galleryImages = await Promise.all(project.gallery.map(async image => {
+  const optimized = await getImage({ src: image.image, width: 1280, format: 'webp', quality: 85 });
+  return {
+    src: optimized.src,
+    alt: image.alt,
+    device: image.device,
+    width: optimized.attributes.width,
+    height: optimized.attributes.height,
+  };
+}));
+const pageUrl = `${site.url}/work/${project.slug ?? entry.id}/`;
+const creativeWork = {
+  '@type': 'CreativeWork',
+  name: project.title,
+  description: project.oneLiner,
+  about: project.problem,
+  author: { '@id': `${site.url}/#person` },
+  url: pageUrl,
+  ...(project.years ? { dateCreated: project.years.split(/[–-]/)[0] } : {}),
+};
+const breadcrumbs = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+    { '@type': 'ListItem', position: 2, name: 'Work', item: `${site.url}/work/` },
+    { '@type': 'ListItem', position: 3, name: project.title, item: pageUrl },
+  ],
+};
+---
+<Layout
+  title={`${project.title} | Pranjal Pandey`}
+  description={project.oneLiner}
+  structuredData={[creativeWork, breadcrumbs]}
+>
+  <article class="wrap section-frame case-study">
+    <header class="case-study-hero">
+      <DeviceFrame
+        image={project.hero?.image}
+        alt={project.hero?.alt ?? project.architecture.alt}
+        device={project.hero?.device ?? 'laptop'}
+        illustration={project.architecture.illustration}
+      />
+      <div class="case-study-hero-copy">
+        <p class="eyebrow">Selected work / {project.category}</p>
+        <h1>{project.title}</h1>
+        <p class="lead">{project.oneLiner}</p>
+        {project.url && <a class="text-link" href={project.url}>Visit {project.title} <span aria-hidden="true">&#8599;</span></a>}
+      </div>
+    </header>
+
+    <section class="section" aria-labelledby="facts-title">
+      <div class="section-intro"><div><p class="eyebrow">At a glance</p><h2 id="facts-title">The details.</h2></div></div>
+      <StatTiles items={facts} ariaLabel={`${project.title} at a glance`} />
+      {project.stack.length > 0 && <div class="stack-facts"><span class="stat-label">Stack</span><Chips items={project.stack} ariaLabel={`${project.title} stack`} /></div>}
+    </section>
+
+    {project.problem && <section class="section case-study-problem" aria-labelledby="problem-title">
+      <p class="eyebrow">Problem</p>
+      <h2 id="problem-title">{project.problem}</h2>
+    </section>}
+
+    <section class="section" aria-labelledby="architecture-title">
+      <div class="section-intro"><div><p class="eyebrow">Architecture</p><h2 id="architecture-title">How it fits together.</h2></div></div>
+      <ArchitectureDiagram
+        illustration={project.architecture.illustration}
+        alt={project.architecture.alt}
+        caption={project.architecture.alt}
+      />
+    </section>
+
+    {project.whatIDid.length > 0 && <section class="section" aria-labelledby="work-done-title">
+      <div class="section-intro"><div><p class="eyebrow">My part</p><h2 id="work-done-title">What I did.</h2></div></div>
+      <ul class="case-study-bullets">{project.whatIDid.map(item => <li>{item}</li>)}</ul>
+    </section>}
+
+    {galleryImages.length > 0 && <section class="section" aria-labelledby="gallery-title">
+      <div class="section-intro"><div><p class="eyebrow">Gallery</p><h2 id="gallery-title">A closer look.</h2></div></div>
+      <Gallery images={galleryImages} client:visible />
+    </section>}
+
+    {project.outcomes.length > 0 && <section class="section" aria-labelledby="outcomes-title">
+      <div class="section-intro"><div><p class="eyebrow">Outcome</p><h2 id="outcomes-title">Where it stands.</h2></div></div>
+      <StatTiles items={project.outcomes} ariaLabel={`${project.title} outcomes`} />
+    </section>}
+
+    {project.quote && <section class="section"><QuoteCard quote={project.quote} /></section>}
+
+    {nextProject && <section class="section next-project" aria-labelledby="next-project-title">
+      <div class="section-intro"><div><p class="eyebrow">Next project</p><h2 id="next-project-title">{nextProject.data.title}</h2></div></div>
+      <WorkCard entry={nextProject} variant="compact" />
+    </section>}
+  </article>
+</Layout>

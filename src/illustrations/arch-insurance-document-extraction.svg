@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" role="img" aria-labelledby="insurance-documents-title">
+  <title id="insurance-documents-title">Insurance documents become structured data with Azure Content Understanding</title>
+  <g fill="none" stroke="#B6D9FC" stroke-width="2">
+    <path d="M68 104h146l44 44v164H68z"/>
+    <path d="M214 104v48h44M96 184h132M96 216h102M96 248h116"/>
+    <rect x="354" y="152" width="238" height="112" rx="8"/>
+    <rect x="676" y="98" width="176" height="224" rx="8"/>
+    <path d="M704 144h120M704 180h120M704 216h120M704 252h120M744 132v136M784 132v136"/>
+  </g>
+  <g fill="none" stroke="#663AF3" stroke-width="3">
+    <path d="M258 208h96M592 208h84"/>
+  </g>
+  <g fill="#D8ECF8" font-family="IBM Plex Mono, monospace" font-size="15" text-anchor="middle">
+    <text x="164" y="344">INSURANCE DOCUMENTS</text>
+    <text x="473" y="195">AZURE CONTENT</text>
+    <text x="473" y="222">UNDERSTANDING</text>
+    <text x="764" y="344">STRUCTURED DATA</text>
+  </g>
+</svg>

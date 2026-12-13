@@ -5,7 +5,7 @@ category: HealthTech
 tags:
   - HealthTech
   - Portal
-role: Built at PureSoftware
+role: Led the portal at PureSoftware
 featured: false
 order: 6
 hasPage: false

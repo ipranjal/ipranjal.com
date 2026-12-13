@@ -18,6 +18,7 @@ architecture:
   alt: "A mobile ordering app for food-and-beverage businesses."
 whatIDid:
   - "Built the Flutter app from the ground up before AI coding tools."
+  - "Designed the food-delivery platform architecture in 2017."
 outcomes:
   - value: Mumbai business park
     label: Pilot

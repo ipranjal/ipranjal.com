@@ -72,9 +72,9 @@ export const timeline = [
 ];
 
 export const method = [
-  { name: 'Diagnose', title: 'Find the real blocker.', detail: 'Trace the work, the people and the data. Separate the symptom from the constraint.', checks: ['Workflow map', 'Data & permissions', 'One clear problem'] },
-  { name: 'Decide', title: 'Make the trade-off explicit.', detail: 'Put value, risk, cost and team capability on one page before choosing the build.', checks: ['Decision sheet', 'Risk & ownership', 'A scoped next move'] },
-  { name: 'Build', title: 'Ship something your team can run.', detail: 'Turn the decision into a system your team can operate.', checks: ['Human checkpoints', 'Observable actions', 'Team handover'] },
+  { name: 'Diagnose', title: 'Find the real blocker' },
+  { name: 'Decide', title: 'Make the trade-off explicit' },
+  { name: 'Build', title: 'Ship something your team can run' },
 ];
 
 export const faq = [

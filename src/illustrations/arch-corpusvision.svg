@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" role="img" aria-labelledby="corpusvision-title">
+  <title id="corpusvision-title">Corpusvision built apps and platforms for multiple companies</title>
+  <g fill="none" stroke="#B6D9FC" stroke-width="2">
+    <rect x="60" y="152" width="220" height="108" rx="8"/>
+    <rect x="350" y="96" width="210" height="92" rx="8"/>
+    <rect x="350" y="228" width="210" height="92" rx="8"/>
+    <rect x="640" y="152" width="220" height="108" rx="8"/>
+    <path d="M280 206h70M560 142h42v64h38M560 274h42v-68h38"/>
+  </g>
+  <g fill="none" stroke="#663AF3" stroke-width="3">
+    <path d="M280 206h70M560 142h42v64h38M560 274h42v-68h38"/>
+  </g>
+  <g fill="#D8ECF8" font-family="IBM Plex Mono, monospace" font-size="16" text-anchor="middle">
+    <text x="170" y="196">CORPUSVISION</text>
+    <text x="170" y="224">TECHNOLOGIES</text>
+    <text x="455" y="148">APPS</text>
+    <text x="455" y="282">PLATFORMS</text>
+    <text x="750" y="196">MULTIPLE</text>
+    <text x="750" y="224">COMPANIES</text>
+  </g>
+</svg>

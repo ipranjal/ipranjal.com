@@ -14,19 +14,23 @@ const href = `/work/${project.slug ?? entry.id}/`;
 const hero = project.hero;
 const device = hero?.device ?? (project.category === 'Social' || project.category === 'Foodtech' ? 'phone' : 'laptop');
 ---
-<article class:list={['work-card', `work-card-${variant}`, { 'work-card-reverse': reverse }]}>
+<article
+  class:list={['work-card', `work-card-${variant}`, { 'work-card-reverse': reverse }]}
+  data-work-card
+  data-category={project.category}
+>
   <DeviceFrame
     image={hero?.image}
     alt={hero?.alt ?? project.architecture.alt}
     device={device}
-    illustration={project.hasPage ? project.architecture.illustration : undefined}
+    illustration={project.architecture.illustration}
   />
   <div class="work-card-copy">
     <div class="work-card-heading">
       {project.hasPage
         ? <h3><a href={href}>{project.title}</a></h3>
         : <h3>{project.title}</h3>}
-      <p>{project.oneLiner}</p>
+      <p>{project.cardLine ?? project.oneLiner}</p>
     </div>
     <div class="work-card-meta">
       <Chips items={[project.category]} ariaLabel={`${project.title} category`} />

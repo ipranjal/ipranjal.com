@@ -11,6 +11,7 @@
     { value: 'Foodtech', label: 'Foodtech' },
     { value: 'HealthTech', label: 'HealthTech' },
     { value: 'Enterprise', label: 'Enterprise' },
+    { value: 'Platforms', label: 'Platforms' },
   ];
 
   let selected = $state('all');

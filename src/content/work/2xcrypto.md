@@ -1,6 +1,7 @@
 ---
 title: 2xCrypto
 oneLiner: A crypto exchange, built end to end.
+cardLine: A crypto exchange, from trading engine to custom wallets on AWS.
 category: Fintech
 tags:
   - Fintech
