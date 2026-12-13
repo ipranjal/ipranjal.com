@@ -82,12 +82,12 @@ test('every work project declares a framed hero with the approved alt text', asy
 test('all case studies have complete sections and captions, while new notes stay review-only', async () => {
   const workIndex = await output('work/index.html');
   assert.equal((workIndex.match(/work-card-large/g) ?? []).length, 0);
-  assert.equal((workIndex.match(/work-card-compact/g) ?? []).length, 4);
+  assert.equal((workIndex.match(/work-card-compact/g) ?? []).length, workSlugs.length);
 
   const home = await output('index.html');
   assert.equal((home.match(/data-writing-card/g) ?? []).length, 3);
   const homeCards = [...home.matchAll(/<article\b[^>]*data-work-card[\s\S]*?<\/article>/g)].map(([card]) => card);
-  assert.equal(homeCards.length, 5);
+  assert.equal(homeCards.length, 6);
   for (const [index, card] of homeCards.entries()) {
     assert.equal(card.includes('fetchpriority="high"'), index === 0, `Unexpected priority image on home card ${index + 1}`);
     assert.equal(card.includes('loading="eager"'), index === 0, `Unexpected eager image on home card ${index + 1}`);
@@ -176,7 +176,11 @@ test('core navigation, calls to action and Markdown alternates are present', asy
     for (const href of ['/work/', '/work-with-me/', '/about/', '/notes/']) {
       assert(html.includes(`href="${href}"`), `Missing navigation link ${href}: ${path}`);
     }
-    assert.match(html, /class="[^"]*\bglobal-cta\b/, `Missing global CTA: ${path}`);
+    if (path === 'work-with-me/index.html') {
+      assert.match(html, /<section\b[^>]*class="[^"]*\bbooking-section\b[^"]*"[\s\S]*?<form\b[^>]*action="https:\/\/cal\.com\/ipranjal\/intro"/, `Missing booking form: ${path}`);
+    } else {
+      assert.match(html, /class="[^"]*\bglobal-cta\b/, `Missing global CTA: ${path}`);
+    }
   }
   for (const path of [
     'index.html', 'work/index.html', 'work-with-me/index.html', 'about/index.html',
