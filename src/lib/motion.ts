@@ -86,6 +86,7 @@ export function initMotion(): () => void {
     gsap.utils.toArray<HTMLElement>('[data-story]').forEach(section => {
       const track = section.querySelector<HTMLElement>('[data-story-track]');
       if (!track) return;
+      section.classList.add('is-pinned');
       const distance = () => Math.max(0, track.scrollWidth - section.clientWidth);
       gsap.to(track, {
         x: () => -distance(), ease: 'none',
@@ -94,6 +95,7 @@ export function initMotion(): () => void {
           pin: true, scrub: 1, invalidateOnRefresh: true,
         },
       });
+      cleanups.push(() => section.classList.remove('is-pinned'));
     });
   });
 

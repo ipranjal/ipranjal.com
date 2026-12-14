@@ -19,9 +19,9 @@ export const navigation = [
 
 export const stats = [
   { value: '13+', label: 'years building' },
-  { value: '19', label: 'age I founded my first company' },
-  { value: 'PhD', label: 'M.Tech + PhD, IIT Jodhpur', detail: 'AI and Multi-Agent Systems' },
-  { value: '5+', label: 'industries', detail: 'AI · fintech · social · foodtech · healthtech' },
+  { value: '19', label: 'age I founded Corpusvision' },
+  { value: '25+', label: 'products shipped' },
+  { value: 'PhD', label: 'AI & Multi-Agent Systems, IIT Jodhpur' },
 ];
 
 export const offers = [
@@ -57,7 +57,7 @@ export const steps = [
 
 export const timelineShort = [
   { date: '2013', role: 'Started coding at 15', organisation: 'Gleron+' },
-  { date: '2017', role: 'Freelance & consulting', organisation: 'Food-delivery architecture' },
+  { date: '2015–2018', role: 'Created Scrawler', organisation: 'Open-source PHP framework' },
   { date: '2018', role: 'Founded Corpusvision at 19', organisation: 'Corpusvision Technologies' },
   { date: '2021', role: 'CTO', organisation: 'Mirakia' },
   { date: '2022', role: 'Systems Architect', organisation: 'PureSoftware' },

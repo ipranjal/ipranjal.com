@@ -1,0 +1,17 @@
+---
+import { timelineShort } from '../data/site';
+---
+<section class="section signal-story" data-story aria-labelledby="story-title">
+  <header class="signal-section-head">
+    <p class="eyebrow">The longer story</p>
+    <h2 id="story-title">The longer <span>story.</span></h2>
+    <a class="text-link" href="/about/">Full story <span aria-hidden="true">→</span></a>
+  </header>
+  <ol class="signal-story-track" data-story-track aria-label="Career timeline">
+    {timelineShort.map(entry => <li class:list={{ 'story-corpus': entry.date === '2018', 'story-taskflo': entry.date === '2026' }}>
+      <time>{entry.date}</time>
+      <h3>{entry.role}</h3>
+      <p>{entry.organisation}</p>
+    </li>)}
+  </ol>
+</section>

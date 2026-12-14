@@ -128,6 +128,23 @@ body[data-home='true'] .signal-home { overflow: clip; }
 .signal-note p { max-width: 60ch; color: var(--muted); margin-top: .5rem; }
 .signal-note time { font: .75rem var(--mono); color: var(--muted); white-space: nowrap; }
 .signal-note-preview { display: none; }
+.signal-story { overflow: hidden; }
+.signal-story-track { display: grid; gap: 1.5rem; padding: 0; margin: 0; list-style: none; }
+.signal-story-track li { padding: 1.5rem 0 1.5rem 1.5rem; border-left: 1px solid var(--stroke-2); }
+.signal-story-track time { color: var(--link); font: 700 clamp(2.5rem, 5vw, 5rem)/1 Syne, sans-serif; }
+.signal-story-track h3 { margin-top: 1rem; font-size: 1.3rem; font-weight: 700; }
+.signal-story-track p { color: var(--muted); margin-top: .5rem; }
+.signal-story-track .story-corpus time { color: var(--corpusvision); font-size: clamp(4rem, 7vw, 7rem); }
+.signal-story-track .story-taskflo time { color: #a7a3ff; font-size: clamp(4rem, 7vw, 7rem); }
+.signal-story.is-pinned { min-height: min(800px, 100vh); }
+.signal-story.is-pinned .signal-story-track { display: flex; width: max-content; gap: 0; }
+.signal-story.is-pinned .signal-story-track li { flex: 0 0 24rem; width: 24rem; min-height: 15rem; }
+.signal-home .signal-cta { padding-block: clamp(5rem, 9vw, 9rem); color: white; background: #4b24c1; }
+.signal-cta h2 { max-width: 13ch; font-size: var(--display-section); line-height: .96; font-weight: 800; }
+.signal-cta h2 span { color: #e3dcff; }
+.signal-cta > p { max-width: 50ch; margin-top: 1.5rem; font-size: 1.2rem; }
+.signal-cta .button { color: var(--bg); background: white; }
+.signal-cta .actions > a:not(.button) { color: white; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .signal-home .work-card { transition: transform 200ms var(--ease); }
   .signal-home .work-card:hover .device-frame img { transform: scale(1.04); }

@@ -8,15 +8,14 @@ import HomeDoors from '../components/HomeDoors.astro';
 import '../styles/home-v5.css';
 import HomeMethod from '../components/HomeMethod.astro';
 import HomeNotes from '../components/HomeNotes.astro';
-import TaskfloShowcase from '../components/TaskfloShowcase.astro';
-import Timeline from '../components/Timeline.astro';
+import HomeStory from '../components/HomeStory.astro';
+import HomeCta from '../components/HomeCta.astro';
 import WorkCard from '../components/WorkCard.astro';
-import { timelineShort } from '../data/site';
 import { featuredWork } from '../lib/work';
 const projects = await featuredWork();
 ---
 <Layout title="Pranjal Pandey | AI systems builder"
-  description="I design and build AI systems that ship: agent workflows, AI products and the platforms underneath them." home markdownHref="/index.md">
+  description="I design and build AI systems that ship: agent workflows, AI products and the platforms underneath them." home showCta={false} markdownHref="/index.md">
   <div class="wrap section-frame signal-home">
     <HomeHero />
     <HomeMarquee />
@@ -40,15 +39,8 @@ const projects = await featuredWork();
     <HomeMethod />
     <HomeNotes />
 
-    <TaskfloShowcase />
-
-    <section class="section" aria-labelledby="timeline-title">
-      <div class="section-intro">
-        <div><p class="eyebrow">A few dates</p><h2 id="timeline-title">The longer story.</h2></div>
-        <a class="text-link" href="/about/">Full story <span aria-hidden="true">&#8594;</span></a>
-      </div>
-      <Timeline entries={timelineShort} variant="horizontal" ariaLabel="Career timeline" />
-    </section>
+    <HomeStory />
+    <HomeCta />
   </div>
   <script>
     import { initMotion } from '../lib/motion';
