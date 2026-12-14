@@ -15,7 +15,7 @@ const projects = await allWork();
     <section class="section" aria-label="Projects by category">
       <WorkFilter client:visible>
         <div class="work-grid">
-          {projects.map(entry => <WorkCard entry={entry} variant="compact" />)}
+          {projects.map((entry, index) => <WorkCard entry={entry} variant={index === 0 ? 'feature' : 'compact'} priority={index < 4} />)}
         </div>
       </WorkFilter>
     </section>

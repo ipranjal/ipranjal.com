@@ -15,13 +15,6 @@
 .architecture-scroll img { display: block; width: 100%; height: auto; max-width: none; }
 .architecture-scroll:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
 .architecture-scroll-hint { display: none; color: var(--muted); font-size: .8125rem; }
-.work-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--s10); padding-block: var(--s10); border-top: 1px solid var(--rule); }
-.work-card-copy { min-width: 0; }
-.work-card h3 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
-.work-card h3 a { color: var(--text); text-decoration: none; }
-.work-card h3 a:hover, .work-card h3 a:focus-visible { color: var(--link); text-decoration: underline; }
-.work-card-heading > p { max-width: 52ch; margin-top: var(--s4); color: var(--muted); }
-.work-card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); margin-top: var(--s6); }
 .chips { display: flex; flex-wrap: wrap; gap: var(--s2); margin: 0; padding: 0; list-style: none; }
 .chips li, .role-chip { display: inline-flex; align-items: center; min-height: 2rem; padding: .25rem var(--s3); border: 1px solid var(--stroke-2); border-radius: 999px; color: var(--blue); font-size: .8125rem; line-height: 1.35; }
 .role-chip { color: var(--muted); }
@@ -38,12 +31,7 @@
  .global-cta-inner { grid-template-columns: 1fr; gap: var(--s6); }
  .global-cta-visual { max-width: 34rem; margin-inline: auto; }
  .stat-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
- .work-card { grid-template-columns: 1fr; gap: var(--s6); }
- .work-card-compact { grid-template-columns: 1fr; }
  .step-flow { grid-template-columns: 1fr; }
-}
-@media (min-width: 701px) and (max-width: 1000px) {
- .work-card { gap: var(--s6); }
 }
 .card { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r-2xl); padding: var(--s8);
   box-shadow: var(--shadow-2, 0 1px 2px rgb(0 0 0 / 28%));
@@ -70,19 +58,6 @@ a.card { text-decoration: none; color: inherit; cursor: pointer; display: block;
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .card:hover, .writing-cover, .text-link > span, .button > span[aria-hidden] { transform: none !important; }
 }
-.work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s6); }
-.work-grid .work-card {
-  grid-template-columns: minmax(0, 1fr);
-  align-content: start;
-  gap: var(--s6);
-  padding: var(--s6);
-  border: 1px solid var(--rule);
-  border-radius: var(--panel-radius);
-  background: var(--surface);
-}
-.work-grid .work-card h3 { font-size: 1.375rem; }
-.work-grid .work-card .work-card-meta { margin-top: var(--s4); }
-
 .case-study-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: var(--s12); padding-block: var(--s16); }
 .case-study-hero-copy h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
 .case-study-hero-copy .lead { margin-top: var(--s4); }
@@ -95,7 +70,6 @@ a.card { text-decoration: none; color: inherit; cursor: pointer; display: block;
 .case-study-bullets { display: grid; gap: var(--s4); margin: 0; padding: 0; list-style: none; }
 .case-study-bullets li { position: relative; padding: var(--s5) var(--s6) var(--s5) var(--s10); border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); }
 .case-study-bullets li::before { position: absolute; top: 50%; left: var(--s5); width: .5rem; height: .5rem; border: 1px solid var(--link); content: ''; transform: translateY(-50%) rotate(45deg); }
-.next-project .work-card { border-bottom: 1px solid var(--rule); }
 
 .offer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s6); }
 .offer-card, .founder-card { min-width: 0; padding: var(--s8); border: 1px solid var(--rule); border-radius: var(--panel-radius); background: var(--surface); }
@@ -128,7 +102,7 @@ a.card { text-decoration: none; color: inherit; cursor: pointer; display: block;
   .case-study-hero-copy { max-width: 48rem; }
 }
 @media (max-width: 700px) {
-  .work-grid, .offer-grid, .founder-grid { grid-template-columns: 1fr; }
+  .offer-grid, .founder-grid { grid-template-columns: 1fr; }
   .case-study-hero { padding-block: var(--s12); }
   .case-study-problem { padding: var(--s6); }
   .case-study-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -144,15 +118,6 @@ a.card { text-decoration: none; color: inherit; cursor: pointer; display: block;
   .header-cta-long { display: none; }
   .header-cta-short { display: inline; }
 }
-.work-grid .work-card { display: flex; flex-direction: column; gap: var(--s5); padding: var(--s5); }
-.work-grid .work-card .work-card-copy { display: flex; flex: 1; flex-direction: column; }
-.work-grid .work-card h3 { font-size: 1.25rem; }
-.work-grid .work-card .work-card-heading > p { font-size: .95rem; }
-.work-card-link { margin-top: auto; padding-top: var(--s4); }
-.work-grid .work-card-large { grid-column: span 2; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: center; }
-@media (max-width: 1080px) { .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 680px) { .work-grid { grid-template-columns: 1fr; } .work-grid .work-card-large { grid-column: auto; grid-template-columns: 1fr; } }
-
 .case-study-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s4); padding: var(--s5) var(--s6); border: 1px solid var(--rule); border-radius: var(--panel-radius); background: var(--surface); }
 .case-study-strip .case-study-facts { display: flex; flex-wrap: wrap; gap: var(--s4) var(--s10); }
 .case-study-strip .case-study-facts > div { padding: 0; border: 0; background: none; }
@@ -193,16 +158,6 @@ body { line-height: 1.7; }
   background: rgb(17 24 39 / 55%);
 }
 
-/* --- work: image-first, no boxed panels --- */
-.work-grid { gap: clamp(3.5rem, 7vw, 5.5rem) clamp(1.5rem, 3vw, 2.5rem) !important; }
-.work-grid .work-card, .next-project .work-card {
-  padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; gap: var(--s6) !important;
-}
-.work-card .work-card-heading > p { margin-top: var(--s3); line-height: 1.65; }
-.work-card .work-card-meta { margin-top: var(--s4) !important; gap: var(--s2) var(--s4); }
-.work-card .role-chip { padding: 0; border: 0; background: none; color: var(--muted); font-size: .8125rem; }
-.work-card-link { padding-top: var(--s4); }
-
 /* --- notes cards --- */
 .writing-grid { gap: clamp(2rem, 4vw, 3rem); }
 .writing-card { border: 0 !important; background: none !important; padding: 0 !important; }
@@ -234,14 +189,12 @@ body { line-height: 1.7; }
   .writing-card .writing-cover, .button, .text-link > span { transition: none; }
 }
 @media (min-width: 1000px) { .writing-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s10); } }
-.work-grid .work-card { align-items: stretch; grid-column: auto !important; }
-.work-grid .work-card .work-card-copy { align-self: stretch; width: 100%; }
 html, body { background: var(--bg); }
 .site-header { background: rgb(5 6 15 / 94%); border-bottom: 1px solid var(--rule); }
 .band { background: var(--bg-2); }
 
 /* cards: give images, text and links one container again */
-.work-grid .work-card, .writing-grid .writing-card, .next-project .work-card {
+.writing-grid .writing-card {
   padding: var(--s3) var(--s3) var(--s6) !important;
   border: 1px solid var(--rule) !important;
   border-radius: calc(var(--panel-radius) + 4px);
@@ -249,14 +202,13 @@ html, body { background: var(--bg); }
   gap: var(--s5) !important;
   transition: transform .5s var(--reveal-ease, ease), border-color .3s ease, background-color .3s ease;
 }
-.work-grid .work-card:hover, .writing-grid .writing-card:hover, .next-project .work-card:hover {
+.writing-grid .writing-card:hover {
   transform: translateY(-3px);
   border-color: var(--stroke-2) !important;
   background: var(--card-bg-hover) !important;
 }
-.work-grid .work-card .work-card-copy, .writing-grid .writing-card > :not(.writing-cover-link):not(picture):not(img) { padding-inline: var(--s3); }
+.writing-grid .writing-card > :not(.writing-cover-link):not(picture):not(img) { padding-inline: var(--s3); }
 .writing-card .writing-cover { border-radius: var(--panel-radius); }
-.work-grid .work-card .work-card-link { margin-top: auto; padding-top: var(--s5); }
 .card, .case-study-features li, .case-study-bullets li, .sprint-card { background: var(--card-bg) !important; }
 
 /* page headings: less air between title and content */

@@ -1,5 +1,5 @@
 ---
-import { getImage, Image } from 'astro:assets';
+import { getImage, Picture } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import ArchitectureDiagram from '../../components/ArchitectureDiagram.astro';
 import Gallery from '../../components/islands/Gallery.svelte';
@@ -74,7 +74,7 @@ const breadcrumbs = {
 >
   <article class="wrap section-frame case-study">
     <header class="case-study-hero">
-      <Image src={hero.image} alt={hero.alt} class="case-study-image" widths={[640, 960, 1280, 1600]} sizes="(max-width: 700px) 90vw, 50vw" format="webp" loading="eager" />
+      <Picture src={hero.image} alt={hero.alt} class="case-study-image" widths={[480, 768, 1080, 1600, 2200]} sizes="(min-width: 851px) 55vw, 100vw" formats={['avif', 'webp']} fallbackFormat="webp" loading="eager" fetchpriority="high" />
       <div class="case-study-hero-copy">
         <p class="eyebrow">Selected work / {project.category}</p>
         <h1>{project.title}</h1>
@@ -137,7 +137,7 @@ const breadcrumbs = {
 
     {nextProject && <section class="section next-project" aria-labelledby="next-project-title">
       <div class="section-intro"><div><p class="eyebrow">Next project</p><h2 id="next-project-title">Keep exploring.</h2></div></div>
-      <WorkCard entry={nextProject} variant="compact" />
+      <div class="work-grid"><WorkCard entry={nextProject} variant="compact" /></div>
     </section>}
   </article>
 </Layout>

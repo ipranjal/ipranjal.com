@@ -14,6 +14,8 @@ Styles are organized into `tokens.css`, `base.css`, shared component styles, `wo
 
 On wide screens, How I work and Field notes share an editorial row; they stack on smaller screens. The timeline uses wider stops where needed to keep its dates legible.
 
+Work uses the same project-colour cards on Home and Work. Taskflo leads as a full-width feature, with a 60/40 image and copy split on desktop. Standard cards use 4:3 image crops and aligned subgrid rows in three, two or one columns. Incomplete filtered rows expand to fill the grid. Maker shots use responsive AVIF and WebP variants; the feature and first Work row load eagerly.
+
 ## Motion
 
 Motion is progressive enhancement. Text starts visible, and reduced-motion visitors see static, fully visible content. The blueprint grid and marquee are the only continuous movement. Pointer effects apply only to fine hover-capable pointers.

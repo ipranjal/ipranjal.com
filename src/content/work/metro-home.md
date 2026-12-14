@@ -5,6 +5,7 @@ category: IoT
 tags: ["IoT"]
 url: https://www.youtube.com/shorts/Yz0pt_GVQX0
 stack: ["Flutter", "Firebase", "MQTT", "IoT", "Google Nest"]
+featured: true
 order: 9
 overview: "A home-automation app to control lights, fans, AC and more, room by room, with a PIN-locked safe vault."
 whatIDid:

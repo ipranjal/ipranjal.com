@@ -15,7 +15,7 @@ The maker-shot sources are at `https://d8j0ntlcm91z4.cloudfront.net/user_3IBcqhZ
 | `metro-home` | hf_20261214_185222_15c69147-35a4-4991-b984-4e25f2cd4908.png | Work card and case study | Metro Home room controls and PIN-locked vault on three phones against a teal background |
 | `on-wheels` | hf_20261214_185022_ab54422c-5241-4197-b59d-6f75cd9bf328.png | Work card and case study | On Wheels bike service and appointment booking screens on two phones against a red background |
 | `scrawler` | hf_20261214_185221_f77a1cf9-177b-4428-85c5-00f473607b6c.png | Work card and case study | Scrawler PHP code and terminal on a laptop against a violet background with doodles |
-| `corpusvision` | Local Corpusvision v2 preview, captured by Playwright and composed by `scripts/compose-corpusvision.mjs` | Work card and case study | Corpusvision home page in a tilted browser window on an orange blueprint background with doodles |
+| `corpusvision` | Local Corpusvision v2 preview, captured by Playwright and composed by `scripts/compose-corpusvision.mjs` | Work card and case study | Corpusvision home page on a laptop against an orange blueprint background with white doodles |
 
 The insurance, brokerage and clinical interfaces are illustrative. The insurance extraction image includes Taskflo branding; see the open item before treating it as a product screenshot.
 

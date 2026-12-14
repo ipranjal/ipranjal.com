@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { access, readFile, readdir } from 'node:fs/promises';
-import { featuredProjectHasHero, localTarget, verifyBuild } from '../scripts/verify-build.mjs';
+import { featuredProjectHasHero, internalHrefHasTrailingSlash, localTarget, verifyBuild } from '../scripts/verify-build.mjs';
 
 const workSlugs = [
   'taskflo', 'travelbaba', '2xcrypto', 'bakbak', 'ordercoro',
@@ -71,6 +71,14 @@ test('local URL resolver handles relative links, fragments, entities and externa
   assert.equal(localTarget('mailto:hello@ipranjal.com', '/'), null);
 });
 
+test('internal page hrefs require trailing slashes while files and external URLs do not', () => {
+  assert.equal(internalHrefHasTrailingSlash('/work', '/'), false);
+  assert.equal(internalHrefHasTrailingSlash('/work/taskflo?ref=home', '/'), false);
+  assert.equal(internalHrefHasTrailingSlash('/work/taskflo/#details', '/'), true);
+  assert.equal(internalHrefHasTrailingSlash('/work.md', '/'), true);
+  assert.equal(internalHrefHasTrailingSlash('https://example.com/work', '/'), true);
+});
+
 test('build verifier requires hero frontmatter for featured projects', () => {
   assert.equal(featuredProjectHasHero('---\nfeatured: true\n---\n'), false);
   assert.equal(featuredProjectHasHero('---\nfeatured: true\nhero:\n---\n'), false);
@@ -122,13 +130,13 @@ test('every work project declares a maker shot with the approved alt text', asyn
 
 test('all case studies have complete sections and captions, while new notes stay review-only', async () => {
   const workIndex = await output('work/index.html');
-  assert.equal((workIndex.match(/work-card-large/g) ?? []).length, 0);
-  assert.equal((workIndex.match(/work-card-compact/g) ?? []).length, workSlugs.length);
+  assert.equal((workIndex.match(/work-card-feature/g) ?? []).length, 1);
+  assert.equal((workIndex.match(/work-card-compact/g) ?? []).length, workSlugs.length - 1);
 
   const home = await output('index.html');
   assert.equal((home.match(/data-writing-card/g) ?? []).length, 3);
   const homeCards = [...home.matchAll(/<article\b[^>]*data-work-card[\s\S]*?<\/article>/g)].map(([card]) => card);
-  assert.equal(homeCards.length, 6);
+  assert.equal(homeCards.length, 7);
   for (const [index, card] of homeCards.entries()) {
     assert.equal(card.includes('fetchpriority="high"'), index === 0, `Unexpected priority image on home card ${index + 1}`);
     assert.equal(card.includes('loading="eager"'), index === 0, `Unexpected eager image on home card ${index + 1}`);

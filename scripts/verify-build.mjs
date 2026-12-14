@@ -29,6 +29,11 @@ export function localTarget(value, page, siteOrigin = origin) {
   return { path: decodeURIComponent(url.pathname), hash: decodeURIComponent(url.hash.slice(1)) };
 }
 
+export function internalHrefHasTrailingSlash(value, page) {
+  const target = localTarget(value, page);
+  return !target || target.path.endsWith('/') || Boolean(extname(target.path));
+}
+
 export function featuredProjectHasHero(source) {
   const frontmatter = source.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)?.[1];
   if (!frontmatter) return false;
@@ -130,6 +135,10 @@ export async function verifyBuild(directory = 'dist') {
 
     for (const jsonLd of source.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)) {
       assert.doesNotThrow(() => JSON.parse(jsonLd[1]), `Invalid JSON-LD: ${path}`);
+    }
+
+    for (const [, href] of source.matchAll(/\bhref="([^"]+)"/g)) {
+      assert(internalHrefHasTrailingSlash(href, `/${path.replace(/index\.html$/, '')}`), `Internal href missing trailing slash in ${path}: ${href}`);
     }
 
     for (const [, value] of source.matchAll(/\b(?:href|src|action)="([^"]+)"/g)) {

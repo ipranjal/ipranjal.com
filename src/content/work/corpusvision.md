@@ -41,5 +41,5 @@ outcomes: []
 draft: false
 hero:
   image: ../../assets/work/corpusvision/hero.png
-  alt: "Corpusvision home page in a tilted browser window on an orange blueprint background with doodles"
+  alt: "Corpusvision home page on a laptop against an orange blueprint background with white doodles"
 ---

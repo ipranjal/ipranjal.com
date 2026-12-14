@@ -42,6 +42,13 @@ export function initMotion(): () => void {
       });
     });
 
+    gsap.utils.toArray<HTMLElement>('[data-card-reveal]').forEach(card => {
+      gsap.from(card, {
+        y: 12, opacity: 0.98, duration: 0.28, ease: 'power2.out', immediateRender: false,
+        scrollTrigger: { trigger: card, start: 'top 92%', once: true },
+      });
+    });
+
     gsap.utils.toArray<HTMLElement>('[data-check-row]').forEach(row => {
       gsap.from(row.querySelectorAll('li span, [data-check]'), {
         scale: 0.9, y: 6, duration: 0.28, stagger: 0.12, ease: 'back.out(1.2)',

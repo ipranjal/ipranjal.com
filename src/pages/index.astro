@@ -30,7 +30,7 @@ const projects = await featuredWork();
       </header>
       <div class="work-grid selected-work-grid">
         {projects.map((entry, index) => (
-          <WorkCard entry={entry} variant={index === 0 || index === 4 ? 'large' : 'compact'} priority={index === 0} signature />
+          <WorkCard entry={entry} variant={index === 0 ? 'feature' : 'compact'} priority={index === 0} signature />
         ))}
       </div>
       <a class="text-link" href="/work/">All work <span aria-hidden="true">→</span></a>

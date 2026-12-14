@@ -17,7 +17,7 @@ body[data-home='true'] .signal-home { overflow: clip; }
 .hero-accent-wrap { display: inline-block; }
 .hero-word, .hero-accent { display: inline-block; }
 .hero-accent { position: relative; color: var(--link); }
-.hero-circle { position: absolute; inset: -45% -15%; pointer-events: none; }
+.hero-circle { position: absolute; top: -18%; bottom: -18%; left: max(-24px, -6%); right: max(-24px, -6%); pointer-events: none; }
 .hero-circle svg { width: 100%; height: 100%; overflow: visible; }
 .hero-circle path { vector-effect: non-scaling-stroke; stroke-width: 4px; }
 .role-stickers { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
@@ -44,9 +44,9 @@ body[data-home='true'] .signal-home { overflow: clip; }
 .orbit-taskflo { left: -12%; top: 16%; transform: rotate(-5deg); }
 .orbit-corpus { right: -3%; bottom: 12%; background: #411d13; transform: rotate(4deg); }
 .orbit-corpus strong span { color: var(--corpusvision); }
-.portrait-arrow { position: absolute; width: 25%; left: -14%; top: -1%; color: white; pointer-events: none; }
+.portrait-arrow { position: absolute; width: 25%; left: 0; top: -1%; color: white; transform: rotate(65deg); pointer-events: none; }
 .portrait-arrow svg { width: 100%; }
-.signal-marquee { overflow: hidden; border-block: 1px solid var(--rule); padding-block: 1.3rem; }
+.signal-home .signal-marquee { grid-column: 1 / -1; overflow: hidden; border-block: 1px solid var(--rule); padding-block: 1.3rem; mask-image: linear-gradient(90deg, transparent, #000 96px, #000 calc(100% - 96px), transparent); }
 .signal-marquee-track, .signal-marquee-items { display: flex; }
 .signal-marquee-items { flex-wrap: wrap; row-gap: .5rem; }
 .signal-marquee-items[aria-hidden='true'] { display: none; }
@@ -96,31 +96,6 @@ body[data-home='true'] .signal-home { overflow: clip; }
 .signal-door h3 { max-width: 10ch; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1; font-weight: 700; }
 .signal-door p { margin-top: 1rem; font-size: 18px; }
 .signal-door > span { margin-top: auto; font-size: 2rem; }
-.signal-home .selected-work-grid { gap: 1.5rem !important; }
-.signal-home .work-grid .work-card {
-  position: relative; overflow: hidden; display: flex; flex-direction: column;
-  padding: 0 !important; gap: 0 !important; border-radius: var(--card-radius);
-  color: var(--card-ink, #05060f); background: var(--card-bg) !important;
-}
-.signal-home .work-card[data-project='taskflo'] { --card-bg: #5850f4; --card-ink: #fff; }
-.signal-home .work-card[data-project='insurance-document-extraction'] { --card-bg: #2d9cdb; }
-.signal-home .work-card[data-project='travelbaba'] { --card-bg: #1f4fd8; --card-ink: #fff; }
-.signal-home .work-card[data-project='2xcrypto'] { --card-bg: #f5b700; }
-.signal-home .work-card[data-project='bakbak'] { --card-bg: #ff5e5b; }
-.signal-home .work-card[data-project='ordercoro'] { --card-bg: #ff8000; }
-.signal-home .work-grid .work-card-large { grid-column: span 2 !important; }
-.signal-home .work-grid .work-card .work-card-image { width: 100%; border-radius: 0; }
-.signal-home .work-card .work-card-copy { width: 100%; padding: 1.25rem; }
-.signal-home .work-card .work-card-meta { margin-top: .5rem !important; }
-.signal-home .work-card .work-card-heading h3 { font-size: clamp(2.25rem, 3vw, 2.75rem); font-weight: 700; }
-.signal-home .work-grid .work-card-large .work-card-heading h3 { font-size: 3rem; }
-.signal-home .work-card .work-card-heading h3 a, .signal-home .work-card .work-card-heading > p,
-.signal-home .work-card .role-chip, .signal-home .work-card .work-card-link { color: inherit; }
-.signal-home .work-card .role-chip::before { color: inherit; }
-.signal-home .work-card .work-card-link { text-decoration: underline; }
-.signal-home .work-card::before { position: absolute; z-index: 1; inset: 0; content: ''; pointer-events: none; background: radial-gradient(300px circle at var(--pointer-x, -100%) var(--pointer-y, -100%), rgb(255 255 255 / 18%), transparent 75%); }
-.work-signature { position: absolute; z-index: 2; width: 4rem; top: 1.5rem; right: 1.5rem; pointer-events: none; opacity: 0; }
-.work-signature svg { width: 100%; }
 .signal-home .selected-work > .text-link, .signal-notes > .text-link { margin-top: 2rem; }
 .signal-editorial { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); }
 .signal-editorial > .section { min-width: 0; }
@@ -166,16 +141,11 @@ body[data-home='true'] .signal-home { overflow: clip; }
   .signal-note > a > span { grid-column: 2; grid-row: 1; }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .signal-home .work-card { transition: transform 200ms var(--ease); }
-  .signal-home .work-card:hover .work-card-image { transform: scale(1.03); }
-  .signal-home .work-card:hover .work-signature { opacity: 1; }
-  .signal-home .work-card:hover .work-signature path { stroke-dasharray: 1 1; animation: signal-signature 750ms var(--ease) both; }
   .signal-method li:hover h3 { transform: translateX(10px); }
   .signal-method li::after { position: absolute; bottom: -1px; left: 0; width: 100%; height: 2px; content: ''; background: var(--link); transform: scaleX(0); transform-origin: left; transition: transform 200ms var(--ease); }
   .signal-method li:hover::after { transform: scaleX(1); }
   .signal-note-preview { display: block; position: absolute; z-index: 2; right: 12%; top: 50%; width: min(25vw, 300px); border-radius: 1rem; opacity: 0; transform: translateY(-45%) rotate(3deg); pointer-events: none; transition: opacity 180ms ease, transform 180ms var(--ease); }
   .signal-note:hover .signal-note-preview { opacity: 1; transform: translateY(-50%) rotate(3deg); }
-  @keyframes signal-signature { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 }
 @media (max-width: 1099px) {
   .signal-editorial { grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -185,9 +155,6 @@ body[data-home='true'] .signal-home { overflow: clip; }
   .signal-hero-art { width: min(80%, 420px); margin-inline: auto; }
   .company-grid { grid-template-columns: 1fr; }
   .signal-proof dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 699px) {
-  .signal-home .work-grid .work-card-large { grid-column: auto !important; }
 }
 @media (max-width: 480px) {
   .signal-hero h1 { text-wrap: wrap; }
