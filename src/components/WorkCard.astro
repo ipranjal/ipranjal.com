@@ -2,14 +2,16 @@
 import type { CollectionEntry } from 'astro:content';
 import DeviceFrame from './DeviceFrame.astro';
 import Chips from './Chips.astro';
+import SparkleBurst from './doodles/SparkleBurst.astro';
 
 interface Props {
   entry: CollectionEntry<'work'>;
   variant?: 'large' | 'compact';
   reverse?: boolean;
   priority?: boolean;
+  signature?: boolean;
 }
-const { entry, variant = 'compact', reverse = false, priority = false } = Astro.props;
+const { entry, variant = 'compact', reverse = false, priority = false, signature = false } = Astro.props;
 const project = entry.data;
 const href = `/work/${project.slug ?? entry.id}/`;
 const hero = project.hero;
@@ -20,7 +22,11 @@ if (!hero) throw new Error(`Missing hero image for work card: ${project.title}`)
   data-work-card
   data-category={project.category}
   data-featured={project.featured ? 'true' : 'false'}
+  data-project={entry.id}
+  data-tilt={signature ? '' : undefined}
+  data-spotlight={signature ? '' : undefined}
 >
+  {signature && <span class="work-signature"><SparkleBurst /></span>}
   <DeviceFrame
     image={hero.image}
     alt={hero.alt}

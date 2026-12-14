@@ -1,0 +1,14 @@
+---
+import { method } from '../data/site';
+---
+<section class="section signal-method" aria-labelledby="method-title">
+  <header class="signal-section-head"><p class="eyebrow">How I work</p><h2 id="method-title">Diagnose. Decide. Build.</h2></header>
+  <ol>
+    {method.map((step, index) => <li data-rise>
+      <span class="method-number">0{index + 1}</span>
+      <h3>{step.name}.</h3>
+      <p>{step.title}.</p>
+      <span class="method-arrow" aria-hidden="true">→</span>
+    </li>)}
+  </ol>
+</section>

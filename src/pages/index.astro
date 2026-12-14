@@ -6,16 +6,14 @@ import HomeCompanies from '../components/HomeCompanies.astro';
 import HomeProof from '../components/HomeProof.astro';
 import HomeDoors from '../components/HomeDoors.astro';
 import '../styles/home-v5.css';
-import Method from '../components/Method.astro';
+import HomeMethod from '../components/HomeMethod.astro';
+import HomeNotes from '../components/HomeNotes.astro';
 import TaskfloShowcase from '../components/TaskfloShowcase.astro';
 import Timeline from '../components/Timeline.astro';
 import WorkCard from '../components/WorkCard.astro';
-import WritingCard from '../components/WritingCard.astro';
 import { timelineShort } from '../data/site';
-import { publishedWriting } from '../lib/writing';
 import { featuredWork } from '../lib/work';
 const projects = await featuredWork();
-const notes = (await publishedWriting()).slice(0, 3);
 ---
 <Layout title="Pranjal Pandey | AI systems builder"
   description="I design and build AI systems that ship: agent workflows, AI products and the platforms underneath them." home markdownHref="/index.md">
@@ -28,33 +26,19 @@ const notes = (await publishedWriting()).slice(0, 3);
     <HomeDoors />
 
     <section class="section selected-work" aria-labelledby="selected-work-title">
-      <header class="section-intro">
-        <div><p class="eyebrow">01 / SELECTED WORK</p><h2 id="selected-work-title">A few things I've built.</h2></div>
-        <p class="mono">6 OF MANY · MORE ON <a href="/work/">/WORK</a></p>
+      <header class="signal-section-head" data-rise>
+        <p class="eyebrow">02 / Selected work</p><h2 id="selected-work-title">A few things <span>I've built.</span></h2>
       </header>
       <div class="work-grid selected-work-grid">
         {projects.map((entry, index) => (
-          <WorkCard entry={entry} variant="compact" priority={index === 0} />
+          <WorkCard entry={entry} variant={index === 0 || index === 4 ? 'large' : 'compact'} priority={index === 0} signature />
         ))}
       </div>
+      <a class="text-link" href="/work/">All work <span aria-hidden="true">→</span></a>
     </section>
 
-    <section class="section latest-notes" aria-labelledby="latest-notes-title">
-      <header class="section-intro">
-        <div><p class="eyebrow">Field notes</p><h2 id="latest-notes-title">Latest notes.</h2></div>
-        <a class="text-link" href="/notes/">All notes <span aria-hidden="true">&#8594;</span></a>
-      </header>
-      <div class="writing-grid home-writing-grid">
-        {notes.map(entry => <WritingCard entry={entry} showDate={false} />)}
-      </div>
-    </section>
-
-    <section class="section method-section" id="method" aria-labelledby="method-title">
-      <div class="section-intro">
-        <div><p class="eyebrow">How I work</p><h2 id="method-title">Diagnose. Decide. Build.</h2></div>
-      </div>
-      <Method />
-    </section>
+    <HomeMethod />
+    <HomeNotes />
 
     <TaskfloShowcase />
 
