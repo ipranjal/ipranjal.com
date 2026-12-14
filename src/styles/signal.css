@@ -1,0 +1,27 @@
+.signal-blueprint {
+  position: relative;
+  isolation: isolate;
+}
+.signal-blueprint::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+  background-image: linear-gradient(rgb(182 217 252 / 4%) 1px, transparent 1px), linear-gradient(90deg, rgb(182 217 252 / 4%) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .signal-blueprint[data-spotlight]::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: '';
+    pointer-events: none;
+    background: radial-gradient(400px circle at var(--pointer-x, -100%) var(--pointer-y, -100%), rgb(182 217 252 / 9%), transparent 75%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .signal-blueprint::before { animation: signal-grid-drift 90s linear infinite; }
+  @keyframes signal-grid-drift { to { background-position: 64px 64px; } }
+}

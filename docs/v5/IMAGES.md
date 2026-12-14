@@ -19,7 +19,7 @@ The maker-shot sources are at `https://d8j0ntlcm91z4.cloudfront.net/user_3IBcqhZ
 
 The insurance, brokerage and clinical interfaces are illustrative. The insurance extraction image includes Taskflo branding; see the open item before treating it as a product screenshot.
 
-The doodle source is `hf_20261214_185331_2e53751f-10e2-4208-a3e7-a29b15bc1578.svg`, saved at `src/assets/doodles/doodles.svg`. It is not yet split into components.
+The doodle source is `hf_20261214_185331_2e53751f-10e2-4208-a3e7-a29b15bc1578.svg`, saved at `src/assets/doodles/doodles.svg` and split into components in `src/components/doodles/`.
 
 The existing portrait is `assets/pranjal-theme.png` (source predates v5; home, About and social previews). The seven existing note covers and their SVG sources remain under `src/assets/writing/`; their individual source filenames are recorded in `scripts/fetch-note-banners.mjs`. They are used for note cards and articles, including four unpublished drafts.
 
