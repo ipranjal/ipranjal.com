@@ -76,7 +76,7 @@ test('hero stays within viewport and Home work rows have no holes', async () => 
     try {
       const overflow = await page.locator('.signal-hero').evaluate(hero => [...hero.querySelectorAll('*')]
         .map(el => ({ tag: el.tagName, class: el.getAttribute('class'), left: el.getBoundingClientRect().left, right: el.getBoundingClientRect().right }))
-        .filter(rect => rect.right > rect.left && (rect.left < hero.getBoundingClientRect().left - 0.5 || rect.right > hero.getBoundingClientRect().right + 0.5)));
+        .filter(rect => rect.right > rect.left && (rect.left < -0.5 || rect.right > innerWidth + 0.5)));
       assert.deepEqual(overflow, [], `${width}px hero overflow`);
       const circle = await page.locator('.hero-loop').boundingBox();
       const phrase = await page.locator('.hero-accent').boundingBox();
@@ -121,12 +121,67 @@ test('Home and Work retain visible content without JavaScript', async () => {
     const page = await context.newPage();
     await page.goto(`${origin}/`);
     assert(await page.locator('.signal-hero h1').isVisible());
-    assert.equal(await page.locator('.selected-work .work-card:visible').count(), 7);
+    assert.equal(await page.locator('.selected-work .work-card:visible').count(), 6);
     await page.goto(`${origin}/work/`);
     assert.equal(await page.locator('.work-card:visible').count(), 12);
   } finally {
     await context.close();
   }
+});
+
+test('Home frame aligns and bento rows use the requested arrangement', async () => {
+  for (const width of [768, 1280, 1440]) {
+    const page = await pageAt(width);
+    try {
+      const layout = await page.evaluate(() => {
+        const x = selector => document.querySelector(selector).getBoundingClientRect().left;
+        const selectors = [
+          '.signal-hero h1', '.signal-companies h2', '.company-grid > :first-child',
+          '.signal-doors h2', '.signal-door-grid > :first-child',
+          '.selected-work h2', '.selected-work-grid > :first-child',
+          '.signal-notes h2', '.signal-note-list > :first-child',
+          '.signal-story h2', '.signal-story-track > :first-child',
+        ];
+        const rows = new Map();
+        for (const card of document.querySelectorAll('.selected-work-grid > .work-card')) {
+          const top = Math.round(card.getBoundingClientRect().top);
+          rows.set(top, (rows.get(top) ?? 0) + 1);
+        }
+        return { brand: x('.site-header .brand'), edges: selectors.map(selector => [selector, x(selector)]), rows: [...rows.values()] };
+      });
+      if (width >= 1280) for (const [selector, edge] of layout.edges) {
+        assert(Math.abs(edge - layout.brand) <= 1, `${width}px ${selector} does not align with header`);
+      }
+      assert.deepEqual(layout.rows, width >= 1024 ? [1, 2, 3] : [1, 2, 2, 1]);
+      assert.equal(await page.locator('[data-sweep]').count(), 0);
+      const pseudoContent = await page.locator('h1, h2, h3').evaluateAll(headings => headings.flatMap(heading =>
+        ['::before', '::after'].map(pseudo => getComputedStyle(heading, pseudo).content)
+          .filter(content => !['none', 'normal', '""', "''"].includes(content))));
+      assert.deepEqual(pseudoContent, []);
+      await assertFilledRows(page, '.selected-work-grid');
+    } finally { await page.close(); }
+  }
+});
+
+test('scroll reveal does not replay after returning to a card', async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion: 'no-preference' });
+  try {
+    await page.goto(`${origin}/`, { waitUntil: 'networkidle' });
+    const card = page.locator('.selected-work-grid .work-card').first();
+    await card.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(1000);
+    await card.evaluate(element => {
+      window.revealMutations = 0;
+      new MutationObserver(() => { window.revealMutations++; }).observe(element, { attributes: true, attributeFilter: ['style'] });
+    });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(300);
+    await card.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(800);
+    assert.equal(await page.evaluate(() => window.revealMutations), 0);
+    await card.hover();
+    assert.notEqual(await card.evaluate(element => getComputedStyle(element).transform), 'none', 'card still lifts after its reveal');
+  } finally { await page.close(); }
 });
 
 test('contact forms pass notes to Cal.com and email copy reports success', async () => {
@@ -141,12 +196,15 @@ test('contact forms pass notes to Cal.com and email copy reports success', async
       const section = page.locator(selector);
       await section.getByLabel('Copy email address').click();
       assert.equal(await page.evaluate(() => window.copiedEmail), 'hello@ipranjal.com');
-      assert.equal(await section.locator('[data-copy-status]').textContent(), 'Copied');
+      assert.equal(await section.locator('.connect-copy-status').textContent(), 'Copied');
       await section.locator('textarea').fill('A private workflow');
+      await section.getByRole('button', { name: 'AI agents', exact: true }).click();
       const form = await section.locator('form').evaluate(el => ({
         action: el.action, method: el.method, notes: new FormData(el).get('notes'),
       }));
-      assert.deepEqual(form, { action: 'https://cal.com/ipranjal/intro', method: 'get', notes: 'A private workflow' });
+      assert.deepEqual(form, { action: 'https://cal.com/ipranjal/intro', method: 'get', notes: 'A private workflow\nAI agents' });
+      assert.equal(await section.locator('a[href="mailto:hello@ipranjal.com"]').count(), 1);
+      assert.equal(await section.locator('a[href="https://www.linkedin.com/in/its-pranjalpandey"][target="_blank"][rel~="noopener"]').count(), 1);
     } finally { await context.close(); }
   }
 });
@@ -195,23 +253,23 @@ test('cards and timeline remain legible across requested viewports', async () =>
 });
 
 test('filtered Work rows stay filled and DPR 2 cards receive sharp images', async () => {
-  const page = await pageAt(1440, '/work/');
-  try {
-    await page.locator('.work-filter [role=tab]').first().waitFor();
-    await assertFilledRows(page, '.work-grid');
-    const card = page.locator('.work-card-compact').first();
-    await card.scrollIntoViewIfNeeded();
-    await card.locator('img').evaluate(img => img.decode());
-    const image = await card.locator('img').evaluate(img => ({ src: img.currentSrc, width: img.getBoundingClientRect().width }));
-    const file = resolve(root, `.${new URL(image.src).pathname}`);
-    const metadata = await sharp(file).metadata();
-    assert(metadata.width >= image.width * 2, `image ${metadata.width}px is too small for ${image.width}px at DPR 2`);
-    const tabs = page.locator('.work-filter [role=tab]');
-    for (let i = 0; i < await tabs.count(); i++) {
-      await tabs.nth(i).click();
+  for (const width of [768, 1280, 1440]) {
+    const page = await pageAt(width, '/work/');
+    try {
+      await page.locator('.work-filter [role=tab]').first().waitFor();
       await assertFilledRows(page, '.work-grid');
-    }
-  } finally {
-    await page.close();
+      const card = page.locator('.work-card-compact').first();
+      await card.scrollIntoViewIfNeeded();
+      await card.locator('img').evaluate(img => img.decode());
+      const image = await card.locator('img').evaluate(img => ({ src: img.currentSrc, width: img.getBoundingClientRect().width }));
+      const file = resolve(root, `.${new URL(image.src).pathname}`);
+      const metadata = await sharp(file).metadata();
+      assert(metadata.width >= image.width * 2, `image ${metadata.width}px is too small for ${image.width}px at DPR 2`);
+      const tabs = page.locator('.work-filter [role=tab]');
+      for (let i = 0; i < await tabs.count(); i++) {
+        await tabs.nth(i).click();
+        await assertFilledRows(page, '.work-grid');
+      }
+    } finally { await page.close(); }
   }
 });

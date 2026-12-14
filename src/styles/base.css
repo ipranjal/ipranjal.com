@@ -21,15 +21,12 @@ main { min-height: 50svh; }
 main:focus { outline: none; }
 [id] { scroll-margin-top: 7rem; }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 5px; }
-.wrap { width: min(100% - 2 * var(--page-gutter), var(--content-width)); margin-inline: auto; }
+.wrap, .header-inner { width: 100%; max-width: var(--content-width); padding-inline: var(--page-gutter); margin-inline: auto; }
 .section { padding-block: var(--section-y); }
 .section:not(.band) + .section:not(.band) { padding-top: calc(var(--section-y) / 2); }
 .section > :last-child, .section > .wrap > :last-child { margin-bottom: 0; }
 .sec-head { margin-bottom: var(--s10); }
 .sec-head + * { margin-top: 0; }
-.wrap.section-frame { width: 100%; display: grid; grid-template-columns: minmax(var(--page-gutter), 1fr) minmax(0, var(--content-width)) minmax(var(--page-gutter), 1fr); }
-.section-frame > * { grid-column: 2; min-width: 0; }
-.section-frame > .band { grid-column: 1 / -1; padding-inline: max(var(--page-gutter), calc((100% - var(--content-width)) / 2)); }
 .mono, .eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: .75rem; line-height: 1.6; letter-spacing: .06em; }
 .eyebrow { color: var(--link); text-transform: uppercase; letter-spacing: .12em; font-family: 'IBM Plex Mono', monospace; font-size: .75rem; line-height: 1.4; }
 .eyebrow { display: block; margin-bottom: var(--s6); }
@@ -45,7 +42,7 @@ main:focus { outline: none; }
 @supports (backdrop-filter: blur(12px)) {
   .site-header { background: rgb(5 6 15 / 94%); backdrop-filter: blur(12px); }
 }
-.header-inner { width: min(100% - 2 * var(--page-gutter), var(--content-width)); margin: auto; min-height: 6rem; display: flex; align-items: center; gap: var(--s8); }
+.header-inner { min-height: 6rem; display: flex; align-items: center; gap: var(--s8); }
 .brand { display: inline-flex; gap: var(--s4); align-items: center; text-decoration: none; color: var(--text); flex-shrink: 0; min-height: 44px; }
 .brand-mark { font-family: 'Syne', sans-serif; font-size: 1.625rem; letter-spacing: -.07em; }
 .brand-mark span { color: var(--link); padding-left: .1em; }

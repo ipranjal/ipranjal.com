@@ -247,12 +247,9 @@ html, body { background: var(--bg); }
 .faq-section .faq { max-width: none; margin-top: 0; }
 
 .booking-section { padding-bottom: var(--section-y); }
-.booking-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 5vw, 4rem); padding: clamp(2rem, 4vw, 3rem); border: 1px solid var(--stroke-2); border-radius: calc(var(--panel-radius) + 4px); background: linear-gradient(135deg, rgb(102 58 243 / 14%), rgb(17 24 39 / 0%) 60%), var(--card-bg); }
-.booking-copy h2 { margin: 0; }
-.booking-copy .muted { margin-top: var(--s4); max-width: 42ch; }
 
 @media (max-width: 900px) {
-  .wwm-hero, .faq-section, .booking-card { grid-template-columns: 1fr; }
+  .wwm-hero, .faq-section { grid-template-columns: 1fr; }
   .faq-aside { position: static; }
   .not-fit-list { grid-template-columns: 1fr; }
 }

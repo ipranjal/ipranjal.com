@@ -1,15 +1,13 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { Picture } from 'astro:assets';
-import SparkleBurst from './doodles/SparkleBurst.astro';
 
 interface Props {
   entry: CollectionEntry<'work'>;
   variant?: 'feature' | 'compact';
   priority?: boolean;
-  signature?: boolean;
 }
-const { entry, variant = 'compact', priority = false, signature = true } = Astro.props;
+const { entry, variant = 'compact', priority = false } = Astro.props;
 const project = entry.data;
 const href = `/work/${project.slug ?? entry.id}/`;
 const hero = project.hero;
@@ -25,10 +23,7 @@ const sizes = variant === 'feature'
   data-featured={project.featured ? 'true' : 'false'}
   data-project={entry.id}
   data-card-reveal
-  data-tilt={signature ? '' : undefined}
-  data-spotlight={signature ? '' : undefined}
 >
-  {signature && <span class="work-signature"><SparkleBurst /></span>}
   <div class="work-card-media">
     <Picture src={hero.image} alt={hero.alt} class="work-card-image" widths={[480, 768, 1080, 1600, 2200]} sizes={priority ? sizes : `auto, ${sizes}`} formats={['avif', 'webp']} fallbackFormat="webp" loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} />
   </div>

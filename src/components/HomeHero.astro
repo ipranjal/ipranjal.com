@@ -7,7 +7,7 @@ import SparkleBurst from './doodles/SparkleBurst.astro';
 
 const lines = [['I', 'build', 'AI', 'systems'], ['that', 'survive']];
 ---
-<section class="signal-hero signal-blueprint" data-spotlight aria-labelledby="hero-title">
+<section class="signal-hero signal-blueprint" aria-labelledby="hero-title">
   <div class="signal-hero-copy">
     <p class="hero-kicker">Founder · <span>Corpusvision</span> ✦ Creator · <span>Taskflo AI</span></p>
     <h1 id="hero-title">
@@ -16,22 +16,22 @@ const lines = [['I', 'build', 'AI', 'systems'], ['that', 'survive']];
     </h1>
     <p class="signal-hero-sub">M.Tech + PhD in AI &amp; Multi-Agent Systems, IIT Jodhpur. I design, build and run AI systems that keep working after launch.</p>
     <div class="actions">
-      <a class="button" data-magnetic href="#connect">Connect with me <span aria-hidden="true">↗</span></a>
+      <a class="button" href="#connect">Connect with me <span aria-hidden="true">↗</span></a>
       <a class="text-link" href="#selected-work">See my work <span aria-hidden="true">↓</span></a>
     </div>
   </div>
-  <div class="signal-hero-art" data-hero-art>
+  <div class="signal-hero-art">
     <div class="portrait-frame">
       <Image src={portrait} alt="Pranjal Pandey" width={720} height={895} widths={[360, 540, 720, 960]} sizes="(max-width: 700px) 65vw, 35vw" format="webp" quality={78} loading="eager" fetchpriority="high" />
     </div>
     <div class="portrait-arrow"><SwooshArrow /></div>
-    <div class="orbit-card orbit-taskflo" data-parallax="1">
+    <div class="orbit-card orbit-taskflo">
       <strong>Taskflo AI</strong>
       <div class="orbit-checks" data-check-row>
         {['Authorise', 'Comply', 'Execute', 'Attest'].map(label => <span>{label} <b data-check>✓</b></span>)}
       </div>
     </div>
-    <div class="orbit-card orbit-corpus" data-parallax="-1">
+    <div class="orbit-card orbit-corpus">
       <strong><span aria-hidden="true">✦</span> Corpusvision</strong>
       <span><b>25+</b> products shipped</span>
     </div>

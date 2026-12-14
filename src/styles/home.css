@@ -1,4 +1,3 @@
-body[data-home='true'] .signal-home { overflow: clip; }
 .signal-home .signal-hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(280px, 28vw, 380px);
@@ -6,7 +5,7 @@ body[data-home='true'] .signal-home { overflow: clip; }
   align-items: center;
   padding-block: clamp(4.5rem, 6vw, 5rem);
 }
-.signal-hero-copy { position: relative; z-index: 1; min-width: 0; padding-left: 40px; }
+.signal-hero-copy { position: relative; z-index: 1; min-width: 0; }
 .hero-kicker { font: 500 .75rem/1.5 var(--mono); text-transform: uppercase; margin-bottom: 20px; }
 .hero-kicker span:first-child { color: #fd9a68; }
 .hero-kicker span:last-child { color: #bcb7ff; }
@@ -46,7 +45,7 @@ body[data-home='true'] .signal-home { overflow: clip; }
 .orbit-corpus strong span { color: var(--corpusvision); }
 .portrait-arrow { position: absolute; z-index: 2; width: 20%; left: -20%; top: 23%; color: white; transform: rotate(20deg); pointer-events: none; }
 .portrait-arrow svg { width: 100%; }
-.signal-home .signal-marquee { grid-column: 1 / -1; overflow: hidden; border-block: 1px solid var(--rule); padding-block: 1.3rem; mask-image: linear-gradient(90deg, transparent, #000 96px, #000 calc(100% - 96px), transparent); }
+.signal-home .signal-marquee { width: 100vw; margin-left: calc(50% - 50vw); overflow: hidden; border-block: 1px solid var(--rule); padding-block: 1.3rem; mask-image: linear-gradient(90deg, transparent, #000 96px, #000 calc(100% - 96px), transparent); }
 .signal-marquee-track, .signal-marquee-items { display: flex; }
 .signal-marquee-items { flex-wrap: wrap; row-gap: .5rem; }
 .signal-marquee-items[aria-hidden='true'] { display: none; }
@@ -58,8 +57,7 @@ body[data-home='true'] .signal-home { overflow: clip; }
 .signal-home .section + .section { padding-top: clamp(72px, 9vw, 128px); }
 .signal-section-head { margin-bottom: 2rem; }
 .signal-section-head h2, .signal-doors h2 { font-size: var(--display-section); line-height: .96; font-weight: 700; max-width: 18ch; }
-.signal-section-head h2 span { position: relative; color: var(--link); }
-.signal-section-head h2 span[data-sweep]::after { position: absolute; inset: 0; content: attr(data-sweep); color: transparent; background: linear-gradient(90deg, #a48bff, #fff, #a48bff); background-clip: text; clip-path: inset(0 calc(100% - var(--sweep, 0%)) 0 0); pointer-events: none; }
+.signal-section-head h2 span { color: #a48bff; }
 .signal-section-head > p:last-child { color: var(--muted); font-size: 1.15rem; margin-top: 1.5rem; }
 .company-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
 .company-card { min-width: 0; overflow: hidden; border-radius: var(--card-radius); padding: clamp(1.5rem, 3vw, 2.5rem); color: white; background: var(--taskflo); }
@@ -127,12 +125,7 @@ body[data-home='true'] .signal-home { overflow: clip; }
   .story-controls:not([hidden]) { display: flex; gap: 8px; margin-top: 16px; }
   .story-controls button { min-width: 44px; min-height: 44px; color: var(--text); border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); }
 }
-.signal-home .signal-cta { padding-block: clamp(72px, 9vw, 128px); color: white; background: #4b24c1; }
-.signal-cta h2 { max-width: 18ch; font-size: var(--display-section); line-height: .96; font-weight: 700; }
-.signal-cta h2 span { color: #e3dcff; }
-.signal-cta > p { max-width: 50ch; margin-top: 1.5rem; font-size: 1.2rem; }
-.signal-cta .button { color: var(--bg); background: white; }
-.signal-cta .actions > a:not(.button) { color: white; }
+.signal-home .signal-cta { padding-block: clamp(72px, 9vw, 128px); background: transparent; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .signal-note:hover { transform: translateY(-4px); }
   .signal-note:hover .note-read span { transform: translateX(4px); }

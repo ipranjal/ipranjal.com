@@ -1,5 +1,6 @@
 ---
 title: "CORO (Ordercoro)"
+cardTitle: "CORO"
 oneLiner: "Order chai to your desk. Zero commission for the caf\u00e9."
 cardLine: "Zero-commission hyperlocal ordering for tea, coffee and quick meals."
 category: Foodtech

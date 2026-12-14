@@ -1,56 +1,103 @@
 ---
-import { site } from '../data/site';
+import SwooshArrow from './doodles/SwooshArrow.astro';
 ---
-<div class="connect-grid">
-  <form class="connect-form" action={site.call} method="get">
-    <label>What are you working on?
-      <textarea name="notes" rows="5"></textarea>
-    </label>
-    <button class="button" type="submit">Continue to pick a time <span aria-hidden="true">→</span></button>
-  </form>
-  <div class="connect-direct">
-    <h3>Or reach me directly</h3>
-    <a class="connect-row" href={site.linkedin} target="_blank" rel="noopener">
-      <span><strong>LinkedIn</strong><small>linkedin.com/in/its-pranjalpandey</small></span><span aria-hidden="true">↗</span>
-    </a>
-    <div class="connect-row">
-      <a href={`mailto:${site.email}`}><strong>Email</strong><small>{site.email}</small></a>
-      <button type="button" class="copy-email" data-copy-email={site.email} aria-label="Copy email address" hidden>
-        <span aria-hidden="true">⧉</span><span data-copy-status aria-live="polite"></span>
-      </button>
+<div class="connect-card" data-connect-card>
+  <div class="connect-intro">
+    <p class="connect-kicker">Connect</p>
+    <h2>Building something that <span>has to work?</span></h2>
+    <p>Tell me what you're working on. I reply within a day.</p>
+    <div class="connect-links">
+      <a href="https://www.linkedin.com/in/its-pranjalpandey" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+      <div class="connect-email">
+        <a href="mailto:hello@ipranjal.com">hello@ipranjal.com</a>
+        <button type="button" class="connect-copy" aria-label="Copy email address" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="11" height="11" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>
+        </button>
+      </div>
     </div>
+    <p class="connect-copy-status" role="status" aria-live="polite"></p>
+    <div class="connect-arrow"><SwooshArrow /></div>
   </div>
+  <form class="connect-note" action="https://cal.com/ipranjal/intro" method="get">
+    <label for="connect-notes">What are you working on?</label>
+    <div class="connect-picks" aria-label="Quick picks" hidden>
+      {['AI agents', 'Workflow automation', 'Product build', 'Advisory'].map(pick => <button type="button" data-connect-pick>{pick}</button>)}
+    </div>
+    <textarea id="connect-notes" name="notes" rows="5" placeholder="A few lines is enough."></textarea>
+    <button class="connect-submit" type="submit">Connect with me <span aria-hidden="true">→</span></button>
+  </form>
 </div>
+
 <script>
-  document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach(button => {
-    if (!navigator.clipboard?.writeText) return;
-    button.hidden = false;
-    const status = button.querySelector<HTMLElement>('[data-copy-status]');
-    let timer: ReturnType<typeof setTimeout>;
-    button.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(button.dataset.copyEmail ?? '');
-        if (status) status.textContent = 'Copied';
-        clearTimeout(timer);
-        timer = setTimeout(() => { if (status) status.textContent = ''; }, 2000);
-      } catch {
-        if (status) status.textContent = 'Copy failed';
-      }
-    });
-  });
+  for (const card of document.querySelectorAll<HTMLElement>('[data-connect-card]')) {
+    const textarea = card.querySelector<HTMLTextAreaElement>('textarea');
+    const picks = card.querySelector<HTMLElement>('.connect-picks');
+    if (textarea && picks) {
+      picks.hidden = false;
+      picks.addEventListener('click', event => {
+        const target = event.target;
+        if (!(target instanceof HTMLButtonElement) || !target.matches('[data-connect-pick]')) return;
+        const text = target.textContent?.trim();
+        if (!text) return;
+        textarea.value += `${textarea.value.trim() ? '\n' : ''}${text}`;
+        textarea.focus();
+      });
+    }
+
+    const copy = card.querySelector<HTMLButtonElement>('.connect-copy');
+    const status = card.querySelector<HTMLElement>('.connect-copy-status');
+    if (copy && status && navigator.clipboard) {
+      copy.hidden = false;
+      let timeout: ReturnType<typeof setTimeout>;
+      copy.addEventListener('click', async () => {
+        clearTimeout(timeout);
+        try {
+          await navigator.clipboard.writeText('hello@ipranjal.com');
+          status.textContent = 'Copied';
+          timeout = setTimeout(() => { status.textContent = ''; }, 2000);
+        } catch {
+          status.textContent = 'Could not copy. Select the email address instead.';
+        }
+      });
+    }
+  }
 </script>
+
 <style>
-  .connect-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 32px; }
-  .connect-form { display: grid; gap: 16px; align-content: start; }
-  .connect-form label { display: grid; gap: 12px; font-weight: 600; }
-  .connect-form textarea { width: 100%; min-height: 150px; padding: 14px; border: 1px solid var(--stroke-2); border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; resize: vertical; }
-  .connect-form .button { justify-self: start; }
-  .connect-direct h3 { font: 700 24px/1.2 Syne, sans-serif; margin-bottom: 12px; }
-  .connect-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; border-bottom: 1px solid currentColor; color: inherit; text-decoration: none; }
-  .connect-row a { color: inherit; text-decoration: none; }
-  .connect-row strong, .connect-row small { display: block; }
-  .connect-row small { margin-top: 4px; font-size: 14px; overflow-wrap: anywhere; }
-  .copy-email { min-width: 44px; min-height: 44px; padding: 8px; border: 1px solid currentColor; border-radius: 8px; background: transparent; color: inherit; cursor: pointer; }
-  .copy-email[hidden] { display: none; }
-  @media (max-width: 699px) { .connect-grid { grid-template-columns: 1fr; } }
+  .connect-card {
+    position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(32px, 5vw, 72px); align-items: center; padding: clamp(32px, 5vw, 72px);
+    border-radius: 32px; color: white; background-color: #663af3;
+    background-image: linear-gradient(rgb(255 255 255 / 8%) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 8%) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .connect-intro { position: relative; min-width: 0; }
+  .connect-kicker { font: 500 .75rem/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+  .connect-intro h2 { margin-top: 20px; font: 700 clamp(38px, 5vw, 56px)/1.04 Syne, sans-serif; }
+  .connect-intro h2 span { color: #d6ff3d; }
+  .connect-intro > p:not(.connect-kicker, .connect-copy-status) { margin-top: 20px; font-size: 18px; }
+  .connect-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .connect-links > a, .connect-email { display: inline-flex; align-items: center; min-height: 52px; border: 1px solid white; border-radius: 999px; }
+  .connect-links > a { gap: 10px; padding: 0 20px; color: white; text-decoration: none; }
+  .connect-email a { padding: 0 0 0 20px; color: white; text-decoration: none; }
+  .connect-email:has(.connect-copy[hidden]) a { padding-right: 20px; }
+  .connect-copy { display: inline-grid; place-items: center; width: 48px; height: 48px; padding: 13px; border: 0; color: white; background: transparent; cursor: pointer; }
+  .connect-copy[hidden], .connect-picks[hidden] { display: none; }
+  .connect-copy svg { width: 22px; }
+  .connect-copy-status { min-height: 1.5em; margin-top: 8px; font-size: .875rem; }
+  .connect-arrow { position: absolute; width: 64px; right: -40px; bottom: -28px; transform: rotate(12deg); }
+  .connect-arrow svg { width: 100%; }
+  .connect-note { display: grid; gap: 16px; min-width: 0; padding: 28px; border-radius: 20px; color: #171326; background: #fff; transform: rotate(-1.5deg); }
+  .connect-note label { font: 700 24px/1.2 Syne, sans-serif; }
+  .connect-picks { display: flex; flex-wrap: wrap; gap: 8px; }
+  .connect-picks button { padding: 8px 12px; border: 1px solid #d5cdec; border-radius: 999px; color: #352259; background: #fff; font: 500 .8rem/1.3 'IBM Plex Sans', sans-serif; cursor: pointer; }
+  .connect-note textarea { width: 100%; min-height: 8rem; padding: 16px; border: 1px solid #d5cdec; border-radius: 12px; color: #171326; background: #f4f2ff; font: 1rem/1.5 'IBM Plex Sans', sans-serif; resize: vertical; }
+  .connect-note textarea::placeholder { color: #665e78; }
+  .connect-submit { min-height: 52px; padding: 12px 20px; border: 0; border-radius: 10px; color: white; background: #663af3; font: 600 1rem/1.3 'IBM Plex Sans', sans-serif; cursor: pointer; }
+  @media (max-width: 899px) {
+    .connect-card { grid-template-columns: 1fr; }
+    .connect-note { transform: none; }
+    .connect-arrow { display: none; }
+  }
+  @media (max-width: 380px) { .connect-note { padding: 20px; } }
 </style>

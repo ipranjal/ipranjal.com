@@ -107,15 +107,8 @@ const faqPage = {
       <Faq items={faq} client:visible />
     </section>
 
-    <section class="section booking-section" aria-labelledby="booking-title">
-      <div class="booking-card">
-        <div class="booking-copy">
-          <p class="eyebrow">Start with a conversation</p>
-          <h2 id="booking-title">Connect with me.</h2>
-          <p class="muted">Share a few notes before picking a time.</p>
-        </div>
-        <ConnectForm />
-      </div>
+    <section class="section booking-section" aria-label="Connect">
+      <ConnectForm />
     </section>
   </div>
 </Layout>

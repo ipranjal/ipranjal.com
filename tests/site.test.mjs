@@ -93,7 +93,7 @@ test('new projects appear in order without unconfirmed roles or years', async ()
   const expected = [
     'Taskflo AI', 'Corpusvision Technologies', 'Insurance document AI',
     'Insurance AI workflows', 'TravelBaba', '2xCrypto',
-    'BakBak', 'CORO (Ordercoro)', 'Metro Home', 'On Wheels',
+    'BakBak', 'CORO', 'Metro Home', 'On Wheels',
     'Clinical study portal', 'Scrawler',
   ];
   const cards = [...index.matchAll(/<article\b[^>]*data-work-card[\s\S]*?<\/article>/g)].map(([card]) => visibleText(card));
@@ -130,13 +130,13 @@ test('every work project declares a maker shot with the approved alt text', asyn
 
 test('all case studies have complete sections and captions, while new notes stay review-only', async () => {
   const workIndex = await output('work/index.html');
-  assert.equal((workIndex.match(/work-card-feature/g) ?? []).length, 1);
-  assert.equal((workIndex.match(/work-card-compact/g) ?? []).length, workSlugs.length - 1);
+  assert.equal((workIndex.match(/work-card-feature/g) ?? []).length, 2);
+  assert.equal((workIndex.match(/work-card-compact/g) ?? []).length, workSlugs.length - 2);
 
   const home = await output('index.html');
   assert.equal((home.match(/data-writing-card/g) ?? []).length, 3);
   const homeCards = [...home.matchAll(/<article\b[^>]*data-work-card[\s\S]*?<\/article>/g)].map(([card]) => card);
-  assert.equal(homeCards.length, 7);
+  assert.equal(homeCards.length, 6);
   for (const [index, card] of homeCards.entries()) {
     assert.equal(card.includes('fetchpriority="high"'), index === 0, `Unexpected priority image on home card ${index + 1}`);
     assert.equal(card.includes('loading="eager"'), index === 0, `Unexpected eager image on home card ${index + 1}`);
