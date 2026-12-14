@@ -1,5 +1,6 @@
 ---
 title: "Insurance document extraction"
+cardTitle: "Insurance document AI"
 oneLiner: "Structured data from messy insurance documents."
 cardLine: "Structured data from messy insurance documents with Azure Content Understanding."
 category: AI

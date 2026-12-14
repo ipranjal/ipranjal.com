@@ -7,11 +7,29 @@ import { timelineShort } from '../data/site';
     <h2 id="story-title">The longer <span>story.</span></h2>
     <a class="text-link" href="/about/">Full story <span aria-hidden="true">→</span></a>
   </header>
-  <ol class="signal-story-track" data-story-track aria-label="Career timeline">
+  <p class="story-hint">Scroll →</p>
+  <ol id="story-track" class="signal-story-track" data-story-track tabindex="0" aria-label="Career timeline">
     {timelineShort.map(entry => <li class:list={{ 'story-corpus': entry.date === '2018', 'story-taskflo': entry.date === '2026' }}>
       <time>{entry.date}</time>
       <h3>{entry.role}</h3>
       <p>{entry.organisation}</p>
     </li>)}
   </ol>
+  <div class="story-controls" hidden>
+    <button type="button" aria-controls="story-track" data-story-prev aria-label="Scroll timeline backwards">←</button>
+    <button type="button" aria-controls="story-track" data-story-next aria-label="Scroll timeline forwards">→</button>
+  </div>
 </section>
+<script>
+  const track = document.querySelector<HTMLElement>('[data-story-track]');
+  const controls = document.querySelector<HTMLElement>('.story-controls');
+  if (track && controls) {
+    controls.hidden = false;
+    controls.addEventListener('click', event => {
+      const target = event.target;
+      if (!(target instanceof HTMLElement)) return;
+      const direction = target.hasAttribute('data-story-prev') ? -1 : target.hasAttribute('data-story-next') ? 1 : 0;
+      if (direction) track.scrollBy({ left: direction * track.clientWidth * 0.75, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    });
+  }
+</script>

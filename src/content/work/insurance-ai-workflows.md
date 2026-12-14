@@ -1,5 +1,6 @@
 ---
 title: "AI workflow platform for a US insurance brokerage"
+cardTitle: "Insurance AI workflows"
 oneLiner: "A central portal and AI workflow platform for an insurance brokerage."
 cardLine: "A central portal, followed by an AI workflow platform."
 category: AI

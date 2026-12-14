@@ -43,6 +43,7 @@ const work = defineCollection({
   schema: ({ image }) => z.object({
     title: z.string().min(1),
     slug: z.string().min(1).optional(),
+    cardTitle: z.string().min(1).optional(),
     oneLiner: z.string().min(1),
     cardLine: z.string().min(1).optional(),
     category: z.enum(['AI', 'Fintech', 'Social', 'Foodtech', 'HealthTech', 'Platforms', 'IoT', 'On-demand', 'Open source']),

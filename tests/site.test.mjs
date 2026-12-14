@@ -91,10 +91,10 @@ test('build verifier requires hero frontmatter for featured projects', () => {
 test('new projects appear in order without unconfirmed roles or years', async () => {
   const index = await output('work/index.html');
   const expected = [
-    'Taskflo AI', 'Corpusvision Technologies', 'Insurance document extraction',
-    'AI workflow platform for a US insurance brokerage', 'TravelBaba', '2xCrypto',
+    'Taskflo AI', 'Corpusvision Technologies', 'Insurance document AI',
+    'Insurance AI workflows', 'TravelBaba', '2xCrypto',
     'BakBak', 'CORO (Ordercoro)', 'Metro Home', 'On Wheels',
-    'Clinical study pre-enrollment portal', 'Scrawler',
+    'Clinical study portal', 'Scrawler',
   ];
   const cards = [...index.matchAll(/<article\b[^>]*data-work-card[\s\S]*?<\/article>/g)].map(([card]) => visibleText(card));
   assert.equal(cards.length, expected.length);

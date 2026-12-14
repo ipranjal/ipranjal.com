@@ -57,7 +57,7 @@ export function initMotion(): () => void {
     });
 
     const words = document.querySelectorAll<HTMLElement>('[data-hero-word]');
-    if (words.length) gsap.from(words, { yPercent: 35, duration: 0.28, stagger: 0.06, ease: 'power2.out' });
+    if (words.length) gsap.from(words, { y: '0.35em', opacity: 0.98, duration: 0.28, stagger: 0.06, ease: 'power2.out' });
 
     gsap.utils.toArray<HTMLElement>('[data-counter]').forEach(element => {
       const end = Number(element.dataset.counter);
@@ -108,25 +108,6 @@ export function initMotion(): () => void {
       });
     });
     return () => cleanups.forEach(cleanup => cleanup());
-  });
-
-  media.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', () => {
-    const sections: HTMLElement[] = [];
-    gsap.utils.toArray<HTMLElement>('[data-story]').forEach(section => {
-      const track = section.querySelector<HTMLElement>('[data-story-track]');
-      if (!track) return;
-      section.classList.add('is-pinned');
-      sections.push(section);
-      const distance = () => Math.max(0, track.scrollWidth - section.clientWidth);
-      gsap.to(track, {
-        x: () => -distance(), ease: 'none',
-        scrollTrigger: {
-          trigger: section, start: 'top top', end: () => `+=${distance() * 0.3}`,
-          pin: true, scrub: 1, invalidateOnRefresh: true,
-        },
-      });
-    });
-    return () => sections.forEach(section => section.classList.remove('is-pinned'));
   });
 
   media.add('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {

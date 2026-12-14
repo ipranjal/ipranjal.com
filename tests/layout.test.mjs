@@ -71,16 +71,33 @@ async function assertFilledRows(page, selector) {
 }
 
 test('hero stays within viewport and Home work rows have no holes', async () => {
-  for (const width of [375, 768, 1440]) {
+  for (const width of [375, 768, 1024, 1280, 1366, 1440]) {
     const page = await pageAt(width);
     try {
       const overflow = await page.locator('.signal-hero').evaluate(hero => [...hero.querySelectorAll('*')]
         .map(el => ({ tag: el.tagName, class: el.getAttribute('class'), left: el.getBoundingClientRect().left, right: el.getBoundingClientRect().right }))
-        .filter(rect => rect.left < -0.5 || rect.right > innerWidth + 0.5));
+        .filter(rect => rect.right > rect.left && (rect.left < hero.getBoundingClientRect().left - 0.5 || rect.right > hero.getBoundingClientRect().right + 0.5)));
       assert.deepEqual(overflow, [], `${width}px hero overflow`);
-      const circle = await page.locator('.hero-circle').boundingBox();
+      const circle = await page.locator('.hero-underline').boundingBox();
       const phrase = await page.locator('.hero-accent').boundingBox();
-      assert(circle.width <= phrase.width + 48.5, 'circle must stay within phrase plus 48px');
+      assert(Math.abs(circle.width - phrase.width) < 8, 'underline must fit phrase');
+      assert(circle.y >= phrase.y + phrase.height, 'underline must stay below phrase');
+      const clippedWords = await page.locator('.hero-word').evaluateAll(words => words.filter(word => getComputedStyle(word).overflow !== 'visible').length);
+      assert.equal(clippedWords, 0, 'hero words must not clip');
+      if (width >= 1024) {
+        const lines = await page.locator('.hero-word').evaluateAll(words => words.map(word => Math.round(word.getBoundingClientRect().top)));
+        assert.equal(new Set(lines.slice(0, 4)).size, 1, 'first headline line must stay together');
+        assert.equal(new Set(lines.slice(4)).size, 1, 'second headline line must stay together');
+      }
+      const stickerOverlap = await page.evaluate(() => {
+        const photo = document.querySelector('.portrait-frame').getBoundingClientRect();
+        const middle = { left: photo.left + photo.width * .2, right: photo.right - photo.width * .2, top: photo.top + photo.height * .2, bottom: photo.bottom - photo.height * .2 };
+        return [...document.querySelectorAll('.orbit-card')].some(card => {
+          const r = card.getBoundingClientRect();
+          return r.left < middle.right && r.right > middle.left && r.top < middle.bottom && r.bottom > middle.top;
+        });
+      });
+      assert.equal(stickerOverlap, false, 'stickers must not cover the middle of the portrait');
       const marquee = await page.locator('.signal-marquee').boundingBox();
       assert(Math.abs(marquee.x) < 1 && Math.abs(marquee.width - width) < 1, `${width}px marquee must be full bleed`);
       if (width >= 700) await assertFilledRows(page, '.selected-work-grid');
@@ -105,6 +122,48 @@ test('Home and Work retain visible content without JavaScript', async () => {
     assert.equal(await page.locator('.work-card:visible').count(), 12);
   } finally {
     await context.close();
+  }
+});
+
+test('cards and timeline remain legible across requested viewports', async () => {
+  for (const width of [375, 768, 1024, 1280, 1366, 1440]) {
+    for (const route of ['/', '/work/', '/work/taskflo/']) {
+      const page = await pageAt(width, route);
+      try {
+        const issues = await page.evaluate(() => {
+          const problems = [];
+          for (const card of document.querySelectorAll('.work-card, .signal-note, .method-card, .signal-story-track li')) {
+            for (const el of card.querySelectorAll('h3, p, time, a, .role-chip, .note-read')) {
+              const style = getComputedStyle(el);
+              if (el.scrollHeight > el.clientHeight + 2 || style.textOverflow === 'ellipsis' || !['none', ''].includes(style.webkitLineClamp)) {
+                problems.push(`${el.textContent.trim()}: clipped or clamped`);
+              }
+            }
+          }
+          for (const image of document.querySelectorAll('.work-card img')) {
+            if (getComputedStyle(image).objectFit !== 'contain') problems.push('work image is not contained');
+          }
+          const entries = [...document.querySelectorAll('.signal-story-track li')];
+          const widths = entries.map(el => el.getBoundingClientRect().width);
+          const years = entries.map(el => getComputedStyle(el.querySelector('time')).fontSize);
+          if (widths.length && Math.max(...widths) - Math.min(...widths) > 1) problems.push('unequal timeline widths');
+          if (new Set(years).size > 1) problems.push('unequal timeline year sizes');
+          if (innerWidth >= 1024 && entries.length) {
+            const titleTops = entries.map(el => el.querySelector('h3').getBoundingClientRect().top);
+            if (Math.max(...titleTops) - Math.min(...titleTops) > 1) problems.push('timeline years wrap out of alignment');
+          }
+          const sections = [...document.querySelectorAll('.signal-home > section')];
+          for (let i = 1; i < sections.length; i++) {
+            const gap = sections[i].getBoundingClientRect().top - sections[i - 1].getBoundingClientRect().bottom;
+            if (gap > 200) problems.push(`section gap ${gap}px`);
+          }
+          return problems;
+        });
+        assert.deepEqual(issues, [], `${route} at ${width}px`);
+      } finally {
+        await page.close();
+      }
+    }
   }
 });
 

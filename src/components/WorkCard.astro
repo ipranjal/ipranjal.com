@@ -16,7 +16,7 @@ const hero = project.hero;
 if (!hero) throw new Error(`Missing hero image for work card: ${project.title}`);
 const sizes = variant === 'feature'
   ? '(min-width: 1100px) 60vw, 100vw'
-  : '(min-width: 1100px) 33vw, (min-width: 700px) 50vw, 100vw';
+  : '(min-width: 1180px) 33vw, (min-width: 700px) 50vw, 100vw';
 ---
 <article
   class:list={['work-card', `work-card-${variant}`]}
@@ -34,7 +34,7 @@ const sizes = variant === 'feature'
   </div>
   <div class="work-card-copy">
     <p class="work-card-category">{project.category}</p>
-    <h3 class="work-card-title">{project.hasPage ? <a href={href}>{project.title}</a> : project.title}</h3>
+    <h3 class="work-card-title">{project.hasPage ? <a href={href}>{project.cardTitle ?? project.title}</a> : (project.cardTitle ?? project.title)}</h3>
     <p class="work-card-description">{project.cardLine ?? project.oneLiner}</p>
     <div class="work-card-meta">{project.role && <span class="role-chip">{project.role}</span>}</div>
     {project.hasPage && <a class="text-link work-card-link" href={href} aria-label={`Read the ${project.title} case study`}>Read case study <span aria-hidden="true">&#8594;</span></a>}

@@ -1,5 +1,6 @@
 ---
 title: "Clinical study pre-enrollment portal"
+cardTitle: "Clinical study portal"
 slug: clinical-study-portal
 oneLiner: "Getting the right participants into clinical studies."
 cardLine: "Pre-screening and enrolling participants for clinical studies."

@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import portrait from '../../assets/pranjal-theme.png';
 import SwooshArrow from './doodles/SwooshArrow.astro';
-import LooseCircle from './doodles/LooseCircle.astro';
+import SquiggleUnderline from './doodles/SquiggleUnderline.astro';
 
 const lines = [['I', 'build', 'AI', 'systems'], ['that', 'survive']];
 ---
@@ -11,7 +11,7 @@ const lines = [['I', 'build', 'AI', 'systems'], ['that', 'survive']];
     <p class="eyebrow">Pranjal Pandey · Mumbai</p>
     <h1 id="hero-title">
       {lines.map((line, lineIndex) => <Fragment>{lineIndex > 0 && ' '}<span class="hero-line">{line.map((word, index) => <Fragment>{index > 0 && ' '}<span class="hero-word" data-hero-word>{word}</span></Fragment>)}</span></Fragment>)}
-      {' '}<span class="hero-line"><span class="hero-accent-wrap"><span class="hero-accent" data-hero-word><span>Monday morning.</span><span class="hero-circle" data-hero-circle><LooseCircle /></span></span></span></span>
+      {' '}<span class="hero-line"><span class="hero-accent-wrap"><span class="hero-accent" data-hero-word><span>Monday morning.</span><span class="hero-underline"><SquiggleUnderline /></span></span></span></span>
     </h1>
     <p class="signal-hero-sub">Founder of Corpusvision. Creator of Taskflo AI. M.Tech + PhD in AI &amp; Multi-Agent Systems at IIT Jodhpur.</p>
     <div class="role-stickers">
@@ -28,13 +28,13 @@ const lines = [['I', 'build', 'AI', 'systems'], ['that', 'survive']];
       <Image src={portrait} alt="Pranjal Pandey" width={720} height={895} widths={[360, 540, 720, 960]} sizes="(max-width: 700px) 65vw, 35vw" format="webp" quality={78} loading="eager" fetchpriority="high" />
     </div>
     <div class="portrait-arrow"><SwooshArrow /></div>
-    <div class="orbit-card orbit-taskflo" data-parallax="-1">
+    <div class="orbit-card orbit-taskflo">
       <strong>Taskflo AI</strong>
       <div class="orbit-checks" data-check-row>
         {['Authorise', 'Comply', 'Execute', 'Attest'].map(label => <span>{label} <b data-check>✓</b></span>)}
       </div>
     </div>
-    <div class="orbit-card orbit-corpus" data-parallax="1">
+    <div class="orbit-card orbit-corpus">
       <strong><span aria-hidden="true">✦</span> Corpusvision</strong>
       <span><b>25+</b> products shipped</span>
     </div>
