@@ -49,13 +49,58 @@ body[data-home='true'] .signal-home { overflow: clip; }
 .signal-marquee.is-animated .signal-marquee-items[aria-hidden='true'] { display: flex; }
 .signal-marquee-items > span { white-space: nowrap; padding-right: 1.5rem; font: 600 1rem/1.4 Syne, sans-serif; }
 .signal-marquee-items > span > span { color: var(--link); margin-left: 1.5rem; }
+.signal-home .section { padding-block: clamp(5rem, 9vw, 9rem); }
+.signal-home .section + .section { padding-top: clamp(5rem, 9vw, 9rem); }
+.signal-section-head { margin-bottom: clamp(2rem, 5vw, 4rem); }
+.signal-section-head h2, .signal-doors h2 { font-size: var(--display-section); line-height: .96; font-weight: 800; max-width: 13ch; }
+.signal-section-head h2 span { color: var(--link); }
+.signal-section-head > p:last-child { color: var(--muted); font-size: 1.15rem; margin-top: 1.5rem; }
+.company-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.company-card { min-width: 0; overflow: hidden; border-radius: var(--card-radius); padding: clamp(1.5rem, 3vw, 2.5rem); color: white; background: var(--taskflo); }
+.company-corpus { color: var(--bg); background: var(--corpusvision); }
+.company-label, .company-status { font: 500 .7rem/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.company-card h3 { margin-top: 1.5rem; font-size: clamp(2.5rem, 4vw, 4rem); font-weight: 800; line-height: 1; }
+.company-card h4 { max-width: 20ch; margin: 1.1rem 0; font: 700 clamp(1.4rem, 2.5vw, 2rem)/1.15 Syne, sans-serif; }
+.company-card p:not(.company-label, .company-status) { max-width: 48ch; font-size: 1.05rem; }
+.company-copy { position: relative; }
+.company-checks { display: flex; flex-wrap: wrap; gap: .55rem; margin: 1.5rem 0; padding: 0; list-style: none; }
+.company-checks li { padding: .4rem .55rem; border: 1px solid rgb(255 255 255 / 55%); border-radius: .5rem; font-size: .75rem; }
+.company-checks li span { display: inline-block; }
+.company-check-doodle { position: absolute; width: 3rem; right: 0; bottom: -.5rem; }
+.company-check-doodle svg { width: 100%; }
+.company-card > img { width: 100%; border-radius: 1rem; margin-top: 1.5rem; }
+.company-view { margin-top: .75rem; }
+.company-view-toggle { display: inline-flex; gap: .6rem; align-items: center; min-height: 44px; padding: .3rem 0; border: 0; background: transparent; color: inherit; font: 600 .85rem/1.4 'IBM Plex Sans', sans-serif; text-decoration: underline; cursor: pointer; list-style: none; }
+.company-view-toggle::-webkit-details-marker { display: none; }
+.company-view img { width: 100%; margin-top: .5rem; border-radius: 1rem; }
+.company-card:has(.company-expanded) > img { display: none; }
+.company-links { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 1rem; }
+.company-links a { color: inherit; font-weight: 600; text-decoration-thickness: 1px; }
+.company-status { margin-top: 1.5rem; }
+.signal-proof { position: relative; }
+.signal-proof dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; margin: 0; }
+.signal-proof dd { margin: 0; font: 800 clamp(3rem, 6vw, 6rem)/1 Syne, sans-serif; }
+.signal-proof dt { max-width: 20ch; margin-top: .6rem; color: var(--muted); }
+.proof-sparkle { position: absolute; width: 4rem; top: 1rem; right: 1rem; color: var(--text); }
+.proof-sparkle svg { width: 100%; }
+.signal-home .signal-doors { padding-block: clamp(5rem, 9vw, 9rem); color: var(--bg); background: var(--text); }
+.signal-door-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+.signal-door { display: flex; flex-direction: column; min-height: 20rem; padding: clamp(1.5rem, 3vw, 3rem); color: white; background: var(--bg); border-radius: var(--card-radius); text-decoration: none; }
+.signal-door-violet { background: #4b24c1; }
+.signal-door h3 { max-width: 10ch; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1; font-weight: 800; }
+.signal-door p { margin-top: 1rem; font-size: 1.1rem; }
+.signal-door > span { margin-top: auto; font-size: 2rem; }
 @media (max-width: 850px) {
   .signal-home .signal-hero { grid-template-columns: 1fr; gap: 2rem; }
   .signal-hero-art { width: min(80%, 420px); margin-inline: auto; }
+  .company-grid { grid-template-columns: 1fr; }
+  .signal-proof dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 480px) {
   .signal-hero h1 { font-size: clamp(3.2rem, 13vw, 4.5rem); }
   .signal-hero-art { width: 78%; }
   .orbit-card { font-size: .65rem; padding: .65rem; }
   .orbit-card strong { font-size: .8rem; }
+  .signal-door-grid { grid-template-columns: 1fr; }
+  .signal-door { min-height: 15rem; }
 }

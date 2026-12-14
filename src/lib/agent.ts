@@ -11,6 +11,7 @@ const allowAgentAction = ({ component, label, action, confirm }: AgentAction): b
     (component === 'carousel' && label === 'Project gallery' && action === 'setPage') ||
     (component === 'accordion' && label === 'Frequently asked questions' && action === 'setValue') ||
     (component === 'select' && label === 'What do you need?' && action === 'setValue') ||
+    (component === 'toggle' && (label === 'Show Taskflo AI image' || label === 'Show Corpusvision image') && (action === 'setPressed' || action === 'toggle')) ||
     (component === 'button' && label === 'Book a free intro call' && action === 'press')
   );
 };

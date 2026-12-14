@@ -22,6 +22,13 @@ export function initMotion(): () => void {
       });
     });
 
+    gsap.utils.toArray<HTMLElement>('[data-check-row]').forEach(row => {
+      gsap.from(row.querySelectorAll('li span'), {
+        scale: 0.9, y: 6, duration: 0.28, stagger: 0.12, ease: 'back.out(1.2)',
+        scrollTrigger: { trigger: row, start: 'top 90%', once: true },
+      });
+    });
+
     const words = document.querySelectorAll<HTMLElement>('[data-hero-word]');
     if (words.length) gsap.from(words, { yPercent: 35, duration: 0.28, stagger: 0.06, ease: 'power2.out' });
 

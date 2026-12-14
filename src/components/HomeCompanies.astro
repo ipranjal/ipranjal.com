@@ -1,0 +1,45 @@
+---
+import { getImage, Image } from 'astro:assets';
+import taskfloImage from '../assets/work/taskflo/hero.png';
+import corpusImage from '../assets/work/corpusvision/hero.png';
+import CompanyView from './islands/CompanyView.svelte';
+import CheckMark from './doodles/CheckMark.astro';
+const taskflo = await getImage({ src: taskfloImage, width: 1280, format: 'webp' });
+const corpus = await getImage({ src: corpusImage, width: 1280, format: 'webp' });
+---
+<section class="section signal-companies" aria-labelledby="companies-title">
+  <header class="signal-section-head" data-rise>
+    <p class="eyebrow">01 / What I'm building</p>
+    <h2 id="companies-title">Two companies. <span>One obsession.</span></h2>
+    <p>AI and software that ship, and keep working after launch.</p>
+  </header>
+  <div class="company-grid" data-stagger>
+    <article class="company-card company-taskflo">
+      <div class="company-copy">
+        <p class="company-label">Creator &amp; founder · 2026</p>
+        <h3>Taskflo AI</h3>
+        <h4>The trust layer for enterprise AI agents.</h4>
+        <p>Agents designed in Studio and run inside your own cloud. Every action authorised, checked, executed and attested.</p>
+        <ul class="company-checks" aria-label="Four checks" data-check-row>
+          {['Authorise', 'Comply', 'Execute', 'Attest'].map(label => <li>{label} <span aria-hidden="true">✓</span></li>)}
+        </ul>
+        <div class="company-check-doodle"><CheckMark /></div>
+      </div>
+      <Image src={taskfloImage} alt="Taskflo AI maker shot" width={1280} format="webp" loading="lazy" />
+      <CompanyView client:visible name="Taskflo AI" src={taskflo.src} alt="Taskflo AI maker shot" width={1280} height={724} />
+      <div class="company-links"><a href="https://taskflo.ai">taskflo.ai ↗</a><a href="/work-with-me/#founders">Investors, let's talk →</a></div>
+      <p class="company-status">In development · talking with regulated enterprises</p>
+    </article>
+    <article class="company-card company-corpus">
+      <div class="company-copy">
+        <p class="company-label">Founder · since 2018</p>
+        <h3>Corpusvision</h3>
+        <h4>Design it. Build it. Grow it.</h4>
+        <p>A product studio for process automation, agentic workflows, apps and brands. 25+ products shipped from Mumbai and the US.</p>
+      </div>
+      <Image src={corpusImage} alt="Corpusvision home page in a browser window" width={1280} format="webp" loading="lazy" />
+      <CompanyView client:visible name="Corpusvision" src={corpus.src} alt="Corpusvision home page in a browser window" width={1280} height={724} />
+      <div class="company-links"><a href="https://corpusvision.com">corpusvision.com ↗</a><a href="https://corpusvision.com">Hire the team ↗</a></div>
+    </article>
+  </div>
+</section>

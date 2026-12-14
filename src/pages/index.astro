@@ -2,15 +2,16 @@
 import Layout from '../layouts/Layout.astro';
 import HomeHero from '../components/HomeHero.astro';
 import HomeMarquee from '../components/HomeMarquee.astro';
+import HomeCompanies from '../components/HomeCompanies.astro';
+import HomeProof from '../components/HomeProof.astro';
+import HomeDoors from '../components/HomeDoors.astro';
 import '../styles/home-v5.css';
 import Method from '../components/Method.astro';
-import Illustration from '../components/Illustration.astro';
 import TaskfloShowcase from '../components/TaskfloShowcase.astro';
-import StatTiles from '../components/StatTiles.astro';
 import Timeline from '../components/Timeline.astro';
 import WorkCard from '../components/WorkCard.astro';
 import WritingCard from '../components/WritingCard.astro';
-import { doors, stats, timelineShort } from '../data/site';
+import { timelineShort } from '../data/site';
 import { publishedWriting } from '../lib/writing';
 import { featuredWork } from '../lib/work';
 const projects = await featuredWork();
@@ -22,28 +23,9 @@ const notes = (await publishedWriting()).slice(0, 3);
     <HomeHero />
     <HomeMarquee />
 
-    <section class="section" aria-label="Proof at a glance">
-      <StatTiles items={stats} ariaLabel="Proof at a glance" />
-    </section>
-
-    <section class="section audience-chooser" aria-labelledby="doors-title">
-      <div class="section-intro">
-        <div><p class="eyebrow">Two ways to work together</p><h2 id="doors-title">What brings you here?</h2></div>
-      </div>
-      <div class="audience-doors">
-        {doors.map((door, index) => (
-          <a href={door.href}>
-            <Illustration name={door.illustration} />
-            <div>
-              <p class="eyebrow">{index === 0 ? 'For companies' : 'For founders and investors'}</p>
-              <h3>{door.title}</h3>
-              <p>{door.description}</p>
-              <span class="text-link">{index === 0 ? 'Work with me' : 'Founders and investors'} <span aria-hidden="true">&#8594;</span></span>
-            </div>
-          </a>
-        ))}
-      </div>
-    </section>
+    <HomeCompanies />
+    <HomeProof />
+    <HomeDoors />
 
     <section class="section selected-work" aria-labelledby="selected-work-title">
       <header class="section-intro">
