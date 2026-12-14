@@ -39,7 +39,5 @@ outcomes:
 draft: false
 hero:
   image: ../../assets/work/ordercoro/hero.png
-  alt: "CORO website on a laptop showing the ordering app on three phones"
-  device: laptop
-  framed: true
+  alt: "CORO customer, shop, delivery and supplier app screens on four phones against an orange background"
 ---

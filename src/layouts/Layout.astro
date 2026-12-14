@@ -2,13 +2,13 @@
 import '@fontsource/syne/latin-500.css';
 import '@fontsource/syne/latin-600.css';
 import '@fontsource/syne/latin-700.css';
-import '@fontsource/syne/latin-800.css';
 import '@fontsource/ibm-plex-sans/latin-400.css';
 import '@fontsource/ibm-plex-sans/latin-500.css';
 import '@fontsource/ibm-plex-sans/latin-600.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import '../styles/global.css';
 import '../styles/signal.css';
+import '../styles/work.css';
 import { site, navigation } from '../data/site';
 import { getImage } from 'astro:assets';
 import portrait from '../../assets/pranjal-theme.png';
@@ -129,7 +129,6 @@ const isCurrent = (href: string) => {
     <script type="application/ld+json" set:html={jsonLd} />
     <slot name="head" />
     <Analytics />
-    <script is:inline>if (matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('motion-ok');</script>
   </head>
   <body data-home={home ? 'true' : undefined}>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -184,7 +183,11 @@ const isCurrent = (href: string) => {
         desktop.addEventListener('change', () => { menu.open = false; });
       });
     </script>
-    <script type="module" src="/motion.js"></script>
-    <script>import '../scripts/reveal';</script>
+    <script>
+      import { initMotion } from '../lib/motion';
+      let cleanup = initMotion();
+      window.addEventListener('pagehide', () => cleanup());
+      window.addEventListener('pageshow', event => { if (event.persisted) cleanup = initMotion(); });
+    </script>
   </body>
 </html>

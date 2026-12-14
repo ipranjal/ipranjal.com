@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { access, readFile, readdir } from 'node:fs/promises';
 import { featuredProjectHasHero, localTarget, verifyBuild } from '../scripts/verify-build.mjs';
 
 const workSlugs = [
@@ -19,6 +19,26 @@ const draftNoteSlugs = [
 async function output(path) {
   return readFile(`dist/${path}`, 'utf8');
 }
+
+test('build excludes removed legacy assets and Syne 800', async () => {
+  await assert.rejects(access('dist/motion.js'));
+  const files = await readdir('dist', { recursive: true });
+  const removed = [
+    'motion.js', 'home.ts', 'reveal.ts', 'DeviceFrame.astro', 'Illustration.astro',
+    'Method.astro', 'TaskfloShowcase.astro', 'inline-svg.ts',
+    'choose-business.svg', 'cta-flow.svg', 'hero.svg', 'research.svg', 'taskflo.svg',
+    'method-build.svg', 'method-decide.svg',
+    'method-diagnose.svg', 'problem-habit.svg', 'problem-ideas.svg',
+    'problem-permissions.svg', 'taskflo-flow.svg',
+  ];
+  assert(!files.some(file => /syne-latin-800/i.test(file)));
+  assert(!files.some(file => removed.some(name => file.endsWith(name))));
+  for (const file of files.filter(file => /\.(?:html|css|js)$/.test(file))) {
+    const source = await output(file);
+    for (const name of removed) assert(!source.includes(name), `${file} references removed ${name}`);
+    assert(!/syne-latin-800/i.test(source), `${file} references Syne 800`);
+  }
+});
 
 function visibleText(source) {
   return source
@@ -79,7 +99,7 @@ test('new projects appear in order without unconfirmed roles or years', async ()
   }
 });
 
-test('every work project declares a framed hero with the approved alt text', async () => {
+test('every work project declares a maker shot with the approved alt text', async () => {
   const guide = await readFile('docs/v5/IMAGES.md', 'utf8');
   const approvedAlts = new Map([...guide.matchAll(/^\| `([^`]+)` \| [^|]+ \| [^|]+ \| (.+) \|$/gm)]
     .map(([, slug, alt]) => [slug, alt]));
@@ -91,7 +111,7 @@ test('every work project declares a framed hero with the approved alt text', asy
   for (const name of names) {
     const source = await readFile(`src/content/work/${name}.md`, 'utf8');
     assert.match(source, /hero:\s*\n\s+image: \.\.\/\.\.\/assets\/work\/[^/]+\/hero\.png/);
-    assert.match(source, /framed: true/);
+    assert.doesNotMatch(source, /^\s+(?:framed|device):/m);
     const heroBlock = source.match(/^hero:\s*\n((?:\s+.*\n)*)/m)?.[1] ?? '';
     const imageSlug = heroBlock.match(/image: \.\.\/\.\.\/assets\/work\/([^/]+)\/hero\.png/)?.[1];
     const alt = heroBlock.match(/^\s+alt: "(.*)"$/m)?.[1]?.replace(/\\"/g, '"');

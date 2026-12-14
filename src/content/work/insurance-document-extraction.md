@@ -34,7 +34,5 @@ outcomes: []
 draft: false
 hero:
   image: ../../assets/work/insurance-document-extraction/hero.png
-  alt: "Illustrative insurance document extraction interface with a policy and extracted fields"
-  device: laptop
-  framed: true
+  alt: "Illustrative UI for insurance document extraction, showing a policy and extracted fields on a laptop against a blue background"
 ---

@@ -13,7 +13,6 @@
   interface GalleryImage {
     src: string;
     alt: string;
-    device: 'laptop' | 'phone';
     width?: number;
     height?: number;
   }
@@ -36,23 +35,14 @@
         <CarouselContent>
           {#each images as image, index (index)}
             <CarouselItem>
-              <figure class={`device-frame device-frame-${image.device}`}>
-                <div class="device-shell">
-                  <div class="device-screen">
-                    <img
-                      src={image.src}
-                      alt={image.alt}
-                      width={image.width}
-                      height={image.height}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                </div>
-                {#if image.device === 'laptop'}
-                  <span class="device-base" aria-hidden="true"></span>
-                {/if}
-              </figure>
+              <img
+                src={image.src}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+                loading="lazy"
+                decoding="async"
+              />
             </CarouselItem>
           {/each}
         </CarouselContent>

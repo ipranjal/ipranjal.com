@@ -68,10 +68,8 @@ const work = defineCollection({
     hero: z.object({
       image: image(),
       alt: z.string().min(1),
-      device: z.enum(['laptop', 'phone']),
-      framed: z.boolean(),
     }).optional(),
-    gallery: z.array(z.object({ image: image(), alt: z.string().min(1), device: z.enum(['laptop', 'phone']) })).default([]),
+    gallery: z.array(z.object({ image: image(), alt: z.string().min(1) })).default([]),
     status: z.string().min(1).optional(),
     draft: z.boolean().default(false),
   }),

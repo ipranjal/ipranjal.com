@@ -36,7 +36,5 @@ outcomes: []
 draft: false
 hero:
   image: ../../assets/work/clinical-study-portal/hero.png
-  alt: "Illustrative clinical-study pre-enrollment dashboard and screening form"
-  device: laptop
-  framed: true
+  alt: "Illustrative UI for a clinical study pre-enrollment dashboard on a laptop and screening form on a phone against a teal background"
 ---

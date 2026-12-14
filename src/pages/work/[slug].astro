@@ -1,8 +1,7 @@
 ---
-import { getImage } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import ArchitectureDiagram from '../../components/ArchitectureDiagram.astro';
-import DeviceFrame from '../../components/DeviceFrame.astro';
 import Gallery from '../../components/islands/Gallery.svelte';
 import QuoteCard from '../../components/QuoteCard.astro';
 import StatTiles from '../../components/StatTiles.astro';
@@ -42,7 +41,6 @@ const galleryImages = await Promise.all(project.gallery.map(async image => {
   return {
     src: optimized.src,
     alt: image.alt,
-    device: image.device,
     width: optimized.attributes.width,
     height: optimized.attributes.height,
   };
@@ -76,13 +74,7 @@ const breadcrumbs = {
 >
   <article class="wrap section-frame case-study">
     <header class="case-study-hero">
-      <DeviceFrame
-        image={hero.image}
-        alt={hero.alt}
-        device={hero.device}
-        framed={hero.framed}
-        loading="eager"
-      />
+      <Image src={hero.image} alt={hero.alt} class="case-study-image" widths={[640, 960, 1280, 1600]} sizes="(max-width: 700px) 90vw, 50vw" format="webp" loading="eager" />
       <div class="case-study-hero-copy">
         <p class="eyebrow">Selected work / {project.category}</p>
         <h1>{project.title}</h1>

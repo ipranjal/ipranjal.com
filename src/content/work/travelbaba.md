@@ -33,7 +33,5 @@ outcomes: []
 draft: false
 hero:
   image: ../../assets/work/travelbaba/hero.png
-  alt: "TravelBaba on a laptop: AI platform for travel agents with itinerary previews"
-  device: laptop
-  framed: true
+  alt: "TravelBaba itinerary and route map on a laptop, with itinerary creation on a phone against a blue background"
 ---

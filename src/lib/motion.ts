@@ -5,6 +5,27 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function initMotion(): () => void {
   const media = gsap.matchMedia();
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const progress = document.querySelector<HTMLElement>('.read-progress');
+  const article = document.querySelector<HTMLElement>('article');
+  const toc = document.querySelector<HTMLElement>('.doc-toc');
+  const links = [...(toc?.querySelectorAll<HTMLAnchorElement>('a[href^="#"]') ?? [])];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1))).filter((section): section is HTMLElement => section !== null);
+  const updateScroll = () => {
+    header?.classList.toggle('is-scrolled', window.scrollY > 8);
+    if (progress && article) {
+      const rect = article.getBoundingClientRect();
+      const value = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height - innerHeight)));
+      progress.style.setProperty('--p', String(value));
+    }
+    const current = sections.filter(section => section.getBoundingClientRect().top <= 160).at(-1) ?? sections[0];
+    links.forEach(link => {
+      if (link.hash === `#${current?.id}`) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  window.addEventListener('scroll', updateScroll, { passive: true });
+  updateScroll();
   media.add('(prefers-reduced-motion: no-preference)', () => {
     const cleanups: (() => void)[] = [];
     gsap.utils.toArray<HTMLElement>('[data-rise]').forEach(element => {
@@ -50,7 +71,7 @@ export function initMotion(): () => void {
         onEnter: () => {
           gsap.fromTo(path, { strokeDasharray: '1 1', strokeDashoffset: 1 }, {
             strokeDashoffset: 0, duration: 0.75, ease: 'power2.out',
-            delay: path.closest('[data-hero-circle]') ? 0.45 : 0,
+            delay: path.closest('.signal-hero') ? 0.6 : 0,
           });
         },
       });
@@ -93,7 +114,7 @@ export function initMotion(): () => void {
       gsap.to(track, {
         x: () => -distance(), ease: 'none',
         scrollTrigger: {
-          trigger: section, start: 'top top', end: () => `+=${distance()}`,
+          trigger: section, start: 'top top', end: () => `+=${distance() * 0.4}`,
           pin: true, scrub: 1, invalidateOnRefresh: true,
         },
       });
@@ -122,7 +143,7 @@ export function initMotion(): () => void {
         const x = (event.clientX - bounds.left) / bounds.width - 0.5;
         const y = (event.clientY - bounds.top) / bounds.height - 0.5;
         if (element.hasAttribute('data-magnetic')) gsap.to(element, { x: x * 12, y: y * 12, duration: 0.2, overwrite: true });
-        if (element.hasAttribute('data-tilt')) gsap.to(element, { rotationY: x * 6, rotationX: -y * 6, duration: 0.2, overwrite: true });
+        if (element.hasAttribute('data-tilt')) gsap.to(element, { rotationY: x * 4, rotationX: -y * 4, duration: 0.2, overwrite: true });
         if (element.hasAttribute('data-spotlight')) {
           element.style.setProperty('--pointer-x', `${(x + 0.5) * 100}%`);
           element.style.setProperty('--pointer-y', `${(y + 0.5) * 100}%`);
@@ -143,6 +164,7 @@ export function initMotion(): () => void {
   document.fonts.ready.then(refresh);
   window.addEventListener('load', refresh, { once: true });
   return () => {
+    window.removeEventListener('scroll', updateScroll);
     window.removeEventListener('load', refresh);
     media.revert();
   };

@@ -30,7 +30,5 @@ outcomes: []
 draft: false
 hero:
   image: ../../assets/work/insurance-ai-workflows/hero.png
-  alt: "Illustrative insurance brokerage workflow with an inbox, processing steps and human approval"
-  device: laptop
-  framed: true
+  alt: "Illustrative UI for an insurance brokerage workflow, showing an inbox and human approval on a laptop against a violet background"
 ---

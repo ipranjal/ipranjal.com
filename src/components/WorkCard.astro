@@ -1,7 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import DeviceFrame from './DeviceFrame.astro';
-import Chips from './Chips.astro';
+import { Image } from 'astro:assets';
 import SparkleBurst from './doodles/SparkleBurst.astro';
 
 interface Props {
@@ -11,7 +10,7 @@ interface Props {
   priority?: boolean;
   signature?: boolean;
 }
-const { entry, variant = 'compact', reverse = false, priority = false, signature = false } = Astro.props;
+const { entry, variant = 'compact', reverse = false, priority = false, signature = true } = Astro.props;
 const project = entry.data;
 const href = `/work/${project.slug ?? entry.id}/`;
 const hero = project.hero;
@@ -27,15 +26,9 @@ if (!hero) throw new Error(`Missing hero image for work card: ${project.title}`)
   data-spotlight={signature ? '' : undefined}
 >
   {signature && <span class="work-signature"><SparkleBurst /></span>}
-  <DeviceFrame
-    image={hero.image}
-    alt={hero.alt}
-    device={hero.device}
-    framed={hero.framed}
-    loading={priority ? 'eager' : 'lazy'}
-    fetchpriority={priority ? 'high' : undefined}
-  />
+  <Image src={hero.image} alt={hero.alt} class="work-card-image" widths={[640, 960, 1280, 1600]} sizes="(max-width: 700px) 90vw, (max-width: 1100px) 45vw, 35vw" format="webp" loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} />
   <div class="work-card-copy">
+    <p class="work-card-category">{project.category}</p>
     <div class="work-card-heading">
       {project.hasPage
         ? <h3><a href={href}>{project.title}</a></h3>
@@ -43,7 +36,6 @@ if (!hero) throw new Error(`Missing hero image for work card: ${project.title}`)
       <p>{project.cardLine ?? project.oneLiner}</p>
     </div>
     <div class="work-card-meta">
-      <Chips items={[project.category]} ariaLabel={`${project.title} category`} />
       {project.role && <span class="role-chip">{project.role}</span>}
     </div>
     {project.hasPage && <a class="text-link work-card-link" href={href} aria-label={`Read the ${project.title} case study`}>Read case study <span aria-hidden="true">&#8594;</span></a>}

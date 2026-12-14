@@ -41,7 +41,5 @@ outcomes: []
 draft: false
 hero:
   image: ../../assets/work/corpusvision/hero.png
-  alt: "Corpusvision's home page in a browser window on an orange blueprint background"
-  device: laptop
-  framed: true
+  alt: "Corpusvision home page in a tilted browser window on an orange blueprint background with doodles"
 ---

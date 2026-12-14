@@ -14,7 +14,5 @@ whatIDid:
   - "Google Nest support."
 hero:
   image: ../../assets/work/metro-home/hero.png
-  alt: "Illustrative Metro Home screens showing room controls and a PIN-locked vault"
-  device: phone
-  framed: true
+  alt: "Metro Home room controls and PIN-locked vault on three phones against a teal background"
 ---

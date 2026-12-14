@@ -1,0 +1,58 @@
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.work-grid .work-card {
+  --card-bg: #5850f4;
+  --card-ink: #fff;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0 !important;
+  gap: 0 !important;
+  border: 0 !important;
+  border-radius: 26px;
+  color: var(--card-ink);
+  background: var(--card-bg) !important;
+}
+.work-grid .work-card-large { grid-column: span 2 !important; }
+.work-card[data-project='corpusvision'] { --card-bg: #fd6f22; --card-ink: #05060f; }
+.work-card[data-project='insurance-document-extraction'] { --card-bg: #2d9cdb; --card-ink: #05060f; }
+.work-card[data-project='travelbaba'] { --card-bg: #1f4fd8; --card-ink: #fff; }
+.work-card[data-project='2xcrypto'] { --card-bg: #f5b700; --card-ink: #05060f; }
+.work-card[data-project='bakbak'] { --card-bg: #ff5e5b; --card-ink: #05060f; }
+.work-card[data-project='ordercoro'] { --card-bg: #ff8000; --card-ink: #05060f; }
+.work-card[data-project='clinical-study-portal'] { --card-bg: #2bb39a; --card-ink: #05060f; }
+.work-card[data-project='insurance-ai-workflows'] { --card-bg: #663af3; --card-ink: #fff; }
+.work-card[data-project='metro-home'] { --card-bg: #0e9f9a; --card-ink: #05060f; }
+.work-card[data-project='on-wheels'] { --card-bg: #e63946; --card-ink: #05060f; }
+.work-card[data-project='scrawler'] { --card-bg: #6a5acd; --card-ink: #fff; }
+.work-card-image { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform 200ms var(--ease); }
+.work-card .work-card-copy { display: flex; flex: 1; flex-direction: column; width: 100%; padding: 1.5rem; }
+.work-card .work-card-category { margin: 0 0 .75rem; font: 400 .75rem/1.5 var(--mono); text-transform: uppercase; }
+.work-grid .work-card .work-card-heading h3 { font: 700 clamp(2.25rem, 3vw, 2.75rem)/1.1 Syne, sans-serif; }
+.work-grid .work-card-large .work-card-heading h3 { font-size: 3rem; }
+.work-card .work-card-heading h3 a, .work-card .work-card-heading p, .work-card .role-chip, .work-card .work-card-link { color: inherit; }
+.work-grid .work-card .work-card-heading > p { font-size: 18px; }
+.work-grid .work-card .role-chip { padding: .25rem .75rem; border: 1px solid currentColor; }
+.work-card .work-card-meta { margin-block: 1rem; }
+.work-card .work-card-link { margin-top: auto; }
+.work-signature { position: absolute; z-index: 2; width: 4rem; top: 1.5rem; right: 1.5rem; pointer-events: none; opacity: 0; }
+.work-signature svg { width: 100%; }
+.case-study-image { width: 100%; border-radius: 26px; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .work-grid .work-card { transition: transform 200ms var(--ease); }
+  .work-grid .work-card:hover { translate: 0 -6px; transform: none; background: var(--card-bg) !important; }
+  .work-grid .work-card:hover .work-card-image { transform: scale(1.03); }
+  .work-grid .work-card:hover .work-signature { opacity: 1; }
+  .work-grid .work-card:hover .work-signature path { stroke-dasharray: 1 1; animation: work-signature 750ms var(--ease) both; }
+  @keyframes work-signature { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+}
+@media (max-width: 1099px) { .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 699px) {
+  .work-grid { grid-template-columns: 1fr; }
+  .work-grid .work-card-large { grid-column: auto !important; }
+}

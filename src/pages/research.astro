@@ -1,7 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
-import Illustration from '../components/Illustration.astro';
 import { site } from '../data/site';
 const papers = (await getCollection('research')).sort((a, b) => b.data.published.getTime() - a.data.published.getTime());
 const rendered = await Promise.all(papers.map(async paper => ({ paper, ...await render(paper) })));
@@ -20,7 +19,6 @@ const years = [...new Set(papers.map(paper => paper.data.published.getUTCFullYea
           <a class="text-link" href={`mailto:${site.email}?subject=Research%20conversation`}>Email about research</a>
         </div>
       </div>
-      <Illustration name="research" />
     </header>
     <section class="section research-papers" aria-labelledby="papers-title">
       <header class="sec-head"><p class="eyebrow">Public preprints</p><div class="archive-heading"><h2 id="papers-title">{papers.length} papers</h2><p>{years.length > 1 ? `${years[0]} - ${years.at(-1)}` : years[0]}</p></div></header>

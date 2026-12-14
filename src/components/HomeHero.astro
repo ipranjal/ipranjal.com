@@ -4,20 +4,20 @@ import portrait from '../../assets/pranjal-theme.png';
 import SwooshArrow from './doodles/SwooshArrow.astro';
 import LooseCircle from './doodles/LooseCircle.astro';
 
-const words = ['I', 'build', 'AI', 'systems', 'that', 'survive'];
+const lines = [['I', 'build', 'AI', 'systems'], ['that', 'survive']];
 ---
 <section class="signal-hero signal-blueprint" data-spotlight aria-labelledby="hero-title">
   <div class="signal-hero-copy">
     <p class="eyebrow">Pranjal Pandey · Mumbai</p>
     <h1 id="hero-title">
-      {words.map(word => <Fragment><span class="hero-word" data-hero-word>{word}</span>{' '}</Fragment>)}
-      <span class="hero-accent" data-hero-word><span>Monday morning.</span><span class="hero-circle" data-hero-circle><LooseCircle /></span></span>
+      {lines.map((line, lineIndex) => <Fragment>{lineIndex > 0 && ' '}<span class="hero-line">{line.map((word, index) => <Fragment>{index > 0 && ' '}<span class="hero-word" data-hero-word>{word}</span></Fragment>)}</span></Fragment>)}
+      {' '}<span class="hero-line"><span class="hero-accent-wrap"><span class="hero-accent" data-hero-word><span>Monday morning.</span><span class="hero-circle" data-hero-circle><LooseCircle /></span></span></span></span>
     </h1>
+    <p class="signal-hero-sub">Founder of Corpusvision. Creator of Taskflo AI. M.Tech + PhD in AI &amp; Multi-Agent Systems at IIT Jodhpur.</p>
     <div class="role-stickers">
       <a href="https://corpusvision.com"><span aria-hidden="true">✦</span> Founder · Corpusvision <span aria-hidden="true">↗</span></a>
       <a href="/work/taskflo/"><span aria-hidden="true">▲</span> Creator · Taskflo AI <span aria-hidden="true">→</span></a>
     </div>
-    <p class="signal-hero-sub">Founder of Corpusvision. Creator of Taskflo AI. M.Tech + PhD in AI &amp; Multi-Agent Systems at IIT Jodhpur.</p>
     <div class="actions">
       <a class="button" data-magnetic href="/call/">Book a free intro call <span aria-hidden="true">↗</span></a>
       <a class="button button-secondary" href="/work/">See my work <span aria-hidden="true">→</span></a>

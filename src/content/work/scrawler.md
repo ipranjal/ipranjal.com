@@ -13,7 +13,5 @@ whatIDid:
   - "Created Scrawler."
 hero:
   image: ../../assets/work/scrawler/hero.png
-  alt: "Illustrative Scrawler PHP code and terminal on a laptop"
-  device: laptop
-  framed: true
+  alt: "Scrawler PHP code and terminal on a laptop against a violet background with doodles"
 ---

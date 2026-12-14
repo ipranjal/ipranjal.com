@@ -5,7 +5,7 @@ import HomeMarquee from '../components/HomeMarquee.astro';
 import HomeCompanies from '../components/HomeCompanies.astro';
 import HomeProof from '../components/HomeProof.astro';
 import HomeDoors from '../components/HomeDoors.astro';
-import '../styles/home-v5.css';
+import '../styles/home.css';
 import HomeMethod from '../components/HomeMethod.astro';
 import HomeNotes from '../components/HomeNotes.astro';
 import HomeStory from '../components/HomeStory.astro';
@@ -42,10 +42,4 @@ const projects = await featuredWork();
     <HomeStory />
     <HomeCta />
   </div>
-  <script>
-    import { initMotion } from '../lib/motion';
-    let cleanup = initMotion();
-    window.addEventListener('pagehide', () => cleanup());
-    window.addEventListener('pageshow', event => { if (event.persisted) cleanup = initMotion(); });
-  </script>
 </Layout>

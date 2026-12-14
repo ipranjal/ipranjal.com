@@ -8,12 +8,14 @@ Canvas `#05060F`, deep `#080D1A`, panel `#111827`, ice `#D8ECF8`, fog `#9DA7BA`,
 
 Project surfaces: insurance `#2D9CDB`, TravelBaba `#1F4FD8`, 2xCrypto `#F5B700`, BakBak `#FF5E5B`, CORO `#FF8000`, clinical `#2BB39A`, insurance workflows `#663AF3`, Metro Home `#0E9F9A`, On Wheels `#E63946`, and Scrawler `#6A5ACD`. Use dark or light ink according to contrast, at least 4.5:1 for text.
 
-Home hero display is `clamp(56px, 9vw, 150px)` and section display is `clamp(44px, 6vw, 96px)`. Cards use a 26px radius. The ice section interrupts the midnight rhythm once.
+Home hero display is `clamp(48px, 6.2vw, 104px)` and section display is `clamp(40px, 5vw, 80px)`. Display type uses Syne 700. Cards use a 26px radius. The ice section interrupts the midnight rhythm once.
+
+Styles are organized into `tokens.css`, `base.css`, shared component styles, `work.css`, and `home.css`. At narrow widths the hero accent is horizontally compressed to retain a single line.
 
 ## Motion
 
 Motion is progressive enhancement. Text starts visible, and reduced-motion visitors see static, fully visible content. The blueprint grid and marquee are the only continuous movement. Pointer effects apply only to fine hover-capable pointers.
 
-`src/lib/motion.ts` provides short reveals and stagger, hero word-rise, counters from 60%, 6px magnetic buttons, 3-degree tilt, pointer spotlight, playback-rate-controlled marquee, desktop pinned timeline and 750ms doodle draw-in. Years never count. Mobile timelines remain vertical.
+`src/lib/motion.ts` provides short reveals and stagger, hero word-rise, counters from 60%, 6px magnetic buttons, 2-degree tilt, pointer spotlight, playback-rate-controlled marquee, desktop pinned timeline and 750ms doodle draw-in. Years never count. Mobile timelines remain vertical.
 
 Doodles derive from the supplied set, inherit `currentColor`, and are decorative. Keep at most two visible per viewport and preserve their static shape without JavaScript.

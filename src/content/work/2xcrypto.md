@@ -35,7 +35,5 @@ outcomes: []
 draft: false
 hero:
   image: ../../assets/work/2xcrypto/hero.png
-  alt: "A crypto exchange trading screen with a candlestick chart, order book and wallet panel"
-  device: laptop
-  framed: true
+  alt: "2xCrypto trading chart and order book on a laptop with a phone wallet, against a yellow background"
 ---

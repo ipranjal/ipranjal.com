@@ -13,7 +13,5 @@ whatIDid:
   - "Service booking and time slots."
 hero:
   image: ../../assets/work/on-wheels/hero.png
-  alt: "Illustrative On Wheels screens showing bike services and appointment slots"
-  device: phone
-  framed: true
+  alt: "On Wheels bike service and appointment booking screens on two phones against a red background"
 ---

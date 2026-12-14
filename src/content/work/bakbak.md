@@ -38,7 +38,5 @@ outcomes:
 draft: false
 hero:
   image: ../../assets/work/bakbak/hero.png
-  alt: "BakBak on a laptop and a phone: \"Your neighbourhood, finally online\" with the nearby feed"
-  device: laptop
-  framed: true
+  alt: "BakBak nearby feed, group conversation and chat on three phones against a coral background"
 ---
