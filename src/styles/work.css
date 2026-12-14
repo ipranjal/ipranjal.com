@@ -3,9 +3,12 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem;
 }
-.work-grid .work-card {
+.work-card {
   --card-bg: #5850f4;
   --card-ink: #fff;
+  color: var(--card-ink);
+}
+.work-grid .work-card {
   position: relative;
   display: flex;
   flex-direction: column;
