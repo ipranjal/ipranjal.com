@@ -46,7 +46,7 @@ export async function homeMarkdown(): Promise<string> {
     '## Timeline',
     ...timelineShort.map(item => `- **${item.date}:** ${item.role} · ${item.organisation}`),
     '',
-    `## Contact\n[Book a free intro call](/call/) · [Email](mailto:${site.email})`,
+    `## Contact\n[Connect with me](/connect/) · [Email](mailto:${site.email})`,
   ]);
 }
 
@@ -117,7 +117,7 @@ export function workWithMeMarkdown(): string {
     '## Frequently asked',
     ...faq.map(item => `- **${item.question}** ${item.answer}`),
     '',
-    `## Booking\n[Book a free intro call](/call/) · [Email](mailto:${site.email})`,
+    `## Booking\n[Connect with me](/connect/) · [Email](mailto:${site.email})`,
   ]);
 }
 
@@ -151,7 +151,7 @@ export function agentsMarkdown(): string {
     agentBoundaries,
     '',
     '## Booking',
-    `[Book a free intro call](/call/) · ${site.call}`,
+    `[Connect with me](/connect/) · ${site.call}`,
     agentBookingNote,
     '',
     ...intakeQuestions.map((question, index) => `${index + 1}. ${question}`),
@@ -228,7 +228,7 @@ export async function llmsIndexMarkdown(): Promise<string> {
     '- [Services, process and FAQs](/work-with-me.md)',
     '',
     '## Contact & booking',
-    '- [Booking](/call/)',
+    '- [Connect with me](/connect/)',
     `- Email: ${site.email}`,
     '',
     '## Optional reading',

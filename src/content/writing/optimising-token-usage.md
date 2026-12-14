@@ -67,4 +67,4 @@ Finally, retries can quietly multiply requests. Add a request budget, an overall
 - [Amazon Bedrock batch inference](https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html)
 - [Azure OpenAI batch deployments](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/batch)
 
-For the execution boundary behind this approach, see the [Taskflo AI case study](/work/taskflo/) and [book a free intro call](/call/).
+For the execution boundary behind this approach, see the [Taskflo AI case study](/work/taskflo/) and [connect with me](/connect/).

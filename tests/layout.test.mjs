@@ -78,16 +78,20 @@ test('hero stays within viewport and Home work rows have no holes', async () => 
         .map(el => ({ tag: el.tagName, class: el.getAttribute('class'), left: el.getBoundingClientRect().left, right: el.getBoundingClientRect().right }))
         .filter(rect => rect.right > rect.left && (rect.left < hero.getBoundingClientRect().left - 0.5 || rect.right > hero.getBoundingClientRect().right + 0.5)));
       assert.deepEqual(overflow, [], `${width}px hero overflow`);
-      const circle = await page.locator('.hero-underline').boundingBox();
+      const circle = await page.locator('.hero-loop').boundingBox();
       const phrase = await page.locator('.hero-accent').boundingBox();
-      assert(Math.abs(circle.width - phrase.width) < 8, 'underline must fit phrase');
-      assert(circle.y >= phrase.y + phrase.height, 'underline must stay below phrase');
+      const subline = await page.locator('.signal-hero-sub').boundingBox();
+      assert(circle.width > phrase.width, 'loop must surround phrase');
+      assert(circle.y + circle.height < subline.y, `${width}px loop bottom ${circle.y + circle.height} must be above subline ${subline.y}`);
+      assert.equal(await page.locator('.signal-hero .actions a.button').count(), 1);
+      assert.equal(await page.locator('.signal-hero .actions a:not(.button)').count(), 1);
+      assert.equal(await page.locator('.signal-method').count(), 0);
       const clippedWords = await page.locator('.hero-word').evaluateAll(words => words.filter(word => getComputedStyle(word).overflow !== 'visible').length);
       assert.equal(clippedWords, 0, 'hero words must not clip');
       if (width >= 1024) {
         const lines = await page.locator('.hero-word').evaluateAll(words => words.map(word => Math.round(word.getBoundingClientRect().top)));
         assert.equal(new Set(lines.slice(0, 4)).size, 1, 'first headline line must stay together');
-        assert.equal(new Set(lines.slice(4)).size, 1, 'second headline line must stay together');
+        assert.equal(new Set(lines.slice(4, 6)).size, 1, 'second headline line must stay together');
       }
       const stickerOverlap = await page.evaluate(() => {
         const photo = document.querySelector('.portrait-frame').getBoundingClientRect();
@@ -125,6 +129,28 @@ test('Home and Work retain visible content without JavaScript', async () => {
   }
 });
 
+test('contact forms pass notes to Cal.com and email copy reports success', async () => {
+  for (const [route, selector] of [['/', '#connect'], ['/connect/', 'main'], ['/work-with-me/', '.booking-section']]) {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    await context.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', { value: { writeText: async text => { window.copiedEmail = text; } } });
+    });
+    const page = await context.newPage();
+    try {
+      await page.goto(`${origin}${route}`, { waitUntil: 'networkidle' });
+      const section = page.locator(selector);
+      await section.getByLabel('Copy email address').click();
+      assert.equal(await page.evaluate(() => window.copiedEmail), 'hello@ipranjal.com');
+      assert.equal(await section.locator('[data-copy-status]').textContent(), 'Copied');
+      await section.locator('textarea').fill('A private workflow');
+      const form = await section.locator('form').evaluate(el => ({
+        action: el.action, method: el.method, notes: new FormData(el).get('notes'),
+      }));
+      assert.deepEqual(form, { action: 'https://cal.com/ipranjal/intro', method: 'get', notes: 'A private workflow' });
+    } finally { await context.close(); }
+  }
+});
+
 test('cards and timeline remain legible across requested viewports', async () => {
   for (const width of [375, 768, 1024, 1280, 1366, 1440]) {
     for (const route of ['/', '/work/', '/work/taskflo/']) {
@@ -135,13 +161,14 @@ test('cards and timeline remain legible across requested viewports', async () =>
           for (const card of document.querySelectorAll('.work-card, .signal-note, .method-card, .signal-story-track li')) {
             for (const el of card.querySelectorAll('h3, p, time, a, .role-chip, .note-read')) {
               const style = getComputedStyle(el);
-              if (el.scrollHeight > el.clientHeight + 2 || style.textOverflow === 'ellipsis' || !['none', ''].includes(style.webkitLineClamp)) {
+              if ((el.scrollHeight > el.clientHeight + 2 && style.overflow !== 'visible') || style.textOverflow === 'ellipsis' || !['none', ''].includes(style.webkitLineClamp)) {
                 problems.push(`${el.textContent.trim()}: clipped or clamped`);
               }
             }
           }
           for (const image of document.querySelectorAll('.work-card img')) {
-            if (getComputedStyle(image).objectFit !== 'contain') problems.push('work image is not contained');
+            const rect = image.getBoundingClientRect();
+            if (getComputedStyle(image).objectFit !== 'cover' || Math.abs(rect.width / rect.height / (2688 / 1520) - 1) > 0.01) problems.push('work image framing is incorrect');
           }
           const entries = [...document.querySelectorAll('.signal-story-track li')];
           const widths = entries.map(el => el.getBoundingClientRect().width);

@@ -1,20 +1,17 @@
 .work-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  column-gap: 1.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
 }
 .work-card {
   --card-bg: #5850f4;
   --card-ink: #fff;
   position: relative;
   display: grid;
-  grid-template-rows: subgrid;
-  grid-row: span 6;
-  grid-column: span 2;
+  grid-template-rows: auto 1fr;
   min-width: 0;
-  margin-bottom: 1.5rem;
   overflow: hidden;
-  border-radius: 26px;
+  border-radius: 24px;
   color: var(--card-ink);
   background: var(--card-bg);
 }
@@ -30,54 +27,45 @@
 .work-card[data-project='metro-home'] { --card-bg: #0e9f9a; --card-ink: #05060f; }
 .work-card[data-project='on-wheels'] { --card-bg: #e63946; --card-ink: #05060f; }
 .work-card[data-project='scrawler'] { --card-bg: #6a5acd; --card-ink: #fff; }
-.work-card-media { min-width: 0; overflow: hidden; aspect-ratio: 16 / 10; }
+.work-card-media { min-width: 0; overflow: hidden; aspect-ratio: 2688 / 1520; }
 .work-card-media picture { display: block; width: 100%; height: 100%; }
-.work-card-image { width: 100%; height: 100%; object-fit: contain; transition: transform 200ms var(--ease); }
-.work-card-copy { display: contents; }
-.work-card-category, .work-card-title, .work-card-description, .work-card-meta, .work-card-link { margin-inline: 1.5rem; }
-.work-card-category { margin-top: 1.5rem; margin-bottom: .5rem; font: 400 .75rem/1.5 var(--mono); text-transform: uppercase; }
-.work-card-title { font: 700 clamp(24px, 1.9vw, 30px)/1.08 Syne, sans-serif; text-wrap: balance; }
+.work-card-image { width: 100%; height: 100%; object-fit: cover; transition: transform 200ms var(--ease); }
+.work-card-copy { display: flex; flex-direction: column; align-items: start; padding: 1.5rem; }
+.work-card-category { margin-bottom: .5rem; font: 400 .75rem/1.5 var(--mono); text-transform: uppercase; }
+.work-card-title { font: 700 32px/1.08 Syne, sans-serif; text-wrap: balance; }
 .work-card-title a, .work-card-link { color: inherit; }
 .work-card-title a { text-decoration: none; }
 .work-card-title a:focus-visible { outline-offset: -2px; }
-.work-card-description { margin-top: .75rem; font-size: 18px; line-height: 1.45; }
+.work-card-description { margin-top: .75rem; font-size: 17px; line-height: 1.45; }
 .work-card-meta { display: flex; align-items: start; margin-top: 1rem; }
 .work-card .role-chip { border-color: currentColor; color: inherit; }
-.work-card .work-card-link { justify-self: start; margin-top: 24px; margin-bottom: 1.5rem; color: inherit; text-decoration: underline; }
-.work-card-feature { grid-column: 1 / -1; grid-template-rows: auto; }
-.work-card-feature .work-card-copy { display: flex; flex-direction: column; align-items: start; padding: 1.5rem; }
-.work-card-feature .work-card-copy > * { margin-inline: 0; }
-.work-card-feature .work-card-category { margin-top: 0; }
-.work-card-feature .work-card-title { font-size: 44px; }
-.work-card-feature .work-card-link { margin-bottom: 0; }
+.work-card .work-card-link { margin-top: 24px; color: inherit; text-decoration: underline; }
+.work-card-link span { display: inline-block; transition: transform 200ms var(--ease); }
 .work-card::before { position: absolute; z-index: 1; inset: 0; content: ''; pointer-events: none; background: radial-gradient(300px circle at var(--pointer-x, -100%) var(--pointer-y, -100%), rgb(255 255 255 / 18%), transparent 75%); }
 .work-signature { position: absolute; z-index: 2; width: 4rem; top: 1.5rem; right: 1.5rem; pointer-events: none; opacity: 0; }
 .work-signature svg { width: 100%; }
 .case-study-image { width: 100%; border-radius: 26px; }
-@media (min-width: 1180px) {
-  .work-card-feature { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: center; }
-  .work-grid:has(> .work-card-compact:nth-child(3n + 1 of .work-card-compact:not([hidden])):nth-last-child(2 of .work-card-compact:not([hidden]))) > .work-card-compact:nth-last-child(-n + 2 of .work-card-compact:not([hidden])) { grid-column: span 3; }
-  .work-card-compact:nth-child(3n + 1 of .work-card-compact:not([hidden])):nth-last-child(1 of .work-card-compact:not([hidden])) { grid-column: 1 / -1; }
+@media (min-width: 900px) {
+  .work-card:nth-child(3n + 1 of .work-card:not([hidden])),
+  .work-card:nth-child(3n + 2 of .work-card:not([hidden])):nth-last-child(1 of .work-card:not([hidden])) {
+    grid-column: 1 / -1; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: auto; align-items: center;
+  }
+  .work-card:nth-child(3n + 1 of .work-card:not([hidden])) .work-card-title,
+  .work-card:nth-child(3n + 2 of .work-card:not([hidden])):nth-last-child(1 of .work-card:not([hidden])) .work-card-title { font-size: 44px; }
+  .work-card:nth-child(6n + 4 of .work-card:not([hidden])) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .work-card:nth-child(6n + 4 of .work-card:not([hidden])) .work-card-media { order: 2; }
+  .work-card:nth-child(3n + 1 of .work-card:not([hidden])) .work-card-media { align-self: stretch; }
 }
-@media (min-width: 700px) and (max-width: 1179px) {
-  .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .work-card-compact { grid-column: span 1; }
-  .work-card-compact:nth-child(2n + 1 of .work-card-compact:not([hidden])):nth-last-child(1 of .work-card-compact:not([hidden])) { grid-column: 1 / -1; }
-}
-@media (max-width: 699px) {
+@media (max-width: 899px) {
   .work-grid { grid-template-columns: minmax(0, 1fr); }
-  .work-card { grid-column: 1 / -1; }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .work-card { transition: transform 200ms var(--ease); }
   .work-card:hover { translate: 0 -6px; }
   .work-card:hover .work-card-image { transform: scale(1.03); }
   .work-card:hover .work-signature { opacity: 1; }
+  .work-card:hover .work-card-link span { transform: translateX(4px); }
   .work-card:hover .work-signature path { stroke-dasharray: 1 1; animation: work-signature 750ms var(--ease) both; }
   .work-card-title a:hover { text-decoration: underline; }
   @keyframes work-signature { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-}
-@supports not (grid-template-rows: subgrid) {
-  .work-card { grid-template-rows: auto; }
-  .work-card-copy { display: flex; flex-direction: column; }
 }

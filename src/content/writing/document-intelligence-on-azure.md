@@ -78,4 +78,4 @@ This separation adds a hand-off and some storage. It prevents a change to an ext
 - [Improve confidence and grounding in Content Understanding](https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/document/analyzer-improvement)
 - [Document Intelligence confidence scores](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/concept/accuracy-confidence?view=doc-intel-4.0.0)
 
-For the anonymised project context, read the [insurance document extraction case study](/work/insurance-document-extraction/) and [book a free intro call](/call/).
+For the anonymised project context, read the [insurance document extraction case study](/work/insurance-document-extraction/) and [connect with me](/connect/).

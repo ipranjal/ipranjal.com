@@ -1,0 +1,56 @@
+---
+import { site } from '../data/site';
+---
+<div class="connect-grid">
+  <form class="connect-form" action={site.call} method="get">
+    <label>What are you working on?
+      <textarea name="notes" rows="5"></textarea>
+    </label>
+    <button class="button" type="submit">Continue to pick a time <span aria-hidden="true">→</span></button>
+  </form>
+  <div class="connect-direct">
+    <h3>Or reach me directly</h3>
+    <a class="connect-row" href={site.linkedin} target="_blank" rel="noopener">
+      <span><strong>LinkedIn</strong><small>linkedin.com/in/its-pranjalpandey</small></span><span aria-hidden="true">↗</span>
+    </a>
+    <div class="connect-row">
+      <a href={`mailto:${site.email}`}><strong>Email</strong><small>{site.email}</small></a>
+      <button type="button" class="copy-email" data-copy-email={site.email} aria-label="Copy email address" hidden>
+        <span aria-hidden="true">⧉</span><span data-copy-status aria-live="polite"></span>
+      </button>
+    </div>
+  </div>
+</div>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach(button => {
+    if (!navigator.clipboard?.writeText) return;
+    button.hidden = false;
+    const status = button.querySelector<HTMLElement>('[data-copy-status]');
+    let timer: ReturnType<typeof setTimeout>;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copyEmail ?? '');
+        if (status) status.textContent = 'Copied';
+        clearTimeout(timer);
+        timer = setTimeout(() => { if (status) status.textContent = ''; }, 2000);
+      } catch {
+        if (status) status.textContent = 'Copy failed';
+      }
+    });
+  });
+</script>
+<style>
+  .connect-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 32px; }
+  .connect-form { display: grid; gap: 16px; align-content: start; }
+  .connect-form label { display: grid; gap: 12px; font-weight: 600; }
+  .connect-form textarea { width: 100%; min-height: 150px; padding: 14px; border: 1px solid var(--stroke-2); border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; resize: vertical; }
+  .connect-form .button { justify-self: start; }
+  .connect-direct h3 { font: 700 24px/1.2 Syne, sans-serif; margin-bottom: 12px; }
+  .connect-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; border-bottom: 1px solid currentColor; color: inherit; text-decoration: none; }
+  .connect-row a { color: inherit; text-decoration: none; }
+  .connect-row strong, .connect-row small { display: block; }
+  .connect-row small { margin-top: 4px; font-size: 14px; overflow-wrap: anywhere; }
+  .copy-email { min-width: 44px; min-height: 44px; padding: 8px; border: 1px solid currentColor; border-radius: 8px; background: transparent; color: inherit; cursor: pointer; }
+  .copy-email[hidden] { display: none; }
+  @media (max-width: 699px) { .connect-grid { grid-template-columns: 1fr; } }
+</style>

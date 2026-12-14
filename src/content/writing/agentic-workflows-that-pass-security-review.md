@@ -87,4 +87,4 @@ Bring the workflow diagram, the identity and permission map, the allowed tool co
 - [Microsoft Foundry Agent Service identity and access](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/identity-access-overview)
 - [Private networking for Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/virtual-networks)
 
-For the current product boundary, read the [Taskflo AI case study](/work/taskflo/) and [book a free intro call](/call/).
+For the current product boundary, read the [Taskflo AI case study](/work/taskflo/) and [connect with me](/connect/).

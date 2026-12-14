@@ -76,4 +76,4 @@ On an anonymised insurance workflow, the central portal and document processing 
 - [Azure managed identities overview](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview)
 - [Private Link for Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/private-link-security)
 
-For a related build, see the [anonymised insurance workflow case study](/work/insurance-ai-workflows/) and [book a free intro call](/call/).
+For a related build, see the [anonymised insurance workflow case study](/work/insurance-ai-workflows/) and [connect with me](/connect/).

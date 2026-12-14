@@ -80,4 +80,4 @@ The architecture should make every boundary visible: principal, network path, mo
 - [Monitor Amazon Bedrock API calls with CloudTrail](https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html)
 - [Human approval in AWS Step Functions](https://docs.aws.amazon.com/step-functions/latest/dg/tutorial-human-approval.html)
 
-For the product principles behind bounded execution, see the [Taskflo AI case study](/work/taskflo/) and [book a free intro call](/call/).
+For the product principles behind bounded execution, see the [Taskflo AI case study](/work/taskflo/) and [connect with me](/connect/).

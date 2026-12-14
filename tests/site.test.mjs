@@ -241,8 +241,20 @@ test('core navigation, calls to action and Markdown alternates are present', asy
     ...workSlugs.map(slug => `work/${slug}/index.html`),
     ...noteSlugs.map(slug => `notes/${slug}/index.html`),
   ]) assert((await output(path)).includes('type="text/markdown"'), `Missing Markdown alternate: ${path}`);
-  assert((await output('index.html')).includes('Book a free intro call'));
-  assert((await output('call/index.html')).includes('https://cal.com/ipranjal/intro'));
+  assert((await output('index.html')).includes('Connect with me'));
+  assert((await output('call/index.html')).includes('0;url=/connect/'));
+  assert((await output('connect/index.html')).includes('https://cal.com/ipranjal/intro'));
+});
+
+test('contact labels and destinations are consistent across generated pages', async () => {
+  const files = await readdir('dist', { recursive: true });
+  for (const file of files.filter(file => file.endsWith('.html'))) {
+    const html = await output(file);
+    assert(!/book a free intro call/i.test(html), `Old contact label in ${file}`);
+    for (const [, href] of html.matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>\s*Connect with me\b/gi)) {
+      assert(['/connect/', '#connect'].includes(href), `${file} links Connect with me to ${href}`);
+    }
+  }
 });
 
 test('home, case studies, Work with me and About stay within copy budgets', async () => {

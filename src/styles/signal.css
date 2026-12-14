@@ -18,7 +18,7 @@
     inset: 0;
     content: '';
     pointer-events: none;
-    background: radial-gradient(400px circle at var(--pointer-x, -100%) var(--pointer-y, -100%), rgb(182 217 252 / 9%), transparent 75%);
+    background: radial-gradient(360px circle at var(--pointer-x, -100%) var(--pointer-y, -100%), rgb(164 139 255 / 12%), transparent 75%);
   }
 }
 @media (prefers-reduced-motion: no-preference) {

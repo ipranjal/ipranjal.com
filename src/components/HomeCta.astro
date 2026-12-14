@@ -1,11 +1,8 @@
 ---
-import { site } from '../data/site';
+import ConnectForm from './ConnectForm.astro';
 ---
-<section class="signal-cta global-cta band" aria-labelledby="global-cta-heading">
+<section class="signal-cta global-cta band" id="connect" aria-labelledby="global-cta-heading">
   <h2 id="global-cta-heading">Building something that <span>has to work?</span></h2>
   <p>The first hour is free. You leave with a clear next step either way.</p>
-  <div class="actions">
-    <a class="button" data-magnetic href="/call/">Book a free intro call <span aria-hidden="true">↗</span></a>
-    <a href={`mailto:${site.email}`}>{site.email}</a>
-  </div>
+  <ConnectForm />
 </section>

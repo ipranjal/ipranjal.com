@@ -7,7 +7,7 @@ export const GET: APIRoute = async () => {
   const [writing, projects] = await Promise.all([publishedWriting(), workPages()]);
   const buildDate = new Date().toISOString().slice(0, 10);
   const routes = [
-    ...['/', '/work/', '/work-with-me/', '/about/', '/notes/', '/research/', '/agents/', '/privacy/']
+    ...['/', '/work/', '/work-with-me/', '/connect/', '/about/', '/notes/', '/research/', '/agents/', '/privacy/']
       .map(path => ({ path, lastmod: buildDate })),
     ...projects.map(project => ({
       path: `/work/${project.data.slug ?? project.id}/`,
