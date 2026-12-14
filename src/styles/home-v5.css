@@ -36,6 +36,8 @@ body[data-home='true'] .signal-home { overflow: clip; }
   font-size: .75rem; line-height: 1.4;
 }
 .orbit-card strong { font-family: Syne, sans-serif; font-size: 1rem; }
+.orbit-checks { display: grid; grid-template-columns: repeat(2, auto); gap: .15rem .5rem; }
+.orbit-checks b { display: inline-block; }
 .orbit-taskflo { left: -12%; top: 16%; transform: rotate(-5deg); }
 .orbit-corpus { right: -3%; bottom: 12%; background: #411d13; transform: rotate(4deg); }
 .orbit-corpus strong span { color: var(--corpusvision); }
@@ -59,7 +61,7 @@ body[data-home='true'] .signal-home { overflow: clip; }
 .company-card { min-width: 0; overflow: hidden; border-radius: var(--card-radius); padding: clamp(1.5rem, 3vw, 2.5rem); color: white; background: var(--taskflo); }
 .company-corpus { color: var(--bg); background: var(--corpusvision); }
 .company-label, .company-status { font: 500 .7rem/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
-.company-card h3 { margin-top: 1.5rem; font-size: clamp(2.5rem, 4vw, 4rem); font-weight: 800; line-height: 1; }
+.company-card h3 { margin-top: 1.5rem; font-size: clamp(1.5rem, 2.5vw, 2.3rem); overflow-wrap: anywhere; font-weight: 800; line-height: 1; }
 .company-card h4 { max-width: 20ch; margin: 1.1rem 0; font: 700 clamp(1.4rem, 2.5vw, 2rem)/1.15 Syne, sans-serif; }
 .company-card p:not(.company-label, .company-status) { max-width: 48ch; font-size: 1.05rem; }
 .company-copy { position: relative; }
@@ -90,7 +92,7 @@ body[data-home='true'] .signal-home { overflow: clip; }
 .signal-door h3 { max-width: 10ch; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1; font-weight: 800; }
 .signal-door p { margin-top: 1rem; font-size: 1.1rem; }
 .signal-door > span { margin-top: auto; font-size: 2rem; }
-.signal-home .selected-work-grid { gap: 1.5rem !important; }
+.signal-home .selected-work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem !important; }
 .signal-home .work-grid .work-card {
   position: relative; overflow: hidden; display: flex; flex-direction: column;
   padding: 0 !important; gap: 0 !important; border-radius: var(--card-radius);
@@ -102,7 +104,7 @@ body[data-home='true'] .signal-home { overflow: clip; }
 .signal-home .work-card[data-project='2xcrypto'] { --card-bg: #f5b700; }
 .signal-home .work-card[data-project='bakbak'] { --card-bg: #ff5e5b; }
 .signal-home .work-card[data-project='ordercoro'] { --card-bg: #ff8000; }
-.signal-home .work-grid .work-card-large { grid-column: span 2; }
+.signal-home .work-grid .work-card-large { grid-column: span 2 !important; }
 .signal-home .work-grid .work-card .device-frame { width: 100%; border-radius: 0; background: none; }
 .signal-home .work-grid .work-card .device-frame img { width: 100%; border-radius: 0; }
 .signal-home .work-card .work-card-copy { width: 100%; padding: clamp(1.5rem, 3vw, 2.5rem); }
@@ -116,9 +118,9 @@ body[data-home='true'] .signal-home { overflow: clip; }
 .work-signature svg { width: 100%; }
 .signal-home .selected-work > .text-link, .signal-notes > .text-link { margin-top: 2rem; }
 .signal-method ol { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); }
-.signal-method li { display: grid; grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 1fr) 2rem; gap: 1rem; align-items: center; padding: 2rem 0; border-bottom: 1px solid var(--rule); position: relative; }
+.signal-method li { display: grid; grid-template-columns: 3rem minmax(0, 1.15fr) minmax(0, .85fr) 2rem; gap: 1rem; align-items: center; padding: 2rem 0; border-bottom: 1px solid var(--rule); position: relative; }
 .method-number { color: var(--link); font: .75rem var(--mono); }
-.signal-method h3 { font-size: clamp(2.5rem, 5vw, 5rem); font-weight: 800; transition: transform 200ms var(--ease); }
+.signal-method h3 { font-size: clamp(2rem, 4vw, 4rem); font-weight: 800; transition: transform 200ms var(--ease); }
 .signal-method li p { color: var(--muted); font-size: 1.05rem; }
 .method-arrow { font-size: 1.5rem; }
 .signal-note-list { border-top: 1px solid var(--rule); }
@@ -157,6 +159,9 @@ body[data-home='true'] .signal-home { overflow: clip; }
   .signal-note:hover .signal-note-preview { opacity: 1; transform: translateY(-50%) rotate(3deg); }
   @keyframes signal-signature { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 }
+@media (min-width: 851px) {
+  .signal-hero h1 { font-size: min(var(--display-hero), 5.7vw); }
+}
 @media (max-width: 850px) {
   .signal-home .signal-hero { grid-template-columns: 1fr; gap: 2rem; }
   .signal-hero-art { width: min(80%, 420px); margin-inline: auto; }
@@ -167,10 +172,12 @@ body[data-home='true'] .signal-home { overflow: clip; }
   .method-arrow { grid-column: 3; grid-row: 1; }
 }
 @media (max-width: 680px) {
-  .signal-home .work-grid .work-card-large { grid-column: auto; }
+  .signal-home .selected-work-grid { grid-template-columns: 1fr; }
+  .signal-home .work-grid .work-card-large { grid-column: auto !important; }
 }
 @media (max-width: 480px) {
   .signal-hero h1 { font-size: clamp(3.2rem, 13vw, 4.5rem); }
+  .signal-section-head h2, .signal-doors h2, .signal-cta h2 { font-size: clamp(2.35rem, 10vw, 2.75rem); }
   .signal-hero-art { width: 78%; }
   .orbit-card { font-size: .65rem; padding: .65rem; }
   .orbit-card strong { font-size: .8rem; }

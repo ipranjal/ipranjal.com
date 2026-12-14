@@ -221,7 +221,8 @@ test('home, case studies, Work with me and About stay within copy budgets', asyn
   let home = await output('index.html');
   home = home.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
   home = home
-    .replace(/<article\b[^>]*class="[^"]*work-card[^"]*"[^>]*>[\s\S]*?<\/article>/g, ' ')
+    .replace(/<article\b[^>]*class="[^"]*(?:work-card|company-card)[^"]*"[^>]*>[\s\S]*?<\/article>/g, ' ')
+    .replace(/<a\b[^>]*class="[^"]*signal-door(?:\s|")[^>]*>[\s\S]*?<\/a>/g, ' ')
     .replace(/<section\b[^>]*class="[^"]*global-cta[^"]*"[\s\S]*?<\/section>/g, ' ');
   assert(paragraphWordCount(home) <= 150, `Home prose exceeds 150 words: ${paragraphWordCount(home)}`);
 

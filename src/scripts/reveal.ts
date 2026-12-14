@@ -9,6 +9,7 @@ const SELECTORS = [
 
 function init() {
   const root = document.documentElement;
+  if (document.body.dataset.home === 'true') return;
   if (!root.classList.contains('motion-ok') || !('IntersectionObserver' in window)) {
     root.classList.remove('motion-ok');
     return;

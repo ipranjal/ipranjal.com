@@ -5,9 +5,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function initMotion(): () => void {
   const media = gsap.matchMedia();
-  const cleanups: (() => void)[] = [];
-
   media.add('(prefers-reduced-motion: no-preference)', () => {
+    const cleanups: (() => void)[] = [];
     gsap.utils.toArray<HTMLElement>('[data-rise]').forEach(element => {
       gsap.from(element, {
         y: 18, duration: 0.28, ease: 'power2.out', immediateRender: false,
@@ -23,7 +22,7 @@ export function initMotion(): () => void {
     });
 
     gsap.utils.toArray<HTMLElement>('[data-check-row]').forEach(row => {
-      gsap.from(row.querySelectorAll('li span'), {
+      gsap.from(row.querySelectorAll('li span, [data-check]'), {
         scale: 0.9, y: 6, duration: 0.28, stagger: 0.12, ease: 'back.out(1.2)',
         scrollTrigger: { trigger: row, start: 'top 90%', once: true },
       });
@@ -80,13 +79,16 @@ export function initMotion(): () => void {
         region?.removeEventListener('pointerleave', normal);
       });
     });
+    return () => cleanups.forEach(cleanup => cleanup());
   });
 
   media.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', () => {
+    const sections: HTMLElement[] = [];
     gsap.utils.toArray<HTMLElement>('[data-story]').forEach(section => {
       const track = section.querySelector<HTMLElement>('[data-story-track]');
       if (!track) return;
       section.classList.add('is-pinned');
+      sections.push(section);
       const distance = () => Math.max(0, track.scrollWidth - section.clientWidth);
       gsap.to(track, {
         x: () => -distance(), ease: 'none',
@@ -95,11 +97,12 @@ export function initMotion(): () => void {
           pin: true, scrub: 1, invalidateOnRefresh: true,
         },
       });
-      cleanups.push(() => section.classList.remove('is-pinned'));
     });
+    return () => sections.forEach(section => section.classList.remove('is-pinned'));
   });
 
   media.add('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
+    const cleanups: (() => void)[] = [];
     document.querySelectorAll<HTMLElement>('[data-hero-art]').forEach(art => {
       const cards = art.querySelectorAll<HTMLElement>('[data-parallax]');
       const move = (event: PointerEvent) => {
@@ -133,6 +136,7 @@ export function initMotion(): () => void {
         element.removeEventListener('pointerleave', reset);
       });
     });
+    return () => cleanups.forEach(cleanup => cleanup());
   });
 
   const refresh = () => ScrollTrigger.refresh();
@@ -140,7 +144,6 @@ export function initMotion(): () => void {
   window.addEventListener('load', refresh, { once: true });
   return () => {
     window.removeEventListener('load', refresh);
-    cleanups.forEach(cleanup => cleanup());
     media.revert();
   };
 }

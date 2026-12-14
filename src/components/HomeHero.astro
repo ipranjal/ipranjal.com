@@ -30,8 +30,9 @@ const words = ['I', 'build', 'AI', 'systems', 'that', 'survive'];
     <div class="portrait-arrow"><SwooshArrow /></div>
     <div class="orbit-card orbit-taskflo" data-parallax="-1">
       <strong>Taskflo AI</strong>
-      <span>Authorise ✓ &nbsp; Comply ✓</span>
-      <span>Execute ✓ &nbsp; Attest ✓</span>
+      <div class="orbit-checks" data-check-row>
+        {['Authorise', 'Comply', 'Execute', 'Attest'].map(label => <span>{label} <b data-check>✓</b></span>)}
+      </div>
     </div>
     <div class="orbit-card orbit-corpus" data-parallax="1">
       <strong><span aria-hidden="true">✦</span> Corpusvision</strong>
