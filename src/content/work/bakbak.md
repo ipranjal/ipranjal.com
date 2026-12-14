@@ -37,6 +37,6 @@ outcomes:
     label: "Indian languages"
 draft: false
 hero:
-  image: ../../assets/work/bakbak/hero.png
+  image: ../../assets/work/bakbak/cover.png
   alt: "BakBak nearby feed, group conversation and chat on three phones against a coral background"
 ---

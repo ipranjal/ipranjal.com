@@ -30,6 +30,6 @@ whatIDid:
 outcomes: []
 draft: false
 hero:
-  image: ../../assets/work/insurance-ai-workflows/hero.png
+  image: ../../assets/work/insurance-ai-workflows/cover.png
   alt: "Illustrative UI for an insurance brokerage workflow, showing an inbox and human approval on a laptop against a violet background"
 ---

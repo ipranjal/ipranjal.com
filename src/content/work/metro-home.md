@@ -14,6 +14,6 @@ whatIDid:
   - "Firebase for accounts and sync."
   - "Google Nest support."
 hero:
-  image: ../../assets/work/metro-home/hero.png
+  image: ../../assets/work/metro-home/cover.png
   alt: "Metro Home room controls and PIN-locked vault on three phones against a teal background"
 ---

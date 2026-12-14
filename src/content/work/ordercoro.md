@@ -38,6 +38,6 @@ outcomes:
     label: "Opened India-wide"
 draft: false
 hero:
-  image: ../../assets/work/ordercoro/hero.png
+  image: ../../assets/work/ordercoro/cover.png
   alt: "CORO customer, shop, delivery and supplier app screens on four phones against an orange background"
 ---

@@ -12,6 +12,6 @@ whatIDid:
   - "A Laravel backend and admin."
   - "Service booking and time slots."
 hero:
-  image: ../../assets/work/on-wheels/hero.png
+  image: ../../assets/work/on-wheels/cover.png
   alt: "On Wheels bike service and appointment booking screens on two phones against a red background"
 ---

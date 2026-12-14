@@ -118,10 +118,10 @@ test('every work project declares a maker shot with the approved alt text', asyn
   ];
   for (const name of names) {
     const source = await readFile(`src/content/work/${name}.md`, 'utf8');
-    assert.match(source, /hero:\s*\n\s+image: \.\.\/\.\.\/assets\/work\/[^/]+\/hero\.png/);
+    assert.match(source, /hero:\s*\n\s+image: \.\.\/\.\.\/assets\/work\/[^/]+\/cover\.png/);
     assert.doesNotMatch(source, /^\s+(?:framed|device):/m);
     const heroBlock = source.match(/^hero:\s*\n((?:\s+.*\n)*)/m)?.[1] ?? '';
-    const imageSlug = heroBlock.match(/image: \.\.\/\.\.\/assets\/work\/([^/]+)\/hero\.png/)?.[1];
+    const imageSlug = heroBlock.match(/image: \.\.\/\.\.\/assets\/work\/([^/]+)\/cover\.png/)?.[1];
     const alt = heroBlock.match(/^\s+alt: "(.*)"$/m)?.[1]?.replace(/\\"/g, '"');
     assert(imageSlug && approvedAlts.has(imageSlug), `Missing approved alt text in IMAGES.md: ${name}`);
     assert.equal(alt, approvedAlts.get(imageSlug), `Hero alt differs from IMAGES.md: ${name}`);

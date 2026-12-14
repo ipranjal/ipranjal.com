@@ -34,6 +34,6 @@ whatIDid:
 outcomes: []
 draft: false
 hero:
-  image: ../../assets/work/2xcrypto/hero.png
+  image: ../../assets/work/2xcrypto/cover.png
   alt: "2xCrypto trading chart and order book on a laptop with a phone wallet, against a yellow background"
 ---

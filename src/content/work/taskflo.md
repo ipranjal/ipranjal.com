@@ -44,6 +44,6 @@ outcomes:
 status: "In development"
 draft: false
 hero:
-  image: ../../assets/work/taskflo/hero.png
+  image: ../../assets/work/taskflo/cover.png
   alt: "Taskflo Studio workflow canvas and audit log on a laptop and phone, against an indigo background with doodles"
 ---

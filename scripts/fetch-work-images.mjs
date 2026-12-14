@@ -29,7 +29,7 @@ try {
     if (metadata.format !== 'png' || metadata.width !== 2688 || metadata.height !== 1520) {
       throw new Error(`${slug}: expected a 2688x1520 PNG`);
     }
-    downloads.push({ path: new URL(`../src/assets/work/${slug}/hero.png`, import.meta.url), body });
+    downloads.push({ path: new URL(`../src/assets/work/${slug}/cover.png`, import.meta.url), body });
   }
   const doodles = await page.request.get(base + 'hf_20261214_185331_2e53751f-10e2-4208-a3e7-a29b15bc1578.svg');
   if (!doodles.ok()) throw new Error(`doodles: HTTP ${doodles.status()}`);

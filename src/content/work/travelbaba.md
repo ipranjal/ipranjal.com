@@ -32,6 +32,6 @@ whatIDid:
 outcomes: []
 draft: false
 hero:
-  image: ../../assets/work/travelbaba/hero.png
+  image: ../../assets/work/travelbaba/cover.png
   alt: "TravelBaba itinerary and route map on a laptop, with itinerary creation on a phone against a blue background"
 ---

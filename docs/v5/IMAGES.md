@@ -1,6 +1,6 @@
 # V5 image inventory
 
-The maker-shot sources are at `https://d8j0ntlcm91z4.cloudfront.net/user_3IBcqhZ6vyuJuM1RRt1XwgPlpMX/`. Run `node scripts/fetch-work-images.mjs` to download them using Playwright. Astro optimizes these 2688 × 1520 PNGs for cards, case studies and social previews.
+The maker-shot sources are at `https://d8j0ntlcm91z4.cloudfront.net/user_3IBcqhZ6vyuJuM1RRt1XwgPlpMX/`. Run `node scripts/fetch-work-images.mjs` to download them using Playwright. Each lives at `src/assets/work/<slug>/cover.png`; Astro optimizes these 2688 × 1520 PNGs for cards, case studies and social previews.
 
 | Slug | Source file | Use | Alt text |
 |---|---|---|---|

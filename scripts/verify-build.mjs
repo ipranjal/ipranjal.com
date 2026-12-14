@@ -69,6 +69,11 @@ function outputPath(pathname) {
 
 export async function verifyBuild(directory = 'dist') {
   const root = resolve(directory);
+  for (const entry of await readdir('src/assets/work', { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const files = await readdir(resolve('src/assets/work', entry.name));
+    assert(!files.includes('hero.png'), `Stale work image path: src/assets/work/${entry.name}/hero.png`);
+  }
   const workSourceDirectory = resolve('src/content/work');
   for (const name of await readdir(workSourceDirectory)) {
     if (!name.endsWith('.md')) continue;

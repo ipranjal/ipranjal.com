@@ -44,5 +44,5 @@ const result = await sharp(background).composite([
   { input: doodle('sparkle-burst', '1110 100 210 210', 170, 170), left: 2400, top: 150 },
   { input: doodle('wavy-line', '590 480 290 100', 260, 90), left: 2150, top: 1300 },
 ]).png().toBuffer();
-await writeFile(new URL('../src/assets/work/corpusvision/hero.png', import.meta.url), result);
+await writeFile(new URL('../src/assets/work/corpusvision/cover.png', import.meta.url), result);
 console.log(`Created Corpusvision maker shot from ${source}`);

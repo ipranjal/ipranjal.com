@@ -36,6 +36,6 @@ whatIDid:
 outcomes: []
 draft: false
 hero:
-  image: ../../assets/work/clinical-study-portal/hero.png
+  image: ../../assets/work/clinical-study-portal/cover.png
   alt: "Illustrative UI for a clinical study pre-enrollment dashboard on a laptop and screening form on a phone against a teal background"
 ---

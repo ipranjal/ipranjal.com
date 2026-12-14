@@ -40,6 +40,6 @@ whatIDid:
 outcomes: []
 draft: false
 hero:
-  image: ../../assets/work/corpusvision/hero.png
+  image: ../../assets/work/corpusvision/cover.png
   alt: "Corpusvision home page on a laptop against an orange blueprint background with white doodles"
 ---

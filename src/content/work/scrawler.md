@@ -12,6 +12,6 @@ overview: "Scrawler Labs is an open-source PHP framework and its packages, built
 whatIDid:
   - "Created Scrawler."
 hero:
-  image: ../../assets/work/scrawler/hero.png
+  image: ../../assets/work/scrawler/cover.png
   alt: "Scrawler PHP code and terminal on a laptop against a violet background with doodles"
 ---
