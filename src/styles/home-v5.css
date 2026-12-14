@@ -70,12 +70,13 @@ body[data-home='true'] .signal-home { overflow: clip; }
 .company-checks li span { display: inline-block; }
 .company-check-doodle { position: absolute; width: 3rem; right: 0; bottom: -.5rem; }
 .company-check-doodle svg { width: 100%; }
-.company-card > img { width: 100%; border-radius: 1rem; margin-top: 1.5rem; }
+.company-card > img { width: 85%; border-radius: 1rem; margin-top: 1.5rem; }
 .company-view { margin-top: .75rem; }
 .company-view-toggle { display: inline-flex; gap: .6rem; align-items: center; min-height: 44px; padding: .3rem 0; border: 0; background: transparent; color: inherit; font: 600 .85rem/1.4 'IBM Plex Sans', sans-serif; text-decoration: underline; cursor: pointer; list-style: none; }
 .company-view-toggle::-webkit-details-marker { display: none; }
 .company-view img { width: 100%; margin-top: .5rem; border-radius: 1rem; }
-.company-card:has(.company-expanded) > img { display: none; }
+.company-card:has(.company-expanded, details.company-view[open]) > img,
+.company-card:has(.company-expanded, details.company-view[open]) .company-copy { display: none; }
 .company-links { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 1rem; }
 .company-links a { color: inherit; font-weight: 600; text-decoration-thickness: 1px; }
 .company-status { margin-top: 1.5rem; }
