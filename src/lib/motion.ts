@@ -51,11 +51,12 @@ export function initMotion(): () => void {
     });
 
     gsap.utils.toArray<HTMLElement>('[data-marquee-track]').forEach(track => {
+      const region = track.parentElement;
+      region?.classList.add('is-animated');
       const animation = track.animate(
         [{ transform: 'translateX(0)' }, { transform: 'translateX(-50%)' }],
         { duration: 45000, iterations: Infinity, easing: 'linear' },
       );
-      const region = track.parentElement;
       const slow = () => { animation.updatePlaybackRate(0.33); };
       const normal = () => { animation.updatePlaybackRate(1); };
       region?.addEventListener('pointerenter', slow);
@@ -66,6 +67,7 @@ export function initMotion(): () => void {
       observer.observe(track);
       cleanups.push(() => {
         animation.cancel();
+        region?.classList.remove('is-animated');
         observer.disconnect();
         region?.removeEventListener('pointerenter', slow);
         region?.removeEventListener('pointerleave', normal);
@@ -89,6 +91,19 @@ export function initMotion(): () => void {
   });
 
   media.add('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
+    document.querySelectorAll<HTMLElement>('[data-hero-art]').forEach(art => {
+      const cards = art.querySelectorAll<HTMLElement>('[data-parallax]');
+      const move = (event: PointerEvent) => {
+        const bounds = art.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+        const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+        cards.forEach(card => gsap.to(card, { x: x * 12 * Number(card.dataset.parallax), y: y * 12 * Number(card.dataset.parallax), duration: 0.3, overwrite: true }));
+      };
+      const reset = () => gsap.to(cards, { x: 0, y: 0, duration: 0.3, overwrite: true });
+      art.addEventListener('pointermove', move);
+      art.addEventListener('pointerleave', reset);
+      cleanups.push(() => { art.removeEventListener('pointermove', move); art.removeEventListener('pointerleave', reset); });
+    });
     document.querySelectorAll<HTMLElement>('[data-magnetic], [data-tilt], [data-spotlight]').forEach(element => {
       const move = (event: PointerEvent) => {
         const bounds = element.getBoundingClientRect();

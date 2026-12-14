@@ -15,7 +15,6 @@ export const navigation = [
   { label: 'Work with me', href: '/work-with-me/' },
   { label: 'About', href: '/about/' },
   { label: 'Notes', href: '/notes/' },
-  { label: 'Research', href: '/research/' },
 ];
 
 export const stats = [

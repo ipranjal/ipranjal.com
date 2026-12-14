@@ -1,6 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Portrait from '../components/Portrait.astro';
+import HomeHero from '../components/HomeHero.astro';
+import HomeMarquee from '../components/HomeMarquee.astro';
+import '../styles/home-v5.css';
 import Method from '../components/Method.astro';
 import Illustration from '../components/Illustration.astro';
 import TaskfloShowcase from '../components/TaskfloShowcase.astro';
@@ -16,19 +18,9 @@ const notes = (await publishedWriting()).slice(0, 3);
 ---
 <Layout title="Pranjal Pandey | AI systems builder"
   description="I design and build AI systems that ship: agent workflows, AI products and the platforms underneath them." home markdownHref="/index.md">
-  <div class="wrap section-frame">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow">00 / PRANJAL PANDEY</p>
-        <h1 id="hero-title">I build AI systems that survive <span>Monday morning.</span></h1>
-        <p class="lead">AI workflows, agents and products, from architecture to production.</p>
-        <div class="actions">
-          <a class="button" href="/call/">Book a free intro call <span aria-hidden="true">&#8599;</span></a>
-          <a class="button button-secondary" href="/work/">See my work <span aria-hidden="true">&#8594;</span></a>
-        </div>
-      </div>
-      <Portrait hero />
-    </section>
+  <div class="wrap section-frame signal-home">
+    <HomeHero />
+    <HomeMarquee />
 
     <section class="section" aria-label="Proof at a glance">
       <StatTiles items={stats} ariaLabel="Proof at a glance" />
@@ -93,6 +85,8 @@ const notes = (await publishedWriting()).slice(0, 3);
     </section>
   </div>
   <script>
-    import '../scripts/home';
+    import { initMotion } from '../lib/motion';
+    const cleanup = initMotion();
+    window.addEventListener('pagehide', cleanup, { once: true });
   </script>
 </Layout>
