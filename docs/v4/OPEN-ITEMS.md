@@ -13,7 +13,9 @@
 | CORO (Ordercoro) | Confirm app years (separate from 2017 architecture), flows built, backend stack, public stats, founder quote and phone screens for ordering and khata. |
 | Clinical-study portal (PureSoftware) | Confirm dates, stack, problem and permission to name uMotif or show screens. Current public title is anonymised. |
 | Insurance work (anonymised) | Confirm permission for anonymised architecture diagrams; verify workflow features and whether each describes delivered work or a reference design. Use only de-identified extraction examples. |
-| Corpusvision | Provide the list or approved logos of client apps represented by the portfolio image. |
+| Corpusvision | Confirm title: Founder or Co-founder & CTO. Confirm the current-company case-study facts. Provide the list or approved logos of client apps represented by the portfolio image. |
+| Metro Home | Confirm role and year. |
+| On Wheels | Confirm role and year. |
 
 ## Notes and publishing
 
