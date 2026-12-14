@@ -10,7 +10,7 @@ role: "Built the document analyzers"
 stack:
   - "Azure Content Understanding"
 featured: true
-order: 2
+order: 3
 hasPage: true
 overview: "Insurance work runs on documents. I built Azure Content Understanding analyzers that turn insurance documents into structured fields that other systems can use."
 problem: "Key data is locked inside PDFs, scans and attachments that people retype by hand."
@@ -34,7 +34,7 @@ outcomes: []
 draft: false
 hero:
   image: ../../assets/work/insurance-document-extraction/hero.png
-  alt: "Insurance documents flowing through a scan into structured data fields and a table"
+  alt: "Illustrative insurance document extraction interface with a policy and extracted fields"
   device: laptop
   framed: true
 ---

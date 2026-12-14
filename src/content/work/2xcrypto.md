@@ -10,7 +10,7 @@ role: "Technical head"
 stack:
   - "AWS"
 featured: true
-order: 4
+order: 6
 hasPage: true
 overview: "2xCrypto is a cryptocurrency exchange. As technical head I built it end to end: the trading platform, the AWS infrastructure under it, and custom wallet infrastructure for deposits and withdrawals."
 problem: "An exchange has to match orders correctly and keep money safe, under heavy market load."

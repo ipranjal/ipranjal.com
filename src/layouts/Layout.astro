@@ -51,6 +51,10 @@ const person = {
   url: site.url,
   email: `mailto:${site.email}`,
   jobTitle: 'AI systems builder · Founder, Taskflo AI',
+  founderOf: [
+    { '@type': 'Organization', name: 'Taskflo AI', url: site.taskflo },
+    { '@type': 'Organization', name: 'Corpusvision Technologies', url: site.corpusvision },
+  ],
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Indian Institute of Technology Jodhpur' },
   sameAs: [site.linkedin, site.github, site.scholar],
   knowsAbout: ['Document intelligence', 'Agentic AI', 'AI architecture', 'AWS', 'Azure', 'Multi-agent systems'],
@@ -155,7 +159,7 @@ const isCurrent = (href: string) => {
         <div class="footer-identity"><a class="brand" href="/" aria-label="Pranjal Pandey home"><span class="brand-mark">PP<span>/</span></span></a><p>Pranjal Pandey<br /><span>Written by a human. Readable by agents.</span></p></div>
         <div class="footer-links">
           {!minimal && <nav aria-label="Explore"><h2>Explore</h2><a href="/work/">Work</a><a href="/work-with-me/">Work with me</a><a href="/about/">About</a><a href="/notes/">Notes</a><a href="/research/">Research</a><a href="/agents/">For AI agents</a></nav>}
-          <nav aria-label="Connect"><h2>Connect</h2><a href={site.taskflo}>Taskflo AI <span aria-hidden="true">&#8599;</span></a><a href={site.linkedin}>LinkedIn <span aria-hidden="true">&#8599;</span></a><a href={site.github}>GitHub <span aria-hidden="true">&#8599;</span></a><a href={`mailto:${site.email}`}>{site.email}</a></nav>
+          <nav aria-label="Connect"><h2>Connect</h2><a href={site.taskflo}>Taskflo AI <span aria-hidden="true">&#8599;</span></a><a href={site.corpusvision}>Corpusvision <span aria-hidden="true">&#8599;</span></a><a href={site.linkedin}>LinkedIn <span aria-hidden="true">&#8599;</span></a><a href={site.github}>GitHub <span aria-hidden="true">&#8599;</span></a><a href={`mailto:${site.email}`}>{site.email}</a></nav>
         </div>
       </div>
       <p class="colophon"><a href="/privacy/">Privacy</a><span>© 2026</span></p>

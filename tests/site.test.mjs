@@ -6,6 +6,7 @@ import { featuredProjectHasHero, localTarget, verifyBuild } from '../scripts/ver
 const workSlugs = [
   'taskflo', 'travelbaba', '2xcrypto', 'bakbak', 'ordercoro',
   'clinical-study-portal', 'insurance-ai-workflows', 'insurance-document-extraction', 'corpusvision',
+  'metro-home', 'on-wheels', 'scrawler',
 ];
 const noteSlugs = ['optimising-token-usage', 'which-tasks-to-automate-with-ai', 'why-ai-pilots-fail'];
 const draftNoteSlugs = [
@@ -59,13 +60,33 @@ test('build verifier requires hero frontmatter for featured projects', () => {
   assert.equal(featuredProjectHasHero('---\nfeatured: false\n---\n'), true);
 });
 
+test('new projects appear in order without unconfirmed roles or years', async () => {
+  const index = await output('work/index.html');
+  const expected = [
+    'Taskflo AI', 'Corpusvision Technologies', 'Insurance document extraction',
+    'AI workflow platform for a US insurance brokerage', 'TravelBaba', '2xCrypto',
+    'BakBak', 'CORO (Ordercoro)', 'Metro Home', 'On Wheels',
+    'Clinical study pre-enrollment portal', 'Scrawler',
+  ];
+  const cards = [...index.matchAll(/<article\b[^>]*data-work-card[\s\S]*?<\/article>/g)].map(([card]) => visibleText(card));
+  assert.equal(cards.length, expected.length);
+  expected.forEach((title, index) => assert(cards[index].includes(title), `Unexpected project at ${index + 1}`));
+  for (const slug of ['metro-home', 'on-wheels']) {
+    const markdown = await output(`work/${slug}.md`);
+    assert(!markdown.includes('**Role:**'));
+    assert(!markdown.includes('**Years:**'));
+    assert.match(markdown, /https:\/\/www\.youtube\.com\/shorts\//);
+  }
+});
+
 test('every work project declares a framed hero with the approved alt text', async () => {
-  const guide = await readFile('docs/v4/IMAGES.md', 'utf8');
+  const guide = await readFile('docs/v5/IMAGES.md', 'utf8');
   const approvedAlts = new Map([...guide.matchAll(/^\| `([^`]+)` \| [^|]+ \| [^|]+ \| (.+) \|$/gm)]
     .map(([, slug, alt]) => [slug, alt]));
   const names = [
     'taskflo', 'travelbaba', '2xcrypto', 'bakbak', 'ordercoro',
     'clinical-study-portal', 'insurance-ai-workflows', 'insurance-document-extraction', 'corpusvision',
+    'metro-home', 'on-wheels', 'scrawler',
   ];
   for (const name of names) {
     const source = await readFile(`src/content/work/${name}.md`, 'utf8');
@@ -95,10 +116,14 @@ test('all case studies have complete sections and captions, while new notes stay
 
   for (const slug of workSlugs) {
     const html = await output(`work/${slug}/index.html`);
-    for (const marker of ['overview-title', 'features-title', 'architecture-title', 'work-done-title', 'next-project-title']) {
+    const markers = ['overview-title', 'work-done-title', 'next-project-title'];
+    if (!['metro-home', 'on-wheels', 'scrawler'].includes(slug)) markers.push('features-title', 'architecture-title');
+    for (const marker of markers) {
       assert(html.includes(`id="${marker}"`), `Missing ${marker} in ${slug}`);
     }
-    assert.match(html, /<figcaption class="architecture-caption">[^<]+<\/figcaption>/, `Missing diagram caption in ${slug}`);
+    if (!['metro-home', 'on-wheels', 'scrawler'].includes(slug)) {
+      assert.match(html, /<figcaption class="architecture-caption">[^<]+<\/figcaption>/, `Missing diagram caption in ${slug}`);
+    }
   }
   assert(!(await output('work/2xcrypto/index.html')).includes('https://2xcrypto.com'));
 

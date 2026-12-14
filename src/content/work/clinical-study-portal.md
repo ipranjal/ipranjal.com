@@ -13,7 +13,7 @@ stack:
   - "Go"
   - "PHP"
 featured: false
-order: 7
+order: 11
 hasPage: true
 overview: "A pre-enrollment portal for a clinical-study platform. Prospective participants learn about a study and answer pre-screening questions before site review."
 problem: "Studies need the right participants, and finding them by hand is slow."
@@ -35,8 +35,8 @@ whatIDid:
 outcomes: []
 draft: false
 hero:
-  image: ../../assets/work/umotif/hero.png
-  alt: "A clinical-study enrollment dashboard with a step tracker, eligibility checks and a funnel"
+  image: ../../assets/work/clinical-study-portal/hero.png
+  alt: "Illustrative clinical-study pre-enrollment dashboard and screening form"
   device: laptop
   framed: true
 ---

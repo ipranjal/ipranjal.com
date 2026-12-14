@@ -11,7 +11,7 @@ url: https://ordercoro.com
 stack:
   - "Flutter"
 featured: true
-order: 6
+order: 8
 hasPage: true
 overview: "CORO is a zero-commission ordering platform for tea, coffee and quick meals from nearby caf\u00e9s. It started at a business park in suburban Mumbai and opened to merchants across India in February 2023."
 problem: "Delivery apps' commissions are too high for small caf\u00e9s and tea stalls."

@@ -33,7 +33,7 @@ const ogImage = await getImage({
 const currentIndex = pages.findIndex(page => page.id === entry.id);
 const nextProject = pages[(currentIndex + 1) % pages.length];
 const facts = [
-  { label: 'Role', value: project.role },
+  ...(project.role ? [{ label: 'Role', value: project.role }] : []),
   ...(project.years ? [{ label: 'Years', value: project.years }] : []),
   { label: 'Industry', value: project.tags[0] ?? project.category },
 ];
@@ -117,14 +117,14 @@ const breadcrumbs = {
       </ol>
     </section>}
 
-    <section class="section" aria-labelledby="architecture-title">
+    {project.architecture && <section class="section" aria-labelledby="architecture-title">
       <div class="section-intro"><div><p class="eyebrow">Architecture</p><h2 id="architecture-title">How it fits together.</h2></div></div>
       <ArchitectureDiagram
         illustration={project.architecture.illustration}
         alt={project.architecture.alt}
         caption={project.architecture.caption}
       />
-    </section>
+    </section>}
 
     {project.whatIDid.length > 0 && <section class="section" aria-labelledby="work-done-title">
       <div class="section-intro"><div><p class="eyebrow">My part</p><h2 id="work-done-title">What I did.</h2></div></div>

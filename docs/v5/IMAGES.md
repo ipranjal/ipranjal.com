@@ -1,0 +1,26 @@
+# V5 image inventory
+
+The maker-shot sources are at `https://d8j0ntlcm91z4.cloudfront.net/user_3IBcqhZ6vyuJuM1RRt1XwgPlpMX/`. Run `node scripts/fetch-work-images.mjs` to download them using Playwright. Astro optimizes these 2688 × 1520 PNGs for cards, case studies and social previews.
+
+| Slug | Source file | Use | Alt text |
+|---|---|---|---|
+| `taskflo` | hf_20261214_185022_0d44032c-482a-4f3f-9a9a-6ae959a4b13a.png | Work card and case study | Taskflo website on a laptop: "The trust layer for enterprise AI agents" with the four-check flow |
+| `insurance-document-extraction` | hf_20261214_185149_361b792a-e9b2-4e27-bdad-bd329368f799.png | Work card and case study | Illustrative insurance document extraction interface with a policy and extracted fields |
+| `travelbaba` | hf_20261214_185149_b421e743-9c81-4d93-93a6-b6e7cd53b1d1.png | Work card and case study | TravelBaba on a laptop: AI platform for travel agents with itinerary previews |
+| `2xcrypto` | hf_20261214_185148_71035d17-b8a1-4151-8e31-688caf7b04c1.png | Work card and case study | A crypto exchange trading screen with a candlestick chart, order book and wallet panel |
+| `bakbak` | hf_20261214_185148_a41556dc-5881-48ef-a924-b6f4bd04289f.png | Work card and case study | BakBak on a laptop and a phone: "Your neighbourhood, finally online" with the nearby feed |
+| `ordercoro` | hf_20261214_185147_29f9703d-5033-4e5a-9f8c-317cee061469.png | Work card and case study | CORO website on a laptop showing the ordering app on three phones |
+| `clinical-study-portal` | hf_20261214_185147_24b99a15-04a1-4bc8-853a-b8a09ce86847.png | Work card and case study | Illustrative clinical-study pre-enrollment dashboard and screening form |
+| `insurance-ai-workflows` | hf_20261214_185148_d7891922-4b56-4d48-a078-278d3eeec116.png | Work card and case study | Illustrative insurance brokerage workflow with an inbox, processing steps and human approval |
+| `metro-home` | hf_20261214_185222_15c69147-35a4-4991-b984-4e25f2cd4908.png | Work card and case study | Illustrative Metro Home screens showing room controls and a PIN-locked vault |
+| `on-wheels` | hf_20261214_185022_ab54422c-5241-4197-b59d-6f75cd9bf328.png | Work card and case study | Illustrative On Wheels screens showing bike services and appointment slots |
+| `scrawler` | hf_20261214_185221_f77a1cf9-177b-4428-85c5-00f473607b6c.png | Work card and case study | Illustrative Scrawler PHP code and terminal on a laptop |
+| `corpusvision` | Local Corpusvision v2 preview, captured by Playwright and composed by `scripts/compose-corpusvision.mjs` | Work card and case study | Corpusvision's home page in a browser window on an orange blueprint background |
+
+The insurance, brokerage and clinical interfaces are illustrative. The insurance extraction image includes Taskflo branding; see the open item before treating it as a product screenshot.
+
+The doodle source is `hf_20261214_185331_2e53751f-10e2-4208-a3e7-a29b15bc1578.svg`, saved at `src/assets/doodles/doodles.svg`. It is not yet split into components.
+
+The existing portrait is `assets/pranjal-theme.png` (source predates v5; home, About and social previews). The seven existing note covers and their SVG sources remain under `src/assets/writing/`; their individual source filenames are recorded in `scripts/fetch-note-banners.mjs`. They are used for note cards and articles, including four unpublished drafts.
+
+Existing diagrams and illustrations remain under `src/illustrations/`; their uses and provenance are documented in `docs/v4/IMAGES.md` and `scripts/diagrams/README.md`.

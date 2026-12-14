@@ -6,8 +6,9 @@ category: Platforms
 tags:
   - "Platforms"
   - "Mobile"
-role: "Founder & CTO"
-years: "2018\u20132022"
+role: "Founder"
+years: "2018\u2013present"
+url: https://corpusvision.com
 stack:
   - "JavaScript"
   - "Node.js"
@@ -15,32 +16,32 @@ stack:
   - "Android"
   - "iOS"
 featured: false
-order: 9
+order: 2
 hasPage: true
-overview: "I started Corpusvision Technologies in Mumbai at 19. For four years we built hybrid Android and iOS apps and platforms for companies across industries. I designed the systems, built the MVPs and ran delivery end to end."
+overview: "A product studio for process automation, agentic workflows, apps and brands. 25+ products shipped from Mumbai and the US."
 problem: "Companies needed apps and platforms shipped fast, without a tech team of their own."
 features:
-  - title: "Hybrid mobile apps"
-    text: "Android and iOS apps from one codebase."
-  - title: "Web platforms"
-    text: "Customer-facing platforms and admin panels."
-  - title: "MVPs"
-    text: "From idea to a first version real users could use."
-  - title: "Shared foundation"
-    text: "A base framework reused across client projects."
+  - title: "Business process automation"
+    text: "Process automation."
+  - title: "Agentic workflows"
+    text: "Agentic workflows."
+  - title: "Application development"
+    text: "Apps and platforms."
+  - title: "Branding and marketing"
+    text: "Brands."
 architecture:
   illustration: arch-corpusvision.svg
   alt: "Client projects went from discovery and architecture to an MVP and launch, building hybrid mobile apps, web platforms and admin panels on a shared base framework."
   caption: "Discovery and architecture fed reusable builds across mobile, web and admin surfaces."
 whatIDid:
-  - "Founded Corpusvision at 19 and ran it as founder and CTO."
+  - "Founded Corpusvision at 19."
   - "Designed the systems, built MVPs and ran delivery end to end."
   - "Built a shared base framework reused across client projects."
 outcomes: []
 draft: false
 hero:
   image: ../../assets/work/corpusvision/hero.png
-  alt: "A set of mobile and tablet apps: social feed, analytics, delivery map and shop"
+  alt: "Corpusvision's home page in a browser window on an orange blueprint background"
   device: laptop
   framed: true
 ---

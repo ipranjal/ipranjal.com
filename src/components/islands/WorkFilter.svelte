@@ -10,8 +10,10 @@
     { value: 'Social', label: 'Social' },
     { value: 'Foodtech', label: 'Foodtech' },
     { value: 'HealthTech', label: 'HealthTech' },
-    { value: 'Enterprise', label: 'Enterprise' },
     { value: 'Platforms', label: 'Platforms' },
+    { value: 'IoT', label: 'IoT' },
+    { value: 'On-demand', label: 'On-demand' },
+    { value: 'Open source', label: 'Open source' },
   ];
 
   let selected = $state('all');

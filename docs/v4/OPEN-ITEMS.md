@@ -16,6 +16,7 @@
 | Corpusvision | Confirm title: Founder or Co-founder & CTO. Confirm the current-company case-study facts. Provide the list or approved logos of client apps represented by the portfolio image. |
 | Metro Home | Confirm role and year. |
 | On Wheels | Confirm role and year. |
+| Insurance document extraction | The supplied illustrative maker shot displays Taskflo branding and an app.taskflo.com address. Confirm it is appropriate for this separate case study or provide a replacement. |
 
 ## Notes and publishing
 
