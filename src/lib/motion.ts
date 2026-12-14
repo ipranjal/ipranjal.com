@@ -114,7 +114,7 @@ export function initMotion(): () => void {
       gsap.to(track, {
         x: () => -distance(), ease: 'none',
         scrollTrigger: {
-          trigger: section, start: 'top top', end: () => `+=${distance() * 0.4}`,
+          trigger: section, start: 'top top', end: () => `+=${distance() * 0.3}`,
           pin: true, scrub: 1, invalidateOnRefresh: true,
         },
       });

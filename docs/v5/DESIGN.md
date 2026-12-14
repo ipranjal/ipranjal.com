@@ -12,6 +12,8 @@ Home hero display is `clamp(48px, 6.2vw, 104px)` and section display is `clamp(4
 
 Styles are organized into `tokens.css`, `base.css`, shared component styles, `work.css`, and `home.css`. At narrow widths the hero accent is horizontally compressed to retain a single line.
 
+On wide screens, How I work and Field notes share an editorial row; they stack on smaller screens. The timeline uses wider stops where needed to keep its dates legible.
+
 ## Motion
 
 Motion is progressive enhancement. Text starts visible, and reduced-motion visitors see static, fully visible content. The blueprint grid and marquee are the only continuous movement. Pointer effects apply only to fine hover-capable pointers.

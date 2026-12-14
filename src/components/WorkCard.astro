@@ -6,18 +6,17 @@ import SparkleBurst from './doodles/SparkleBurst.astro';
 interface Props {
   entry: CollectionEntry<'work'>;
   variant?: 'large' | 'compact';
-  reverse?: boolean;
   priority?: boolean;
   signature?: boolean;
 }
-const { entry, variant = 'compact', reverse = false, priority = false, signature = true } = Astro.props;
+const { entry, variant = 'compact', priority = false, signature = true } = Astro.props;
 const project = entry.data;
 const href = `/work/${project.slug ?? entry.id}/`;
 const hero = project.hero;
 if (!hero) throw new Error(`Missing hero image for work card: ${project.title}`);
 ---
 <article
-  class:list={['work-card', `work-card-${variant}`, { 'work-card-reverse': reverse }]}
+  class:list={['work-card', `work-card-${variant}`]}
   data-work-card
   data-category={project.category}
   data-featured={project.featured ? 'true' : 'false'}
