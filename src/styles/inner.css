@@ -1,0 +1,86 @@
+body:not([data-home]) .global-cta { padding-block: clamp(72px, 9vw, 128px); }
+body:not([data-home]) .page-heading { max-width: none; }
+body:not([data-home]) .page-heading h1 { font-weight: 700; }
+.not-found { max-width: 1360px; }
+.not-found-arrow { width: 110px; color: #a48bff; }
+.education-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.about-intro .portrait img { border: 2px solid #663af3; box-shadow: none; }
+.about-intro > div { display: grid; align-content: center; gap: 24px; }
+
+.case-study { --card-bg: #5850f4; --card-ink: #fff; --diagram-accent: var(--card-bg); }
+.case-study .case-study-hero { position: relative; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 40px; isolation: isolate; color: var(--card-ink); }
+.case-study .case-study-hero::before { position: absolute; z-index: -1; inset: 0; border-radius: 32px; background: var(--card-bg); content: ''; }
+.case-study-hero-copy { min-width: 0; }
+.case-study-hero-copy .page-heading { padding-block: 0 !important; }
+.case-study-hero-copy .page-heading h1 { max-width: none; color: inherit; }
+.case-study-hero-copy .page-heading .eyebrow, .case-study-hero-copy .page-heading .lead { color: inherit; }
+.case-study-hero-copy .text-link { margin-right: 20px; color: inherit; }
+.case-study-visual { min-width: 0; padding-right: 24px; }
+.case-study-image { display: block; width: 100%; aspect-ratio: 2688 / 1520; object-fit: cover; border-radius: 20px; }
+.case-visual-label { margin-top: 8px; font: 12px/1.5 var(--mono); }
+.case-checks { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 12px 0 0; list-style: none; }
+.case-checks li { padding: 6px 10px; border: 1px solid currentColor; border-radius: 999px; font: 12px/1.3 var(--mono); }
+.case-study-strip { display: flex; align-items: start; gap: 24px; }
+.case-study-facts { flex: 1; }
+.case-study-overview { display: block; }
+.case-study-overview h2 { max-width: 22ch; font: 700 clamp(28px, 3.2vw, 40px)/1.15 Syne, sans-serif; }
+.case-study-overview-text { max-width: 68ch; }
+.case-study .architecture-scroll { border-radius: 20px; background: #0b0d1a; }
+.architecture-inline { min-width: 900px; }
+.architecture-inline svg { display: block; width: 100%; height: auto; }
+.case-study-bullets { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.case-study-features li, .case-study-bullets li { --card-bg: #111827; }
+.case-study .case-study-features h3 { font-size: 24px; overflow-wrap: normal; }
+.case-study-bullets li { padding: 24px; }
+.case-study-bullets li::before { content: none; }
+.case-study-bullets li > span { color: var(--link); }
+.case-study-bullets li p { margin-top: 20px; }
+.case-study .stat-value { font: 700 clamp(28px, 4vw, 48px)/1.1 Syne, sans-serif; }
+.next-project .work-grid > .work-card { grid-column: 1 / -1; }
+
+.offer-card:nth-child(1) { background: #663af3; color: white; }
+.offer-card:nth-child(2) { background: #5850f4; color: white; }
+.offer-card:nth-child(3) { background: #111827; color: white; }
+.offer-card:nth-child(3) h3 { color: #d6ff3d; }
+.offer-card p, .offer-card .offer-typical { color: white; }
+.offer-card .offer-includes li { color: white; }
+.offer-card .offer-includes li::before { background: currentColor; }
+.founder-grid { padding: 32px; border-radius: 24px; background: #5850f4; }
+.founder-grid .founder-card { background: #111827; }
+.step-flow-wrap { position: relative; }
+.step-flow-line { position: absolute; top: 24px; left: 0; right: 0; height: 1px; background: var(--stroke-2); }
+.step-flow-line span { display: block; height: 100%; background: var(--link); transform-origin: left center; }
+.motion .step-flow-line span { transform: scaleX(0); }
+.step-flow > li { padding: 0 24px 0 0; border: 0; background: transparent; }
+.step-flow-number { position: relative; display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--link); border-radius: 50%; background: var(--bg); font-size: 14px; }
+.faq details summary::after { width: auto; height: auto; border: 0; color: var(--link); content: '+'; font-size: 24px; transform: none; }
+.faq details[open] summary::after { content: '−'; transform: none; }
+
+.essay .page-heading h1 { max-width: 22ch; font-size: clamp(40px, 5vw, 64px); }
+.essay .fine-print { margin-top: 20px; }
+.essay-body { max-width: 68ch; font: 19px/1.65 'IBM Plex Sans', sans-serif; }
+.essay-body pre { background: #0b0d1a; }
+.essay-body blockquote { margin: 32px 0; padding-left: 24px; border-left: 3px solid #a48bff; }
+.paper-details summary { cursor: pointer; color: var(--link); }
+.paper-details summary::marker { content: ''; }
+.paper-details .paper-summary { margin-bottom: 12px; }
+.paper-details[open] .paper-summary { display: none; }
+.paper-details div { margin-top: 12px; }
+.paper-details p { color: var(--muted); }
+
+@media (min-width: 1024px) {
+  .next-project .work-grid > .work-card { grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr); grid-template-rows: auto; gap: 40px; align-items: center; }
+}
+@media (max-width: 850px) {
+  .case-study .case-study-hero { grid-template-columns: 1fr; }
+  .case-study-visual { padding-right: 0; }
+  .case-study-bullets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .education-grid, .case-study-bullets { grid-template-columns: 1fr; }
+  .case-study-facts { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case-study-hero-copy .page-heading h1 { overflow-wrap: anywhere; }
+  .step-flow-line { display: none; }
+  .step-flow > li { padding: 0; }
+  .founder-grid { padding: 20px; }
+}

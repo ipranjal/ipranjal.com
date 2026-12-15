@@ -5,6 +5,10 @@ import { readFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const axePath = require.resolve('axe-core/axe.min.js');
 
 const root = resolve('dist');
 const mime = {
@@ -327,7 +331,7 @@ test('filtered Work rows stay filled and DPR 2 cards receive sharp images', asyn
   for (const width of [768, 1280, 1440]) {
     const page = await pageAt(width, '/work/');
     try {
-      await page.locator('.work-filter [role=tab]').first().waitFor();
+      await page.locator('.work-filter button[aria-pressed]').first().waitFor();
       await assertFilledRows(page, '.work-grid');
       const card = page.locator('.work-card-compact').first();
       await card.scrollIntoViewIfNeeded();
@@ -336,11 +340,126 @@ test('filtered Work rows stay filled and DPR 2 cards receive sharp images', asyn
       const file = resolve(root, `.${new URL(image.src).pathname}`);
       const metadata = await sharp(file).metadata();
       assert(metadata.width >= image.width * 2, `image ${metadata.width}px is too small for ${image.width}px at DPR 2`);
-      const tabs = page.locator('.work-filter [role=tab]');
-      for (let i = 0; i < await tabs.count(); i++) {
-        await tabs.nth(i).click();
+      const filters = page.locator('.work-filter button[aria-pressed]');
+      for (let i = 0; i < await filters.count(); i++) {
+        await filters.nth(i).click();
         await assertFilledRows(page, '.work-grid');
       }
     } finally { await page.close(); }
   }
+});
+
+test('inner pages align, reflow and load without runtime errors', async () => {
+  const routes = [
+    '/work/', '/work/taskflo/', '/work/corpusvision/', '/work/insurance-document-extraction/',
+    '/work/insurance-ai-workflows/', '/work/travelbaba/', '/work/2xcrypto/', '/work/bakbak/',
+    '/work/ordercoro/', '/work/metro-home/', '/work/on-wheels/', '/work/clinical-study-portal/',
+    '/work/scrawler/', '/about/', '/work-with-me/', '/notes/', '/notes/why-ai-pilots-fail/',
+    '/research/', '/connect/', '/agents/', '/privacy/', '/404.html',
+  ];
+  for (const width of [375, 768, 1280, 1440]) {
+    for (const route of routes) {
+      const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
+      const errors = [];
+      page.on('pageerror', error => errors.push(error.message));
+      page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+      try {
+        await page.goto(`${origin}${route}`, { waitUntil: 'networkidle' });
+        await page.evaluate(() => document.fonts.ready);
+        const geometry = await page.evaluate(() => ({
+          overflow: document.documentElement.scrollWidth - innerWidth,
+          heading: document.querySelector('h1')?.getBoundingClientRect().left,
+          logo: document.querySelector('.brand')?.getBoundingClientRect().left,
+          headingCount: document.querySelectorAll('h1').length,
+        }));
+        assert.equal(geometry.headingCount, 1, `${route} heading count`);
+        assert(geometry.overflow <= 1, `${route} overflows ${geometry.overflow}px at ${width}`);
+        if (width === 1280) assert(Math.abs(geometry.heading - geometry.logo) <= 1, `${route} heading does not align with logo`);
+        assert.deepEqual(errors, [], `${route} console errors at ${width}`);
+      } finally { await page.close(); }
+    }
+  }
+});
+
+test('Work filters reflect URL and browser history', async () => {
+  const page = await pageAt(1280, '/work/?tag=AI');
+  try {
+    const ai = page.getByRole('button', { name: 'AI', exact: true });
+    await ai.waitFor();
+    assert.equal(await ai.getAttribute('aria-pressed'), 'true');
+    assert(await page.locator('.work-card:not([hidden])').count() > 0);
+    assert.equal(await page.locator('.work-card:not([hidden]):not([data-category="AI"])').count(), 0);
+    await page.getByRole('button', { name: 'Fintech', exact: true }).click();
+    assert.equal(new URL(page.url()).searchParams.get('tag'), 'Fintech');
+    await page.goBack();
+    assert.equal(await ai.getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('.work-card:not([hidden]):not([data-category="AI"])').count(), 0);
+  } finally { await page.close(); }
+});
+
+test('Need picker adds the selected need to the booking note', async () => {
+  const page = await pageAt(1280, '/work-with-me/');
+  try {
+    const picker = page.getByRole('combobox', { name: 'What do you need?' });
+    await page.locator('#need-title').scrollIntoViewIfNeeded();
+    await picker.waitFor();
+    await picker.click();
+    await page.getByRole('option', { name: 'AI products & MVPs' }).click();
+    assert.match(await page.locator('#connect-notes').inputValue(), /AI products & MVPs/);
+  } finally { await page.close(); }
+});
+
+test('FAQ accordion opens by keyboard and shows its state', async () => {
+  const page = await pageAt(1280, '/work-with-me/');
+  try {
+    await page.locator('#faq-title').scrollIntoViewIfNeeded();
+    const trigger = page.getByRole('button', { name: 'Where are you?' });
+    await trigger.waitFor();
+    assert.equal(await trigger.getAttribute('aria-expanded'), 'false');
+    assert.equal(await trigger.evaluate(element => getComputedStyle(element, '::after').content), '"+"');
+    assert.equal(await trigger.evaluate(element => getComputedStyle(element, '::after').backgroundColor), 'rgba(0, 0, 0, 0)');
+    await trigger.focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await trigger.getAttribute('aria-expanded'), 'true');
+    assert.equal(await trigger.evaluate(element => getComputedStyle(element, '::after').content), '"−"');
+  } finally { await page.close(); }
+});
+
+test('demo videos load YouTube only after an explicit click', async () => {
+  for (const slug of ['metro-home', 'on-wheels']) {
+    const page = await browser.newPage();
+    const requests = [];
+    page.on('request', request => { if (/youtube|ytimg/i.test(request.url())) requests.push(request.url()); });
+    try {
+      await page.goto(`${origin}/work/${slug}/`, { waitUntil: 'networkidle' });
+      assert.deepEqual(requests, []);
+      assert.equal(await page.locator('iframe').count(), 0);
+      await page.locator('[data-demo-load]').click();
+      assert.match(await page.locator('iframe').getAttribute('src'), /^https:\/\/www\.youtube-nocookie\.com\/embed\//);
+    } finally { await page.close(); }
+  }
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  try {
+    const page = await context.newPage();
+    await page.goto(`${origin}/work/metro-home/`);
+    assert.match(await page.locator('[data-demo-load]').getAttribute('href'), /^https:\/\/www\.youtube\.com\/shorts\//);
+    assert.equal(await page.locator('iframe').count(), 0);
+  } finally { await context.close(); }
+});
+
+test('page templates have no serious or critical axe violations', async () => {
+  const routes = ['/', '/work/', '/work/taskflo/', '/work/metro-home/', '/about/', '/work-with-me/', '/notes/', '/notes/why-ai-pilots-fail/', '/research/', '/connect/', '/agents/', '/privacy/', '/404.html'];
+  const issues = [];
+  for (const route of routes) {
+    const page = await pageAt(375, route);
+    try {
+      await page.addScriptTag({ path: axePath });
+      const violations = await page.evaluate(async () => {
+        const result = await window.axe.run(document);
+        return result.violations.filter(item => ['serious', 'critical'].includes(item.impact)).map(item => ({ id: item.id, nodes: item.nodes.map(node => node.target) }));
+      });
+      if (violations.length) issues.push({ route, violations });
+    } finally { await page.close(); }
+  }
+  assert.deepEqual(issues, [], 'Accessibility violations');
 });

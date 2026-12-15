@@ -59,6 +59,13 @@ export function initMotion(): () => void {
         scrollTrigger: { trigger: line, start: 'top 90%', once: true },
       });
     }
+    const processLine = document.querySelector<HTMLElement>('.step-flow-line span');
+    if (processLine) {
+      gsap.to(processLine, {
+        scaleX: 1, duration: 0.7, ease: 'power2.out',
+        scrollTrigger: { trigger: processLine, start: 'top 90%', once: true },
+      });
+    }
 
     gsap.utils.toArray<HTMLElement>('[data-marquee-track]').forEach(track => {
       const region = track.parentElement;

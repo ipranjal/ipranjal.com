@@ -9,6 +9,7 @@ import '@fontsource/ibm-plex-mono/latin-400.css';
 import '../styles/global.css';
 import '../styles/signal.css';
 import '../styles/work.css';
+import '../styles/inner.css';
 import { site, navigation } from '../data/site';
 import { getImage } from 'astro:assets';
 import portrait from '../../assets/pranjal-theme.png';
@@ -69,6 +70,12 @@ const website = {
   url: site.url,
   publisher: { '@id': personId },
 };
+const taskfloCreation = {
+  '@type': 'CreativeWork',
+  name: 'Taskflo AI',
+  url: site.taskflo,
+  creator: { '@id': personId },
+};
 const blogPosting = article && {
   '@type': 'BlogPosting',
   headline: article.headline,
@@ -87,7 +94,7 @@ const extraStructuredData = structuredData
   : [];
 const jsonLd = JSON.stringify({
   '@context': 'https://schema.org',
-  '@graph': [person, website, ...(blogPosting ? [blogPosting] : []), ...extraStructuredData],
+  '@graph': [person, website, taskfloCreation, ...(blogPosting ? [blogPosting] : []), ...extraStructuredData],
 }).replace(/</g, '\\u003c');
 const isCurrent = (href: string) => {
   if (href === '/work/') return Astro.url.pathname.startsWith('/work/');
@@ -135,7 +142,7 @@ const isCurrent = (href: string) => {
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="header-inner">
-        <a class="brand" href="/" aria-label="Pranjal Pandey home"><span class="brand-mark">PP<span>/</span></span><span class="brand-name">Pranjal Pandey</span></a>
+        <a class="brand" href="/" aria-label="PP/ Pranjal Pandey home"><span class="brand-mark">PP<span>/</span></span><span class="brand-name">Pranjal Pandey</span></a>
         {!minimal && <>
           <nav class="desktop-nav" aria-label="Main navigation">
             {navigation.map(item => <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>)}
@@ -159,7 +166,7 @@ const isCurrent = (href: string) => {
     </main>
     <footer class="site-footer wrap">
       <div class="footer-bottom">
-        <div class="footer-identity"><a class="brand" href="/" aria-label="Pranjal Pandey home"><span class="brand-mark">PP<span>/</span></span></a><p>Pranjal Pandey<br /><span>Written by a human. Readable by agents.</span></p></div>
+        <div class="footer-identity"><a class="brand" href="/" aria-label="PP/ Pranjal Pandey home"><span class="brand-mark">PP<span>/</span></span></a><p>Pranjal Pandey<br /><span>Written by a human. Readable by agents.</span></p></div>
         <div class="footer-links">
           {!minimal && <nav aria-label="Explore"><h2>Explore</h2><a href="/work/">Work</a><a href="/work-with-me/">Work with me</a><a href="/about/">About</a><a href="/notes/">Notes</a><a href="/research/">Research</a><a href="/agents/">For AI agents</a></nav>}
           <nav aria-label="Connect"><h2>Connect</h2><a href="/connect/">Connect with me</a><a href={site.taskflo}>Taskflo AI <span aria-hidden="true">&#8599;</span></a><a href={site.corpusvision}>Corpusvision <span aria-hidden="true">&#8599;</span></a><a href={site.linkedin}>LinkedIn <span aria-hidden="true">&#8599;</span></a><a href={site.github}>GitHub <span aria-hidden="true">&#8599;</span></a><a href={`mailto:${site.email}`}>{site.email}</a></nav>

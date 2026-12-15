@@ -1,5 +1,6 @@
 ---
-import { formatDate, publishedWriting } from '../lib/writing';
+import { publishedWriting } from '../lib/writing';
+import NoteCard from './NoteCard.astro';
 const notes = (await publishedWriting()).slice(0, 3);
 ---
 <section class="section signal-notes" aria-labelledby="latest-notes-title">
@@ -8,13 +9,6 @@ const notes = (await publishedWriting()).slice(0, 3);
     <a class="text-link" href="/notes/">All notes <span aria-hidden="true">→</span></a>
   </header>
   <div class="signal-note-list">
-    {notes.map(entry => <article data-writing-card class="signal-note" data-rise>
-      <a href={`/notes/${entry.id}/`}>
-        <time datetime={entry.data.published.toISOString()}>{formatDate(entry.data.published)}</time>
-        <h3>{entry.data.card_title ?? entry.data.title}</h3>
-        <p>{entry.data.card_description ?? entry.data.description}</p>
-        <span class="note-read">Read <span aria-hidden="true">→</span></span>
-      </a>
-    </article>)}
+    {notes.map(entry => <NoteCard entry={entry} />)}
   </div>
 </section>

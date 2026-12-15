@@ -268,7 +268,7 @@ test('home, case studies, Work with me and About stay within copy budgets', asyn
 
   for (const slug of workSlugs) {
     const html = await output(`work/${slug}/index.html`);
-    const article = html.match(/<article class="wrap section-frame case-study">([\s\S]*?)<\/article>/)?.[1] ?? '';
+    const article = html.match(/<article class="wrap section-frame case-study"[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? '';
     assert(article, `Missing case study article: ${slug}`);
     assert(wordCount(article) <= 520, `${slug} copy exceeds 520 words: ${wordCount(article)}`);
   }

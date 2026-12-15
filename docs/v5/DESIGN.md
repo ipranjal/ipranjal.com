@@ -16,6 +16,8 @@ Notes use three, two or one columns. The timeline is an equal-width, horizontall
 
 Work uses the same project-colour cards on Home and Work. At 1024px and wider, Home has a full-width feature followed by rows of two and three; Work has two full-width features followed by rows of two, three, two and three. Three-card rows become two plus one below 1024px, and all cards stack below 700px. Images retain the maker-shot aspect ratio. Incomplete filtered rows expand to fill the grid. Maker shots use responsive AVIF and WebP variants; the first three cards load eagerly.
 
+Inner pages share the 1360px frame, a Syne 700 page header and the Home Connect card. Work filters use pressed pill controls and reflect their selection in `?tag=`. Case studies use project-colour hero bands, the existing architecture diagrams on dark panels, and content-driven sections that disappear when empty. Demo videos load their privacy-enhanced player only after a visitor chooses to play; the poster links to the original video without JavaScript. Notes reuse Home's cards and About reuses its timeline with the full set of entries.
+
 ## Motion
 
 Motion is progressive enhancement. Text starts visible, and reduced-motion visitors see static, fully visible content. The marquee is the only continuous movement. Hover lifts apply only to fine hover-capable pointers.

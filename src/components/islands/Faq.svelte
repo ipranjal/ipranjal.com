@@ -28,6 +28,7 @@
 </script>
 
 {#if enhanced}
+  <div class="faq-container">
   <Accordion
     class="faq faq-enhanced"
     aria-label="Frequently asked questions"
@@ -42,6 +43,7 @@
       </AccordionItem>
     {/each}
   </Accordion>
+  </div>
 {:else}
   <div class="faq">
     {#each items as item (item.question)}
@@ -54,12 +56,12 @@
 {/if}
 
 <style>
-  .faq-enhanced :global([data-slot='accordion-item']) {
+  .faq-container :global([data-slot='accordion-item']) {
     padding-block: var(--s6);
     border-bottom: 1px solid var(--rule);
   }
 
-  .faq-enhanced :global([data-slot='accordion-trigger']) {
+  .faq-container :global([data-slot='accordion-trigger']) {
     display: flex;
     width: 100%;
     min-height: 44px;
@@ -75,24 +77,22 @@
     text-align: left;
   }
 
-  .faq-enhanced :global([data-slot='accordion-trigger']::after) {
-    width: 0.6rem;
-    height: 0.6rem;
+  .faq-container :global([data-slot='accordion-trigger']::after) {
     flex: 0 0 auto;
-    border-right: 2px solid var(--blue);
-    border-bottom: 2px solid var(--blue);
-    background: transparent;
-    content: '';
+    width: auto;
+    height: auto;
+    background: none;
+    color: var(--link);
+    content: '+';
+    font-size: 1.5rem;
     mask: none;
-    transform: rotate(45deg);
-    transition: transform var(--d-fast) var(--ease);
   }
 
-  .faq-enhanced :global([data-slot='accordion-trigger'][data-open]::after) {
-    transform: rotate(-135deg);
+  .faq-container :global([data-slot='accordion-trigger'][data-open]::after) {
+    content: '−';
   }
 
-  .faq-enhanced :global([data-slot='accordion-panel'] p) {
+  .faq-container :global([data-slot='accordion-panel'] p) {
     margin-top: var(--s4);
     color: var(--muted);
   }

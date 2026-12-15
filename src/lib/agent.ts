@@ -7,7 +7,7 @@ const allowAgentAction = ({ component, label, action, confirm }: AgentAction): b
   if (confirm) return false;
 
   return (
-    (component === 'tabs' && label === 'Work category' && action === 'setValue') ||
+    (component === 'toggle' && label === 'Work category' && (action === 'setValue' || action === 'toggle')) ||
     (component === 'carousel' && label === 'Project gallery' && action === 'setPage') ||
     (component === 'accordion' && label === 'Frequently asked questions' && action === 'setValue') ||
     (component === 'select' && label === 'What do you need?' && action === 'setValue') ||

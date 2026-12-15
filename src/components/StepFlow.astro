@@ -5,6 +5,8 @@ interface Props {
 }
 const { steps, ariaLabel = 'How it works' } = Astro.props;
 ---
+<div class="step-flow-wrap">
+<span class="step-flow-line" aria-hidden="true"><span></span></span>
 <ol class="step-flow" aria-label={ariaLabel}>
   {steps.map(step => (
     <li>
@@ -16,3 +18,4 @@ const { steps, ariaLabel = 'How it works' } = Astro.props;
     </li>
   ))}
 </ol>
+</div>

@@ -32,6 +32,6 @@ const sizes = variant === 'feature'
     <h3 class="work-card-title">{project.hasPage ? <a href={href}>{project.cardTitle ?? project.title}</a> : (project.cardTitle ?? project.title)}</h3>
     <p class="work-card-description">{project.cardLine ?? project.oneLiner}</p>
     <div class="work-card-meta">{project.role && <span class="role-chip">{project.role}</span>}</div>
-    {project.hasPage && <a class="text-link work-card-link" href={href} aria-label={`Read the ${project.title} case study`}>Read case study <span aria-hidden="true">&#8594;</span></a>}
+    {project.hasPage && <a class="text-link work-card-link" href={href} aria-label={`Read case study: ${project.title}`}>Read case study <span aria-hidden="true">&#8594;</span></a>}
   </div>
 </article>

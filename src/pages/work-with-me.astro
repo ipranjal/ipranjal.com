@@ -2,7 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 import Faq from '../components/islands/Faq.svelte';
 import ConnectForm from '../components/ConnectForm.astro';
-import SparkleBurst from '../components/doodles/SparkleBurst.astro';
+import PageHeader from '../components/PageHeader.astro';
+import NeedPicker from '../components/islands/NeedPicker.svelte';
 import StepFlow from '../components/StepFlow.astro';
 import { faq, notFit, offers, site, steps } from '../data/site';
 
@@ -38,20 +39,7 @@ const faqPage = {
   structuredData={[service, faqPage]}
 >
   <div class="wrap section-frame">
-    <header class="page-heading wwm-hero">
-      <div class="wwm-hero-copy">
-        <p class="eyebrow">For founders and companies</p>
-        <h1>I build. I don't just advise.</h1>
-        <p class="lead">A few projects at a time. Every engagement starts with a free one-hour call. No rate card; we scope it together.</p>
-        <ul class="wwm-facts" aria-label="How engagements work">
-          <li><span class="mono">01</span>Free 1-hour call</li>
-          <li><span class="mono">02</span>Scoped together</li>
-          <li><span class="mono">03</span>Runs in your cloud</li>
-        </ul>
-        <div class="actions"><a class="button" href="/connect/">Connect with me <span aria-hidden="true">&#8599;</span></a><a class="button button-secondary" href="/work/">See my work <span aria-hidden="true">&#8594;</span></a></div>
-      </div>
-      <div class="wwm-doodle"><SparkleBurst /></div>
-    </header>
+    <PageHeader kicker="For founders and companies" title="Work" highlight="with me." intro="A few projects at a time. Every engagement starts with a free one-hour call. No rate card; we scope it together." />
 
     <section class="section" aria-labelledby="offers-title">
       <div class="section-intro"><div><p class="eyebrow">What I take on</p><h2 id="offers-title">Build something useful.</h2></div></div>
@@ -74,6 +62,11 @@ const faqPage = {
     <section class="section" aria-labelledby="process-title">
       <div class="section-intro"><div><p class="eyebrow">The process</p><h2 id="process-title">Four clear steps.</h2></div></div>
       <StepFlow steps={steps} />
+    </section>
+
+    <section class="section" aria-labelledby="need-title">
+      <div class="section-intro"><div><p class="eyebrow">Start here</p><h2 id="need-title">What do you need?</h2></div></div>
+      <NeedPicker client:visible />
     </section>
 
     <section class="section band" id="founders" aria-labelledby="founders-title">
@@ -107,7 +100,7 @@ const faqPage = {
       <Faq items={faq} client:visible />
     </section>
 
-    <section class="section booking-section" aria-label="Connect">
+    <section id="connect" class="section booking-section" aria-label="Connect">
       <ConnectForm />
     </section>
   </div>

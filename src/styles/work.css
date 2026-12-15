@@ -17,17 +17,17 @@
   background: var(--card-bg);
 }
 .work-card[hidden] { display: none; }
-.work-card[data-project='corpusvision'] { --card-bg: #fd6f22; --card-ink: #05060f; }
-.work-card[data-project='insurance-document-extraction'] { --card-bg: #2d9cdb; --card-ink: #05060f; }
-.work-card[data-project='travelbaba'] { --card-bg: #1f4fd8; --card-ink: #fff; }
-.work-card[data-project='2xcrypto'] { --card-bg: #f5b700; --card-ink: #05060f; }
-.work-card[data-project='bakbak'] { --card-bg: #ff5e5b; --card-ink: #05060f; }
-.work-card[data-project='ordercoro'] { --card-bg: #ff8000; --card-ink: #05060f; }
-.work-card[data-project='clinical-study-portal'] { --card-bg: #2bb39a; --card-ink: #05060f; }
-.work-card[data-project='insurance-ai-workflows'] { --card-bg: #663af3; --card-ink: #fff; }
-.work-card[data-project='metro-home'] { --card-bg: #0e9f9a; --card-ink: #05060f; }
-.work-card[data-project='on-wheels'] { --card-bg: #e63946; --card-ink: #05060f; }
-.work-card[data-project='scrawler'] { --card-bg: #6a5acd; --card-ink: #fff; }
+:is(.work-card, .case-study)[data-project='corpusvision'] { --card-bg: #fd6f22; --card-ink: #05060f; }
+:is(.work-card, .case-study)[data-project='insurance-document-extraction'] { --card-bg: #2d9cdb; --card-ink: #05060f; }
+:is(.work-card, .case-study)[data-project='travelbaba'] { --card-bg: #1f4fd8; --card-ink: #fff; }
+:is(.work-card, .case-study)[data-project='2xcrypto'] { --card-bg: #f5b700; --card-ink: #05060f; }
+:is(.work-card, .case-study)[data-project='bakbak'] { --card-bg: #ff5e5b; --card-ink: #05060f; }
+:is(.work-card, .case-study)[data-project='ordercoro'] { --card-bg: #ff8000; --card-ink: #05060f; }
+:is(.work-card, .case-study)[data-project='clinical-study-portal'] { --card-bg: #2bb39a; --card-ink: #05060f; }
+:is(.work-card, .case-study)[data-project='insurance-ai-workflows'] { --card-bg: #663af3; --card-ink: #fff; }
+:is(.work-card, .case-study)[data-project='metro-home'] { --card-bg: #0e9f9a; --card-ink: #05060f; }
+:is(.work-card, .case-study)[data-project='on-wheels'] { --card-bg: #e63946; --card-ink: #05060f; }
+:is(.work-card, .case-study)[data-project='scrawler'] { --card-bg: #6a5acd; --card-ink: #fff; }
 .work-card-media { min-width: 0; overflow: hidden; aspect-ratio: 2688 / 1520; background: var(--card-bg); }
 .work-card-media picture { display: block; width: 100%; height: 100%; }
 .work-card-image { width: 100%; height: 100%; object-fit: cover; }

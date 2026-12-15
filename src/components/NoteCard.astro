@@ -1,0 +1,14 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../lib/writing';
+interface Props { entry: CollectionEntry<'writing'> }
+const { entry } = Astro.props;
+---
+<article data-writing-card class="signal-note" data-rise data-topics={entry.data.topics.join(',')}>
+  <a href={`/notes/${entry.id}/`}>
+    <time datetime={entry.data.published.toISOString()}>{formatDate(entry.data.published)}</time>
+    <h3>{entry.data.card_title ?? entry.data.title}</h3>
+    <p>{entry.data.card_description ?? entry.data.description}</p>
+    <span class="note-read">Read <span aria-hidden="true">→</span></span>
+  </a>
+</article>

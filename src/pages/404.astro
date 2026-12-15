@@ -1,19 +1,14 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SwooshArrow from '../components/doodles/SwooshArrow.astro';
 ---
-<Layout title="Page not found | Pranjal Pandey" description="This page didn't survive Monday morning." noindex showCta={false}>
+<Layout title="Page not found | Pranjal Pandey" description="This page didn't survive Monday morning." noindex>
   <section class="wrap not-found" aria-labelledby="not-found-title">
-    <svg class="not-found-art" viewBox="0 0 760 300" role="img" aria-labelledby="broken-blueprint-title">
-      <title id="broken-blueprint-title">A broken blueprint path</title>
-      <path d="M56 150h170l38-48h93m42 0h62l38 48h205" fill="none" stroke="#B6D9FC" stroke-width="2" />
-      <path d="M357 102l-32 48 32 48" fill="none" stroke="#663AF3" stroke-width="3" />
-      <circle cx="56" cy="150" r="8" fill="#05060F" stroke="#B6D9FC" stroke-width="2" />
-      <circle cx="704" cy="150" r="8" fill="#05060F" stroke="#B6D9FC" stroke-width="2" />
-      <path d="M104 120v60m-12-48h24m-12 0 16 24m-16-24-16 24m-12 36h48" fill="none" stroke="#9DA7BA" stroke-width="2" />
-    </svg>
-    <p class="eyebrow">404 / PAGE NOT FOUND</p>
-    <h1 id="not-found-title">This page didn't survive Monday morning.</h1>
+    <PageHeader kicker="404 / Page not found" title="Lost?" highlight="Let's get you back." id="not-found-title" />
+    <div class="not-found-arrow"><SwooshArrow /></div>
     <div class="actions">
+      <a class="button button-secondary" href="/">Home <span aria-hidden="true">&#8594;</span></a>
       <a class="button" href="/work/">My work <span aria-hidden="true">&#8594;</span></a>
       <a class="button button-secondary" href="/connect/">Connect with me <span aria-hidden="true">&#8599;</span></a>
     </div>

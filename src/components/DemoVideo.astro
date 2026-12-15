@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { id: string; title: string; poster: ImageMetadata }
+const { id, title, poster } = Astro.props;
+---
+<div class="demo-video" data-demo-video data-video-id={id} data-video-title={`${title} demo`}>
+  <a href={`https://www.youtube.com/shorts/${id}`} data-demo-load>
+    <Image src={poster} alt={`${title} demo preview`} width={720} format="webp" loading="lazy" />
+    <span>Watch {title} demo <span aria-hidden="true">▶</span></span>
+  </a>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-demo-video]').forEach(container => {
+    const link = container.querySelector<HTMLAnchorElement>('[data-demo-load]');
+    link?.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      const { videoId, videoTitle } = container.dataset;
+      if (!videoId || !videoTitle) return;
+      event.preventDefault();
+      const frame = document.createElement('iframe');
+      frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1`;
+      frame.title = videoTitle;
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.allowFullscreen = true;
+      container.replaceChildren(frame);
+    });
+  });
+</script>
+<style>
+  .demo-video { width: min(100%, 360px); aspect-ratio: 9 / 16; overflow: hidden; border-radius: 24px; background: #0b0d1a; }
+  .demo-video a { position: relative; display: grid; width: 100%; height: 100%; place-items: center; color: white; text-align: center; }
+  .demo-video img { position: absolute; width: 100%; height: 100%; object-fit: contain; }
+  .demo-video span { position: relative; padding: 12px 18px; border-radius: 999px; background: #05060f; }
+  .demo-video :global(iframe) { width: 100%; height: 100%; border: 0; }
+</style>
