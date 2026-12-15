@@ -6,12 +6,9 @@
 .work-card {
   --card-bg: #5850f4;
   --card-ink: #fff;
-  position: relative;
   display: grid;
   grid-column: span 3;
-  grid-row: span 6;
-  grid-template-rows: subgrid;
-  row-gap: 0;
+  grid-template-rows: auto 1fr;
   margin-bottom: 24px;
   min-width: 0;
   overflow: hidden;
@@ -31,19 +28,19 @@
 .work-card[data-project='metro-home'] { --card-bg: #0e9f9a; --card-ink: #05060f; }
 .work-card[data-project='on-wheels'] { --card-bg: #e63946; --card-ink: #05060f; }
 .work-card[data-project='scrawler'] { --card-bg: #6a5acd; --card-ink: #fff; }
-.work-card-media { min-width: 0; overflow: hidden; aspect-ratio: 2688 / 1520; }
+.work-card-media { min-width: 0; overflow: hidden; aspect-ratio: 2688 / 1520; background: var(--card-bg); }
 .work-card-media picture { display: block; width: 100%; height: 100%; }
-.work-card-image { width: 100%; height: 100%; object-fit: cover; transition: transform 200ms var(--ease); }
-.work-card-copy { display: contents; }
-.work-card-category { margin: 24px 24px 8px; font: 400 .75rem/1.5 var(--mono); text-transform: uppercase; }
-.work-card-title { margin-inline: 24px; font: 700 36px/1.08 Syne, sans-serif; text-wrap: balance; }
+.work-card-image { width: 100%; height: 100%; object-fit: cover; }
+.work-card-copy { display: flex; flex-direction: column; align-items: start; min-width: 0; padding: 24px; }
+.work-card-category { margin-bottom: 8px; font: 400 .75rem/1.5 var(--mono); text-transform: uppercase; }
+.work-card-title { font: 700 36px/1.08 Syne, sans-serif; text-wrap: balance; }
 .work-card-title a, .work-card-link { color: inherit; }
 .work-card-title a { text-decoration: none; }
 .work-card-title a:focus-visible { outline-offset: -2px; }
-.work-card-description { margin: 12px 24px 0; font-size: 17px; line-height: 1.45; }
-.work-card-meta { display: flex; align-items: start; margin: 16px 24px 0; }
+.work-card-description { margin-top: 12px; font-size: 17px; line-height: 1.45; }
+.work-card-meta { display: flex; align-items: start; margin-top: 16px; }
 .work-card .role-chip { border-color: currentColor; color: inherit; }
-.work-card .work-card-link { justify-self: start; margin: 24px 24px 24px; color: inherit; text-decoration: underline; }
+.work-card .work-card-link { margin-top: auto; padding-top: 24px; color: inherit; text-decoration: underline; }
 .case-study-image { width: 100%; border-radius: 26px; }
 .selected-work-grid > .work-card:first-child,
 .work-grid:not(.selected-work-grid) > .work-card:nth-child(-n + 2 of .work-card:not([hidden])) { grid-column: 1 / -1; }
@@ -70,21 +67,16 @@
 @media (min-width: 1024px) {
   .selected-work-grid > .work-card:first-child,
   .work-grid:not(.selected-work-grid) > .work-card:nth-child(-n + 2 of .work-card:not([hidden])) {
-    grid-row: span 1; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: auto; align-items: center;
+    grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr); grid-template-rows: auto; gap: 40px; align-items: center;
   }
-  .selected-work-grid > .work-card:first-child .work-card-copy,
-  .work-grid:not(.selected-work-grid) > .work-card:nth-child(-n + 2 of .work-card:not([hidden])) .work-card-copy { display: flex; flex-direction: column; align-items: start; padding: 24px; }
-  .selected-work-grid > .work-card:first-child .work-card-copy > *,
-  .work-grid:not(.selected-work-grid) > .work-card:nth-child(-n + 2 of .work-card:not([hidden])) .work-card-copy > * { margin-inline: 0; }
   .selected-work-grid > .work-card:first-child .work-card-title,
   .work-grid:not(.selected-work-grid) > .work-card:nth-child(-n + 2 of .work-card:not([hidden])) .work-card-title { font-size: 44px; }
 }
 @media (max-width: 699px) {
-  .work-card { grid-column: 1 / -1; grid-row: span 1; grid-template-rows: auto; }
+  .work-card { grid-column: 1 / -1; }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .work-card { transition: transform 200ms var(--ease); }
   .work-card:hover { transform: translateY(-4px); }
-  .work-card:hover .work-card-image { transform: scale(1.02); }
   .work-card-title a:hover { text-decoration: underline; }
 }

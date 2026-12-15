@@ -28,33 +28,21 @@ export function initMotion(): () => void {
   updateScroll();
 
   media.add('(prefers-reduced-motion: no-preference)', () => {
+    if (!document.documentElement.classList.contains('motion')) return;
     const cleanups: (() => void)[] = [];
     const words = document.querySelectorAll<HTMLElement>('[data-hero-word]');
     if (words.length) {
       gsap.timeline()
-        .from(words, { y: 16, opacity: 0, duration: 0.6, stagger: 0.05, ease: 'power2.out' })
-        .from('.hero-loop path', { strokeDasharray: '1 1', strokeDashoffset: 1, duration: 0.9, ease: 'power2.out' }, 0.4);
+        .to(words, { y: 0, opacity: 1, duration: 0.6, stagger: 0.05, ease: 'power2.out' })
+        .to('.hero-loop path', { strokeDashoffset: 0, duration: 0.75, ease: 'power2.out' }, 0.4);
     }
-
-    const reveal = (element: Element, delay = 0) => {
-      gsap.from(element, {
-        y: 16, opacity: 0, duration: 0.5, delay, ease: 'power2.out', immediateRender: false, clearProps: 'transform,opacity',
-        scrollTrigger: { trigger: element, start: 'top 90%', once: true },
-      });
-    };
-    gsap.utils.toArray<HTMLElement>('[data-rise], .signal-doors > h2, .signal-notes > header, .signal-story > header, .signal-cta > .connect-card').forEach(element => {
-      const index = element.matches('.signal-note') && element.parentElement ? [...element.parentElement.children].indexOf(element) : 0;
-      reveal(element, index * 0.06);
-    });
-    gsap.utils.toArray<HTMLElement>('[data-stagger]').forEach(group => {
-      [...group.children].forEach((element, index) => reveal(element, index * 0.06));
-    });
-    gsap.utils.toArray<HTMLElement>('[data-card-reveal]').forEach((card, index) => reveal(card, (index % 3) * 0.06));
 
     gsap.utils.toArray<HTMLElement>('[data-counter]').forEach(element => {
       const end = Number(element.dataset.counter);
       if (!Number.isFinite(end) || element.hasAttribute('data-year')) return;
-      const value = { current: 0 };
+      const current = Number(element.textContent);
+      if (!Number.isFinite(current) || current >= end) return;
+      const value = { current };
       ScrollTrigger.create({
         trigger: element, start: 'top 90%', once: true,
         onEnter: () => gsap.to(value, {
@@ -64,10 +52,10 @@ export function initMotion(): () => void {
       });
     });
 
-    const line = document.querySelector<HTMLElement>('.story-line');
+    const line = document.querySelector<HTMLElement>('.story-line-accent');
     if (line) {
-      gsap.from(line, {
-        scaleX: 0, duration: 0.7, ease: 'power2.out', immediateRender: false,
+      gsap.to(line, {
+        scaleX: 1, duration: 0.7, ease: 'power2.out',
         scrollTrigger: { trigger: line, start: 'top 90%', once: true },
       });
     }

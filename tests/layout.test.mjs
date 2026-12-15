@@ -163,7 +163,7 @@ test('Home frame aligns and bento rows use the requested arrangement', async () 
   }
 });
 
-test('scroll reveal does not replay after returning to a card', async () => {
+test('scrolling does not hide cards and hover still lifts them', async () => {
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion: 'no-preference' });
   try {
     await page.goto(`${origin}/`, { waitUntil: 'networkidle' });
@@ -181,6 +181,77 @@ test('scroll reveal does not replay after returning to a card', async () => {
     assert.equal(await page.evaluate(() => window.revealMutations), 0);
     await card.hover();
     assert.notEqual(await card.evaluate(element => getComputedStyle(element).transform), 'none', 'card still lifts after its reveal');
+  } finally { await page.close(); }
+});
+
+test('card media and text never overlap during load at requested widths', async () => {
+  for (const width of [375, 700, 768, 900, 1024, 1100, 1180, 1280, 1366, 1440, 1680]) {
+    for (const route of ['/', '/work/']) {
+      const page = await browser.newPage({ viewport: { width, height: 800 }, reducedMotion: 'no-preference' });
+      try {
+        await page.goto(`${origin}${route}`, { waitUntil: 'domcontentloaded' });
+        const samples = await page.evaluate(async () => {
+          const started = performance.now();
+          const results = [];
+          for (const time of [0, 300, 1000, 2000]) {
+            await new Promise(resolve => setTimeout(resolve, Math.max(0, started + time - performance.now())));
+            const issues = [];
+            for (const card of document.querySelectorAll('.work-card:not([hidden])')) {
+              const media = card.querySelector('.work-card-media').getBoundingClientRect();
+              for (const text of card.querySelectorAll('.work-card-copy h3, .work-card-copy p, .work-card-copy a, .work-card-copy .role-chip')) {
+                const rect = text.getBoundingClientRect();
+                if (rect.width && rect.height && rect.left < media.right && rect.right > media.left && rect.top < media.bottom && rect.bottom > media.top) {
+                  issues.push(`overlap: ${card.dataset.project} ${text.textContent.trim()}`);
+                }
+              }
+            }
+            if (time === 1000) {
+              const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+              while (walker.nextNode()) {
+                const node = walker.currentNode;
+                if (!node.textContent.trim()) continue;
+                const element = node.parentElement;
+                if (!element || element.closest('[aria-hidden="true"], script, style') || !element.checkVisibility({ checkVisibilityCSS: true })) continue;
+                for (let ancestor = element; ancestor; ancestor = ancestor.parentElement) {
+                  if (Number(getComputedStyle(ancestor).opacity) < 1) {
+                    issues.push(`opacity: ${node.textContent.trim().slice(0, 40)}`);
+                    break;
+                  }
+                }
+              }
+            }
+            results.push({ time, issues });
+          }
+          return results;
+        });
+        for (const sample of samples) assert.deepEqual(sample.issues, [], `${route} ${width}px at ${sample.time}ms`);
+        const images = await page.locator('.work-card img').evaluateAll(elements => elements.map(image => ({
+          loading: image.loading, sizes: image.sizes, ratio: image.closest('.work-card-media').getBoundingClientRect().width / image.closest('.work-card-media').getBoundingClientRect().height,
+        })));
+        images.forEach((image, index) => {
+          assert.equal(image.loading, index < 3 ? 'eager' : 'lazy');
+          assert(!image.sizes.startsWith('auto'));
+          assert(Math.abs(image.ratio / (2688 / 1520) - 1) < .01);
+        });
+      } finally { await page.close(); }
+    }
+  }
+});
+
+test('hero failsafe reveals words and loop if motion module fails', async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion: 'no-preference' });
+  try {
+    await page.route('**/*.js', route => route.abort());
+    await page.goto(`${origin}/`, { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(1400);
+    const state = await page.evaluate(() => ({
+      motion: document.documentElement.classList.contains('motion'),
+      words: [...document.querySelectorAll('.hero-word')].map(word => getComputedStyle(word).opacity),
+      offset: getComputedStyle(document.querySelector('.hero-loop path')).strokeDashoffset,
+    }));
+    assert.equal(state.motion, true);
+    assert(state.words.every(opacity => Number(opacity) === 1));
+    assert.equal(parseFloat(state.offset), 0);
   } finally { await page.close(); }
 });
 

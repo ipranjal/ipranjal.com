@@ -14,12 +14,12 @@ Styles are organized into `tokens.css`, `base.css`, shared component styles, `wo
 
 Notes use three, two or one columns. The timeline is an equal-width, horizontally scrollable track at 1024px and wider, and a vertical list below that. The shared violet Connect card pairs direct links with a white note form. Quick picks enhance the note with JavaScript; the native form sends notes to Cal.com without it.
 
-Work uses the same project-colour cards on Home and Work. At 1024px and wider, Home has a full-width feature followed by rows of two and three; Work has two full-width features followed by rows of two, three, two and three. Three-card rows become two plus one below 1024px, and all cards stack below 700px. Images retain the maker-shot aspect ratio. Incomplete filtered rows expand to fill the grid. Maker shots use responsive AVIF and WebP variants; the feature and first Work row load eagerly.
+Work uses the same project-colour cards on Home and Work. At 1024px and wider, Home has a full-width feature followed by rows of two and three; Work has two full-width features followed by rows of two, three, two and three. Three-card rows become two plus one below 1024px, and all cards stack below 700px. Images retain the maker-shot aspect ratio. Incomplete filtered rows expand to fill the grid. Maker shots use responsive AVIF and WebP variants; the first three cards load eagerly.
 
 ## Motion
 
 Motion is progressive enhancement. Text starts visible, and reduced-motion visitors see static, fully visible content. The marquee is the only continuous movement. Hover lifts apply only to fine hover-capable pointers.
 
-`src/lib/motion.ts` provides one-shot fades and stagger, hero word-rise and loop draw, counters from zero, a playback-rate-controlled marquee and a one-shot timeline line. Years never count. The timeline is never pinned.
+`src/lib/motion.ts` provides hero word-rise and loop draw, a playback-rate-controlled marquee and a one-shot timeline line accent. Content has no scroll-entry fade. Counters start from their rendered value rather than resetting; final values remain visible without JavaScript. Years never count. The timeline is never pinned.
 
 Doodles derive from the supplied set, inherit `currentColor`, and are decorative. Keep at most two visible per viewport and preserve their static shape without JavaScript.

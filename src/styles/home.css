@@ -20,10 +20,18 @@
 .hero-line { display: block; }
 .hero-accent-wrap { display: inline-block; margin-top: .42em; transform: scaleX(.8); transform-origin: left center; }
 .hero-word, .hero-accent { position: relative; display: inline-block; overflow: visible; }
+.motion .hero-word { opacity: 0; transform: translateY(16px); animation: hero-word-failsafe 1ms 1.2s forwards; }
+@keyframes hero-word-failsafe { to { opacity: 1; transform: translateY(0); } }
 .hero-accent { color: var(--link); isolation: isolate; }
 .hero-loop { position: absolute; z-index: -1; left: -6%; top: -39%; width: 112%; height: 160%; transform: rotate(-2deg); pointer-events: none; color: rgb(164 139 255 / 70%); }
 .hero-loop svg { display: block; width: 100%; height: 100%; }
 .hero-loop path { vector-effect: non-scaling-stroke; stroke-width: 4px; }
+.motion .hero-loop path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: hero-loop-failsafe 1ms 1.2s forwards; }
+@keyframes hero-loop-failsafe { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .motion .hero-word { opacity: 1; transform: none; animation: none; }
+  .motion .hero-loop path { stroke-dashoffset: 0; animation: none; }
+}
 .hero-sparkle { position: absolute; width: .32em; top: -.25em; right: -.25em; color: #a48bff; }
 .hero-sparkle svg { display: block; width: 100%; }
 .signal-hero-sub { max-width: 48ch; margin-top: 32px; font-size: 18px; color: var(--text); }
@@ -109,6 +117,7 @@
 .signal-story-track { display: grid; gap: 24px; padding: 0; margin: 0; list-style: none; }
 .story-track-wrap { position: relative; }
 .story-line { display: none; }
+.story-line-accent { display: none; }
 .signal-story-track li { min-width: 0; padding: 16px 0 16px 24px; border-left: 1px solid var(--stroke-2); }
 .signal-story-track time { color: #a48bff; font: 700 40px/1.1 Syne, sans-serif; }
 .signal-story-track h3 { margin-top: 16px; font: 700 20px/1.2 Syne, sans-serif; }
@@ -117,6 +126,7 @@
 .story-hint, .story-controls { display: none; }
 @media (min-width: 1024px) {
   .story-line { display: block; position: absolute; inset: 16px 0 auto; height: 1px; background: var(--stroke-2); transform-origin: left center; }
+  .motion .story-line-accent { display: block; height: 100%; background: var(--link); transform: scaleX(0); transform-origin: left center; }
   .signal-story-track { display: grid; grid-auto-flow: column; grid-auto-columns: max(265px, (100% - 96px) / 4.5); overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; padding: 16px 0; }
   .signal-story-track li { position: relative; scroll-snap-align: start; }
   .signal-story-track .story-dot { position: absolute; top: -4px; left: -4px; width: 7px; height: 7px; border-radius: 50%; background: var(--link); }

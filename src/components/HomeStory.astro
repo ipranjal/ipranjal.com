@@ -8,7 +8,7 @@ import { timelineShort } from '../data/site';
     <a class="text-link" href="/about/">Full story <span aria-hidden="true">→</span></a>
   </header>
   <p class="story-hint">Scroll →</p>
-  <div class="story-track-wrap"><span class="story-line" aria-hidden="true"></span>
+  <div class="story-track-wrap"><span class="story-line" aria-hidden="true"><span class="story-line-accent"></span></span>
   <ol id="story-track" class="signal-story-track" data-story-track tabindex="0" aria-label="Career timeline">
     {timelineShort.map(entry => <li class:list={{ 'story-corpus': entry.date === '2018', 'story-taskflo': entry.date === '2026' }}>
       <span class="story-dot" aria-hidden="true"></span>

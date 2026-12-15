@@ -139,7 +139,7 @@ test('all case studies have complete sections and captions, while new notes stay
   assert.equal(homeCards.length, 6);
   for (const [index, card] of homeCards.entries()) {
     assert.equal(card.includes('fetchpriority="high"'), index === 0, `Unexpected priority image on home card ${index + 1}`);
-    assert.equal(card.includes('loading="eager"'), index === 0, `Unexpected eager image on home card ${index + 1}`);
+    assert.equal(card.includes('loading="eager"'), index < 3, `Unexpected eager image on home card ${index + 1}`);
   }
 
   for (const slug of workSlugs) {

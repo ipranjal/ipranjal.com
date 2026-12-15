@@ -141,7 +141,7 @@ body { line-height: 1.7; }
 .section-intro { margin-bottom: clamp(2.5rem, 5vw, 4rem); gap: var(--s16); }
 .section-intro h2 { letter-spacing: -.01em; }
 .section-intro h2 { font-size: var(--display-section); font-weight: 700; line-height: 1; }
-.eyebrow { margin-bottom: var(--s4); opacity: .9; }
+.eyebrow { margin-bottom: var(--s4); }
 
 /* --- proof stats: open, no boxes --- */
 .stat-tiles { gap: 0; border-top: 1px solid var(--rule); }

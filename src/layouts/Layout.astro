@@ -99,6 +99,7 @@ const isCurrent = (href: string) => {
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#05060F" />
     <title>{title}</title>
