@@ -1,0 +1,10 @@
+---
+const names = ['Taskflo AI', 'Corpusvision', 'TravelBaba', 'BakBak', 'CORO', '2xCrypto', 'Insurance document AI', 'Metro Home', 'On Wheels', 'Clinical study portal', 'Scrawler', 'Gleron+'];
+---
+<section class="signal-marquee" aria-label="Things built">
+  <div class="signal-marquee-track" data-marquee-track>
+    {[0, 1].map(copy => <div class="signal-marquee-items" aria-hidden={copy === 1 ? 'true' : undefined}>
+      {names.map(name => <span>{name} <span aria-hidden="true">✦</span></span>)}
+    </div>)}
+  </div>
+</section>

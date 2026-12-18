@@ -1,0 +1,13 @@
+.signal-blueprint {
+  position: relative;
+  isolation: isolate;
+}
+.signal-blueprint::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+  background-image: linear-gradient(rgb(182 217 252 / 4%) 1px, transparent 1px), linear-gradient(90deg, rgb(182 217 252 / 4%) 1px, transparent 1px);
+  background-size: 64px 64px;
+}

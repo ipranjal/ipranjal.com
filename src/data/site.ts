@@ -6,6 +6,7 @@ export const site = {
   github: 'https://github.com/ipranjal',
   scholar: 'https://scholar.google.com/citations?user=nFk7jM8AAAAJ&hl=en',
   taskflo: 'https://taskflo.ai',
+  corpusvision: 'https://corpusvision.com',
   call: 'https://cal.com/ipranjal/intro',
 };
 
@@ -14,14 +15,13 @@ export const navigation = [
   { label: 'Work with me', href: '/work-with-me/' },
   { label: 'About', href: '/about/' },
   { label: 'Notes', href: '/notes/' },
-  { label: 'Research', href: '/research/' },
 ];
 
 export const stats = [
   { value: '13+', label: 'years building' },
-  { value: '19', label: 'age I founded my first company' },
-  { value: 'PhD', label: 'M.Tech + PhD, IIT Jodhpur', detail: 'AI and Multi-Agent Systems' },
-  { value: '5+', label: 'industries', detail: 'AI · fintech · social · foodtech · healthtech' },
+  { value: '19', label: 'age I founded Corpusvision' },
+  { value: '25+', label: 'products shipped' },
+  { value: 'PhD', label: 'AI & Multi-Agent Systems, IIT Jodhpur' },
 ];
 
 export const offers = [
@@ -57,7 +57,7 @@ export const steps = [
 
 export const timelineShort = [
   { date: '2013', role: 'Started coding at 15', organisation: 'Gleron+' },
-  { date: '2017', role: 'Freelance & consulting', organisation: 'Food-delivery architecture' },
+  { date: '2015–2018', role: 'Created Scrawler', organisation: 'Open-source PHP framework' },
   { date: '2018', role: 'Founded Corpusvision at 19', organisation: 'Corpusvision Technologies' },
   { date: '2021', role: 'CTO', organisation: 'Mirakia' },
   { date: '2022', role: 'Systems Architect', organisation: 'PureSoftware' },
@@ -69,7 +69,7 @@ export const timelineShort = [
 export const timeline = [
   { date: '2013–2015', role: 'First builds, open source & freelance', organisation: 'Independent', detail: 'Gleron+ (2013); Elgg contributions; freelance websites.' },
   { date: '2015–2018', role: 'Technical Consultant & Freelance Engineer', organisation: 'Independent', detail: 'TGConnect, Akkado, Ordercoro, Whizcrow, Nextus and Ernstaa; created Scrawler.' },
-  { date: 'Mar 2018–Jul 2022', role: 'Founder & CTO', organisation: 'Corpusvision Technologies Pvt Ltd', detail: 'Founded at 19; apps and platforms for multiple companies.' },
+  { date: '2018–present', role: 'Founder', organisation: 'Corpusvision Technologies', detail: 'Founded at 19; apps and platforms for multiple companies.' },
   { date: '2021–Aug 2022', role: 'CTO', organisation: 'Mirakia Solutions Pvt Ltd', detail: 'In-house e-commerce: catalogue, orders and multi-platform sales.' },
   { date: 'Jul 2022–Jun 2026', role: 'Systems Architect & Frontend Lead', organisation: 'PureSoftware Ltd', detail: 'Enterprise platforms and early AI integrations.' },
   { date: '2023–present', role: 'M.Tech + PhD, AI and Multi-Agent Systems', organisation: 'IIT Jodhpur', detail: 'Fair division and allocation among agents.' },
@@ -79,7 +79,7 @@ export const timeline = [
 ];
 
 export const aboutIntro = [
-  "I built my first social network at 15. I founded a company at 19 and shipped apps for other businesses for four years. Then I was a CTO, then a systems architect at PureSoftware, building enterprise platforms and early AI integrations. Now I'm a Partner Consultant at Happiest Minds and founder of Taskflo AI.",
+  "Founder of Corpusvision. Creator of Taskflo AI. I built my first social network at 15 and founded a company at 19. I was a CTO, then a systems architect at PureSoftware, building enterprise platforms and early AI integrations. Now I'm a Partner Consultant at Happiest Minds.",
   "Since 2023 I've been at IIT Jodhpur doing an M.Tech + PhD in AI and Multi-Agent Systems: how many agents share resources fairly. It turned out to be the same question I work on every day, which is how to make AI agents do real work safely.",
 ];
 
@@ -96,7 +96,7 @@ export const intakeQuestions = [
   'Link (optional)',
 ];
 
-export const agentSummary = 'He designs and builds AI systems that ship: agent workflows, AI products and the platforms underneath them. He is founder of Taskflo AI and a Partner Consultant at Happiest Minds.';
+export const agentSummary = 'He designs and builds AI systems that ship: agent workflows, AI products and the platforms underneath them. He is founder of Corpusvision, creator of Taskflo AI and a Partner Consultant at Happiest Minds.';
 
 export const agentBoundaries = 'No public prices. Scope work on a free one-hour call. Taskflo AI is in development and has no customers yet. Featured work is a selection of projects, not a complete list.';
 

@@ -10,7 +10,7 @@ role: "Technical head"
 stack:
   - "AWS"
 featured: true
-order: 4
+order: 6
 hasPage: true
 overview: "2xCrypto is a cryptocurrency exchange. As technical head I built it end to end: the trading platform, the AWS infrastructure under it, and custom wallet infrastructure for deposits and withdrawals."
 problem: "An exchange has to match orders correctly and keep money safe, under heavy market load."
@@ -34,8 +34,6 @@ whatIDid:
 outcomes: []
 draft: false
 hero:
-  image: ../../assets/work/2xcrypto/hero.png
-  alt: "A crypto exchange trading screen with a candlestick chart, order book and wallet panel"
-  device: laptop
-  framed: true
+  image: ../../assets/work/2xcrypto/cover.png
+  alt: "2xCrypto trading chart and order book on a laptop with a phone wallet, against a yellow background"
 ---

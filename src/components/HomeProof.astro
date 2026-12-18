@@ -1,0 +1,15 @@
+---
+import SparkleBurst from './doodles/SparkleBurst.astro';
+const facts = [
+  { value: '13', suffix: '+', label: 'years building' },
+  { value: '19', suffix: '', label: 'age I founded Corpusvision' },
+  { value: '25', suffix: '+', label: 'products shipped' },
+];
+---
+<section class="section signal-proof" aria-label="Proof at a glance">
+  <div class="proof-sparkle"><SparkleBurst /></div>
+  <dl data-stagger>
+    {facts.map(fact => <div><dd><span data-counter={fact.value}>{fact.value}</span>{fact.suffix}</dd><dt>{fact.label}</dt></div>)}
+    <div><dd>PhD</dd><dt>AI &amp; Multi-Agent Systems, IIT Jodhpur</dt></div>
+  </dl>
+</section>

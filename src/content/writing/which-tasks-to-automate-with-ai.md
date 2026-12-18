@@ -73,4 +73,4 @@ On the insurance document-extraction build, the work was structured around docum
 - [Human interaction with Durable Functions](https://learn.microsoft.com/en-us/azure/durable-task/common/durable-task-human-interaction)
 - [Azure Document Intelligence custom models](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/how-to-guides/build-a-custom-model?view=doc-intel-4.0.0)
 
-For an example of a document pipeline, read the [insurance document extraction case study](/work/insurance-document-extraction/) and [book a free intro call](/call/).
+For an example of a document pipeline, read the [insurance document extraction case study](/work/insurance-document-extraction/) and [connect with me](/connect/).

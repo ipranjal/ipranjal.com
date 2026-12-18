@@ -1,0 +1,14 @@
+---
+import { publishedWriting } from '../lib/writing';
+import NoteCard from './NoteCard.astro';
+const notes = (await publishedWriting()).slice(0, 3);
+---
+<section class="section signal-notes" aria-labelledby="latest-notes-title">
+  <header class="signal-section-head note-heading">
+    <div><p class="eyebrow">Field notes</p><h2 id="latest-notes-title">Latest <span>notes.</span></h2></div>
+    <a class="text-link" href="/notes/">All notes <span aria-hidden="true">→</span></a>
+  </header>
+  <div class="signal-note-list">
+    {notes.map(entry => <NoteCard entry={entry} />)}
+  </div>
+</section>

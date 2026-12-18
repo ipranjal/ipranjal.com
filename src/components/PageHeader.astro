@@ -1,0 +1,22 @@
+---
+interface Props {
+  kicker: string;
+  title: string;
+  highlight?: string;
+  intro?: string;
+  id?: string;
+}
+const { kicker, title, highlight, intro, id } = Astro.props;
+---
+<header class="page-heading v5-page-header">
+  <p class="eyebrow">{kicker}</p>
+  <h1 id={id}>{title}{highlight && <> <span>{highlight}</span></>}</h1>
+  {intro && <p class="lead">{intro}</p>}
+  <slot />
+</header>
+<style>
+  .v5-page-header { max-width: none; }
+  .v5-page-header h1 { max-width: 20ch; font: 700 clamp(44px, 6vw, 88px)/1.05 Syne, sans-serif; }
+  .v5-page-header h1 span { color: #a48bff; }
+  .v5-page-header .lead { max-width: 60ch; font-size: 20px; }
+</style>

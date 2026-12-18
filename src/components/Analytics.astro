@@ -35,7 +35,7 @@
       const destination = new URL(link.href, location.href);
       const eventLocation = link.dataset.analyticsLocation || location.pathname;
 
-      if (destination.pathname === '/call/' || (
+      if (destination.pathname === '/connect/' || destination.pathname === '/call/' || (
         destination.hostname === 'cal.com' && destination.pathname === '/ipranjal/intro'
       )) gtag('event', 'call_click', { location: eventLocation });
       if (destination.protocol === 'mailto:') gtag('event', 'email_click', { location: eventLocation });

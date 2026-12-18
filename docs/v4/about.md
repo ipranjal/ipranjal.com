@@ -14,6 +14,7 @@
 - **Years building software:** 13 (since age 15, 2013).
 - **First build:** Gleron+, a social networking site (2013).
 - **Founded first company:** age 19, Corpusvision Technologies, Mar 2018.
+- **Corpusvision:** co-founded Corpusvision Technologies with Vineet Singh Kashyap. The product studio provides business process automation, agentic workflows, application development, and branding and marketing. It has shipped 25+ products, with offices in Mumbai and Sheridan, Wyoming. Website: https://corpusvision.com.
 - **Startup:** Taskflo AI (spelled "Taskflo"). *The trust layer for enterprise AI agents.* Workflows designed in Studio and run as a sealed bundle inside the customer's own cloud (AWS/Azure, Temporal); every action is authorised, checked, executed and attested, with tamper-evident audit records. **Stage:** in development, talking with enterprise teams in regulated industries; no customers yet.
 - **Research framing:** always "AI and Multi-Agent Systems", never "algorithmic game theory".
 - **Voice:** first person, plain, a little personal; no corporate buzzwords.
@@ -28,14 +29,14 @@
 | BakBak | bakbakindia.com | Social | Architecture & AI advisory | Hyperlocal social network (Bedesi Tech, Mumbai). [dates TBC] |
 | CORO (Ordercoro) | ordercoro.com | Foodtech | Built the Flutter mobile app from scratch (hand-coded) | Also designed the platform architecture in 2017 (per earlier notes). [app dates TBC] |
 
-**Also on /work:** uMotif clinical-study pre-enrollment portal (led the portal at PureSoftware) · AI workflow platform for a US insurance brokerage (anonymised; Happiest Minds) · insurance document extraction with Azure Content Understanding (anonymised) · Corpusvision client apps.
+**Also on /work:** uMotif clinical-study pre-enrollment portal (led the portal at PureSoftware) · AI workflow platform for a US insurance brokerage (anonymised; Happiest Minds) · insurance document extraction with Azure Content Understanding (anonymised) · Corpusvision client apps · Metro Home · On Wheels · Scrawler, an open-source PHP framework.
 
 ## Timeline
 | Period | Role | Notes |
 |---|---|---|
 | 2013 – 2015 | First builds, open source & freelance | Gleron+ (2013); Elgg contributions; freelance websites |
 | 2015 – 2018 | Technical Consultant & Freelance Engineer | TGConnect (tech team, architecture, base framework) · Akkado (Jan–May 2018: AWS migration, new team, Iffco Tokio and loyalty apps) · Ordercoro (2017: food-delivery platform architecture) · Whizcrow (2017–18: lead dev/advisor) · Nextus, Ernstaa · created Scrawler (open-source web framework) |
-| Mar 2018 – Jul 2022 | Founder & CTO, Corpusvision Technologies Pvt Ltd (Mumbai) | Founded at 19; apps and platforms for multiple companies |
+| 2018 – present | Founder, Corpusvision Technologies | Co-founded with Vineet Singh Kashyap at age 19; product studio with offices in Mumbai and Sheridan, Wyoming. Title to confirm. |
 | 2021 – Aug 2022 | CTO, Mirakia Solutions Pvt Ltd | In-house e-commerce: catalogue, orders, multi-platform sales |
 | Jul 2022 – Jun 2026 | Systems Architect & Frontend Lead, PureSoftware Ltd | Sr Developer, then contractor. AI features for an enterprise platform; uMotif pre-enrollment portal; Oracle cloud PoCs |
 | Dec 2025 – present | Independent AI Advisor | AI workflows, agents, architecture (TravelBaba, BakBak, …) |

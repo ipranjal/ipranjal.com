@@ -44,8 +44,6 @@ outcomes:
 status: "In development"
 draft: false
 hero:
-  image: ../../assets/work/taskflo/hero.png
-  alt: "Taskflo website on a laptop: \"The trust layer for enterprise AI agents\" with the four-check flow"
-  device: laptop
-  framed: true
+  image: ../../assets/work/taskflo/cover.png
+  alt: "Taskflo Studio workflow canvas and audit log on a laptop and phone, against an indigo background with doodles"
 ---

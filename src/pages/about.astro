@@ -1,32 +1,35 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import '../styles/home.css';
 import Portrait from '../components/Portrait.astro';
-import Timeline from '../components/Timeline.astro';
-import { aboutIntro, site, timeline } from '../data/site';
+import HomeStory from '../components/HomeStory.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { aboutIntro, site } from '../data/site';
 ---
 <Layout title="About Pranjal Pandey" description="Building things since 15: from Gleron+ and Corpusvision to enterprise platforms, Taskflo AI and AI and Multi-Agent Systems research at IIT Jodhpur." markdownHref="/about.md">
   <div class="wrap section-frame">
-    <header class="page-heading">
-      <p class="eyebrow">The person behind the work</p>
-      <h1>Building things since I was 15.</h1>
-    </header>
+    <PageHeader kicker="The person behind the work" title="Founder of Corpusvision." highlight="Creator of Taskflo AI." intro="I built my first social network at 15 and founded a company at 19." />
     <section class="about-intro" aria-label="About Pranjal Pandey">
       <div>
         {aboutIntro.map(paragraph => <p>{paragraph}</p>)}
-        <ul class="chips about-links" aria-label="More about Pranjal">
-          <li><a href={site.linkedin}>LinkedIn</a></li>
-          <li><a href={site.github}>GitHub</a></li>
-          <li><a href={site.scholar}>Google Scholar</a></li>
-          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-        </ul>
       </div>
       <Portrait />
     </section>
-    <section class="section" aria-labelledby="timeline-title">
-      <div class="section-intro">
-        <div><p class="eyebrow">Work and education</p><h2 id="timeline-title">The work, over time.</h2></div>
+    <HomeStory full />
+    <section class="section" aria-labelledby="education-title">
+      <div class="section-intro"><div><p class="eyebrow">IIT Jodhpur</p><h2 id="education-title">Education &amp; research.</h2></div></div>
+      <div class="education-grid">
+        <article class="card"><h3>M.Tech + PhD</h3><p>AI and Multi-Agent Systems, IIT Jodhpur.</p></article>
+        <article class="card"><h3>Research</h3><p>Fair division and allocation among agents.</p><a class="text-link" href="/research/">Four research papers <span aria-hidden="true">→</span></a></article>
       </div>
-      <Timeline entries={timeline} variant="vertical" ariaLabel="Career and education timeline" />
+    </section>
+    <section class="section" aria-labelledby="elsewhere-title">
+      <h2 id="elsewhere-title">Elsewhere.</h2>
+      <ul class="chips about-links" aria-label="Elsewhere">
+        <li><a href={site.linkedin}>LinkedIn</a></li>
+        <li><a href="https://github.com/scrawler-labs">GitHub</a></li>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+      </ul>
     </section>
   </div>
 </Layout>

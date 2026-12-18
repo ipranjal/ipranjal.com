@@ -1,5 +1,6 @@
 ---
 title: "Clinical study pre-enrollment portal"
+cardTitle: "Clinical study portal"
 slug: clinical-study-portal
 oneLiner: "Getting the right participants into clinical studies."
 cardLine: "Pre-screening and enrolling participants for clinical studies."
@@ -13,7 +14,7 @@ stack:
   - "Go"
   - "PHP"
 featured: false
-order: 7
+order: 11
 hasPage: true
 overview: "A pre-enrollment portal for a clinical-study platform. Prospective participants learn about a study and answer pre-screening questions before site review."
 problem: "Studies need the right participants, and finding them by hand is slow."
@@ -35,8 +36,6 @@ whatIDid:
 outcomes: []
 draft: false
 hero:
-  image: ../../assets/work/umotif/hero.png
-  alt: "A clinical-study enrollment dashboard with a step tracker, eligibility checks and a funnel"
-  device: laptop
-  framed: true
+  image: ../../assets/work/clinical-study-portal/cover.png
+  alt: "Illustrative UI for a clinical study pre-enrollment dashboard on a laptop and screening form on a phone against a teal background"
 ---

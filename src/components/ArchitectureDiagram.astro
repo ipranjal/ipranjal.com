@@ -39,14 +39,25 @@ interface Props {
   illustration: string;
   alt: string;
   caption?: string;
+  projectTheme?: boolean;
 }
-const { illustration, alt, caption } = Astro.props;
+const { illustration, alt, caption, projectTheme = false } = Astro.props;
 const diagram = diagrams[illustration];
 if (!diagram) throw new Error(`Unknown architecture illustration: ${illustration}`);
+const sources = import.meta.glob<string>('../illustrations/arch-*.svg', { eager: true, query: '?raw', import: 'default' });
+const source = sources[`../illustrations/${illustration}`];
+if (projectTheme && !source) throw new Error(`Missing architecture source: ${illustration}`);
+const themedSource = projectTheme && source
+  .replace('role="img" aria-labelledby="t d"', 'aria-hidden="true"')
+  .replaceAll('#B6D9FC', '#FFFFFF')
+  .replaceAll('#6E809E', '#FFFFFF')
+  .replaceAll('#8B6CFF', 'var(--diagram-accent, #A48BFF)')
+  .replaceAll('#0A101D', '#0B0D1A')
+  .replaceAll('#0E1526', '#0B0D1A');
 ---
 <figure class="architecture-diagram">
   <div class="architecture-scroll" role="region" aria-label="Scrollable architecture diagram" aria-describedby="architecture-scroll-hint" tabindex="0">
-    <img src={diagram.src} alt={alt} width={diagram.width} height={diagram.height} loading="lazy" decoding="async" />
+    {themedSource ? <div class="architecture-inline" role="img" aria-label={alt} set:html={themedSource} /> : <img src={diagram.src} alt={alt} width={diagram.width} height={diagram.height} loading="lazy" decoding="async" />}
   </div>
   <p class="architecture-scroll-hint" id="architecture-scroll-hint">Scroll horizontally to view the full diagram.</p>
   {caption && <figcaption class="architecture-caption">{caption}</figcaption>}

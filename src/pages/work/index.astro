@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import WorkCard from '../../components/WorkCard.astro';
 import WorkFilter from '../../components/islands/WorkFilter.svelte';
 import { allWork } from '../../lib/work';
@@ -7,15 +8,11 @@ const projects = await allWork();
 ---
 <Layout title="Work | Pranjal Pandey" description="Selected projects across AI, fintech, social, foodtech and healthtech. I'm clear on each one about what I did." markdownHref="/work.md">
   <div class="wrap section-frame">
-    <header class="page-heading">
-      <p class="eyebrow">Selected work</p>
-      <h1>Work</h1>
-      <p class="lead">Selected projects across AI, fintech, social, foodtech and healthtech. I'm clear on each one about what I did.</p>
-    </header>
+    <PageHeader kicker="Selected work" title="Things I've" highlight="built." intro="Selected projects across AI, fintech, social, foodtech and healthtech. I'm clear on each one about what I did." />
     <section class="section" aria-label="Projects by category">
       <WorkFilter client:visible>
         <div class="work-grid">
-          {projects.map(entry => <WorkCard entry={entry} variant="compact" />)}
+          {projects.map((entry, index) => <WorkCard entry={entry} variant={index < 2 ? 'feature' : 'compact'} priority={index === 0} eager={index < 3} />)}
         </div>
       </WorkFilter>
     </section>

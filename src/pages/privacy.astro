@@ -1,9 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
 import { site } from '../data/site';
 ---
 <Layout title="Privacy | Pranjal Pandey" description="How this site handles analytics, booking links and email.">
-  <div class="wrap privacy-page"><header class="page-heading"><p class="eyebrow">Privacy</p><h1>Privacy on this site.</h1></header>
+  <div class="wrap privacy-page"><PageHeader kicker="Privacy" title="Privacy on" highlight="this site." />
     <div class="doc-layout">
       <nav class="doc-toc" aria-label="Privacy sections">
         <a href="#reading-site">Reading this site</a><a href="#tracking">Analytics</a><a href="#tracking-settings">Tracking settings</a><a href="#bookings">Bookings</a><a href="#email">Email</a><a href="#changes">Changes</a>

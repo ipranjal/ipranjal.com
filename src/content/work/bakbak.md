@@ -10,7 +10,7 @@ role: "Architecture & AI advisory"
 url: https://bakbakindia.com
 stack: []
 featured: true
-order: 5
+order: 7
 hasPage: true
 overview: "BakBak is a hyperlocal social app for Indian neighbourhoods. It connects people with their neighbours, local issues and nearby shops within about a kilometre, in eight Indian languages."
 problem: "Neighbourhood life runs on scattered WhatsApp groups that nobody can search."
@@ -37,8 +37,6 @@ outcomes:
     label: "Indian languages"
 draft: false
 hero:
-  image: ../../assets/work/bakbak/hero.png
-  alt: "BakBak on a laptop and a phone: \"Your neighbourhood, finally online\" with the nearby feed"
-  device: laptop
-  framed: true
+  image: ../../assets/work/bakbak/cover.png
+  alt: "BakBak nearby feed, group conversation and chat on three phones against a coral background"
 ---

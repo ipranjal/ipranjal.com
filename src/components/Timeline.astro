@@ -7,20 +7,28 @@ interface TimelineEntry {
 }
 interface Props {
   entries: TimelineEntry[];
-  variant?: 'horizontal' | 'vertical';
   ariaLabel?: string;
 }
-const { entries, variant = 'vertical', ariaLabel = 'Timeline' } = Astro.props;
+const { entries, ariaLabel = 'Timeline' } = Astro.props;
 ---
-<ol class:list={['timeline-v4', `timeline-v4-${variant}`]} aria-label={ariaLabel}>
+<ol aria-label={ariaLabel}>
   {entries.map(entry => (
     <li>
       <time class="mono">{entry.date}</time>
-      <div class="timeline-v4-entry">
+      <div>
         <h3>{entry.role}</h3>
-        <p class="timeline-v4-organisation">{entry.organisation}</p>
-        {entry.detail && <p class="timeline-v4-detail">{entry.detail}</p>}
+        <p class="organisation">{entry.organisation}</p>
+        {entry.detail && <p class="detail">{entry.detail}</p>}
       </div>
     </li>
   ))}
 </ol>
+<style>
+  ol { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+  li { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: var(--s8); padding-block: var(--s8); border-bottom: 1px solid var(--rule); }
+  time { color: var(--link); }
+  h3 { font: 700 1.5rem/1.2 Syne, sans-serif; }
+  .organisation, .detail { color: var(--muted); margin-top: var(--s3); }
+  .detail { max-width: 60ch; }
+  @media (max-width: 700px) { li { grid-template-columns: 1fr; gap: var(--s3); } }
+</style>

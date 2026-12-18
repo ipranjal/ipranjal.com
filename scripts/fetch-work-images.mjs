@@ -1,26 +1,46 @@
-// Downloads the Higgsfield-generated showcase images into src/assets/work/<slug>/hero.png
-// Run once on your machine: node scripts/fetch-work-images.mjs
 import { mkdir, writeFile } from 'node:fs/promises';
+import { chromium } from 'playwright';
+import sharp from 'sharp';
 
 const base = 'https://d8j0ntlcm91z4.cloudfront.net/user_3IBcqhZ6vyuJuM1RRt1XwgPlpMX/';
 const images = {
-  taskflo: 'hf_20261213_171248_aeb36925-0cb4-4571-97ca-9862ddd6e99e.png',
-  travelbaba: 'hf_20261213_171247_78ad82e9-c4fb-4400-aa25-ac42334f62ff.png',
-  ordercoro: 'hf_20261213_171245_fc6f4064-d82b-4840-b703-be3faf4e11db.png',
-  bakbak: 'hf_20261213_171244_28f6b77b-5d25-473b-8364-4231296d213a.png',
-  "2xcrypto": 'hf_20261213_171247_0031603e-3399-48f8-9e1a-2258f05d8e2f.png',
-  umotif: 'hf_20261213_171244_1a26a85d-3f2d-4da5-869d-ae63ea20ef6e.png',
-  "insurance-ai-workflows": 'hf_20261213_171243_e3570dfe-2c32-4045-9ecd-0cc5bb1cb939.png',
-  "insurance-document-extraction": 'hf_20261213_171245_a726d41f-26bc-4885-b292-77e31f446bdf.png',
-  corpusvision: 'hf_20261213_171616_08f3c280-c747-41b9-9662-a8e2c30c3f16.png',
+  taskflo: 'hf_20261214_185022_0d44032c-482a-4f3f-9a9a-6ae959a4b13a.png',
+  'insurance-document-extraction': 'hf_20261214_185149_361b792a-e9b2-4e27-bdad-bd329368f799.png',
+  travelbaba: 'hf_20261214_185149_b421e743-9c81-4d93-93a6-b6e7cd53b1d1.png',
+  '2xcrypto': 'hf_20261214_185148_71035d17-b8a1-4151-8e31-688caf7b04c1.png',
+  bakbak: 'hf_20261214_185148_a41556dc-5881-48ef-a924-b6f4bd04289f.png',
+  ordercoro: 'hf_20261214_185147_29f9703d-5033-4e5a-9f8c-317cee061469.png',
+  'clinical-study-portal': 'hf_20261214_185147_24b99a15-04a1-4bc8-853a-b8a09ce86847.png',
+  'insurance-ai-workflows': 'hf_20261214_185148_d7891922-4b56-4d48-a078-278d3eeec116.png',
+  'metro-home': 'hf_20261214_185222_15c69147-35a4-4991-b984-4e25f2cd4908.png',
+  'on-wheels': 'hf_20261214_185022_ab54422c-5241-4197-b59d-6f75cd9bf328.png',
+  scrawler: 'hf_20261214_185221_f77a1cf9-177b-4428-85c5-00f473607b6c.png',
 };
 
-for (const [slug, file] of Object.entries(images)) {
-  const res = await fetch(base + file);
-  if (!res.ok) throw new Error(`${slug}: HTTP ${res.status}`);
-  const dir = new URL(`../src/assets/work/${slug}/`, import.meta.url);
-  await mkdir(dir, { recursive: true });
-  const buf = Buffer.from(await res.arrayBuffer());
-  await writeFile(new URL('hero.png', dir), buf);
-  console.log(`✓ ${slug}/hero.png (${Math.round(buf.length / 1024)} KB)`);
+const browser = await chromium.launch();
+try {
+  const page = await browser.newPage();
+  const downloads = [];
+  for (const [slug, filename] of Object.entries(images)) {
+    const response = await page.request.get(base + filename);
+    if (!response.ok()) throw new Error(`${slug}: HTTP ${response.status()}`);
+    const body = await response.body();
+    const metadata = await sharp(body).metadata();
+    if (metadata.format !== 'png' || metadata.width !== 2688 || metadata.height !== 1520) {
+      throw new Error(`${slug}: expected a 2688x1520 PNG`);
+    }
+    downloads.push({ path: new URL(`../src/assets/work/${slug}/cover.png`, import.meta.url), body });
+  }
+  const doodles = await page.request.get(base + 'hf_20261214_185331_2e53751f-10e2-4208-a3e7-a29b15bc1578.svg');
+  if (!doodles.ok()) throw new Error(`doodles: HTTP ${doodles.status()}`);
+  const svg = await doodles.text();
+  if (!svg.includes('<svg')) throw new Error('doodles: response is not SVG');
+  downloads.push({ path: new URL('../src/assets/doodles/doodles.svg', import.meta.url), body: svg });
+  for (const { path, body } of downloads) {
+    await mkdir(new URL('.', path), { recursive: true });
+    await writeFile(path, body);
+    console.log(path.pathname);
+  }
+} finally {
+  await browser.close();
 }

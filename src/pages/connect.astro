@@ -1,0 +1,13 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ConnectForm from '../components/ConnectForm.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+<Layout title="Connect with me | Pranjal Pandey" description="Connect with Pranjal Pandey about what you're building." showCta={false}>
+  <div class="wrap section-frame">
+    <PageHeader kicker="Connect" title="Connect" highlight="with me." intro="Tell me what you're working on." id="connect-title" />
+    <section class="section" aria-labelledby="connect-title">
+      <ConnectForm />
+    </section>
+  </div>
+</Layout>

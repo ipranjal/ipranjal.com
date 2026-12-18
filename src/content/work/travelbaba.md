@@ -10,7 +10,7 @@ role: "AI consultant & workflow developer"
 url: https://travelbaba.ai
 stack: []
 featured: true
-order: 3
+order: 5
 hasPage: true
 overview: "TravelBaba is an AI platform for small travel agents in India. A travel agent describes what a client wants and gets a day-by-day itinerary and a quotation to review, edit and share."
 problem: "Small travel agents lose hours building every itinerary and quotation by hand."
@@ -32,8 +32,6 @@ whatIDid:
 outcomes: []
 draft: false
 hero:
-  image: ../../assets/work/travelbaba/hero.png
-  alt: "TravelBaba on a laptop: AI platform for travel agents with itinerary previews"
-  device: laptop
-  framed: true
+  image: ../../assets/work/travelbaba/cover.png
+  alt: "TravelBaba itinerary and route map on a laptop, with itinerary creation on a phone against a blue background"
 ---

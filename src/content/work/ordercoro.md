@@ -1,5 +1,6 @@
 ---
 title: "CORO (Ordercoro)"
+cardTitle: "CORO"
 oneLiner: "Order chai to your desk. Zero commission for the caf\u00e9."
 cardLine: "Zero-commission hyperlocal ordering for tea, coffee and quick meals."
 category: Foodtech
@@ -11,7 +12,7 @@ url: https://ordercoro.com
 stack:
   - "Flutter"
 featured: true
-order: 6
+order: 8
 hasPage: true
 overview: "CORO is a zero-commission ordering platform for tea, coffee and quick meals from nearby caf\u00e9s. It started at a business park in suburban Mumbai and opened to merchants across India in February 2023."
 problem: "Delivery apps' commissions are too high for small caf\u00e9s and tea stalls."
@@ -38,8 +39,6 @@ outcomes:
     label: "Opened India-wide"
 draft: false
 hero:
-  image: ../../assets/work/ordercoro/hero.png
-  alt: "CORO website on a laptop showing the ordering app on three phones"
-  device: laptop
-  framed: true
+  image: ../../assets/work/ordercoro/cover.png
+  alt: "CORO customer, shop, delivery and supplier app screens on four phones against an orange background"
 ---

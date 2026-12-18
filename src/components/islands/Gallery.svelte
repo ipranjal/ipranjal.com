@@ -6,6 +6,8 @@
     CarouselIndicator,
     CarouselIndicatorGroup,
     CarouselItem,
+    CarouselNext,
+    CarouselPrevious,
     CarouselViewport,
   } from '@ui-sdk/svelte/carousel';
   import { ensureAgent } from '../../lib/agent';
@@ -13,7 +15,6 @@
   interface GalleryImage {
     src: string;
     alt: string;
-    device: 'laptop' | 'phone';
     width?: number;
     height?: number;
   }
@@ -36,27 +37,19 @@
         <CarouselContent>
           {#each images as image, index (index)}
             <CarouselItem>
-              <figure class={`device-frame device-frame-${image.device}`}>
-                <div class="device-shell">
-                  <div class="device-screen">
-                    <img
-                      src={image.src}
-                      alt={image.alt}
-                      width={image.width}
-                      height={image.height}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                </div>
-                {#if image.device === 'laptop'}
-                  <span class="device-base" aria-hidden="true"></span>
-                {/if}
-              </figure>
+              <figure><img
+                src={image.src}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+                loading="lazy"
+                decoding="async"
+              /><figcaption>{image.alt}</figcaption></figure>
             </CarouselItem>
           {/each}
         </CarouselContent>
       </CarouselViewport>
+      <div class="gallery-arrows"><CarouselPrevious aria-label="Previous image">←</CarouselPrevious><CarouselNext aria-label="Next image">→</CarouselNext></div>
       <CarouselIndicatorGroup aria-label="Choose a gallery image">
         {#each images as image, index (index)}
           <CarouselIndicator page={index + 1} aria-label={image.alt} />
@@ -85,6 +78,10 @@
     min-width: 0;
     scroll-snap-align: start;
   }
+  .project-gallery img { width: 100%; max-height: 650px; object-fit: contain; }
+  .project-gallery figcaption { margin-top: 12px; color: var(--muted); }
+  .gallery-arrows { display: flex; justify-content: flex-end; gap: 8px; }
+  .gallery-arrows :global(button) { min-width: 44px; min-height: 44px; border: 1px solid var(--stroke-2); border-radius: 50%; background: var(--surface); color: var(--text); }
 
   .project-gallery :global([data-slot='carousel-indicator-group']) {
     display: flex;

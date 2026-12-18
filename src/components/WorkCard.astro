@@ -1,45 +1,37 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import DeviceFrame from './DeviceFrame.astro';
-import Chips from './Chips.astro';
+import { Picture } from 'astro:assets';
 
 interface Props {
   entry: CollectionEntry<'work'>;
-  variant?: 'large' | 'compact';
-  reverse?: boolean;
+  variant?: 'feature' | 'compact';
   priority?: boolean;
+  eager?: boolean;
 }
-const { entry, variant = 'compact', reverse = false, priority = false } = Astro.props;
+const { entry, variant = 'compact', priority = false, eager = false } = Astro.props;
 const project = entry.data;
 const href = `/work/${project.slug ?? entry.id}/`;
 const hero = project.hero;
 if (!hero) throw new Error(`Missing hero image for work card: ${project.title}`);
+const sizes = variant === 'feature'
+  ? '(min-width: 1024px) 60vw, 100vw'
+  : '(min-width: 700px) 50vw, 100vw';
 ---
 <article
-  class:list={['work-card', `work-card-${variant}`, { 'work-card-reverse': reverse }]}
+  class:list={['work-card', `work-card-${variant}`]}
   data-work-card
   data-category={project.category}
   data-featured={project.featured ? 'true' : 'false'}
+  data-project={entry.id}
 >
-  <DeviceFrame
-    image={hero.image}
-    alt={hero.alt}
-    device={hero.device}
-    framed={hero.framed}
-    loading={priority ? 'eager' : 'lazy'}
-    fetchpriority={priority ? 'high' : undefined}
-  />
+  <div class="work-card-media">
+    <Picture src={hero.image} alt={hero.alt} class="work-card-image" widths={[480, 768, 1080, 1600, 2200]} sizes={sizes} formats={['avif', 'webp']} fallbackFormat="webp" loading={eager ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} />
+  </div>
   <div class="work-card-copy">
-    <div class="work-card-heading">
-      {project.hasPage
-        ? <h3><a href={href}>{project.title}</a></h3>
-        : <h3>{project.title}</h3>}
-      <p>{project.cardLine ?? project.oneLiner}</p>
-    </div>
-    <div class="work-card-meta">
-      <Chips items={[project.category]} ariaLabel={`${project.title} category`} />
-      <span class="role-chip">{project.role}</span>
-    </div>
-    {project.hasPage && <a class="text-link work-card-link" href={href} aria-label={`Read the ${project.title} case study`}>Read case study <span aria-hidden="true">&#8594;</span></a>}
+    <p class="work-card-category">{project.category}</p>
+    <h3 class="work-card-title">{project.hasPage ? <a href={href}>{project.cardTitle ?? project.title}</a> : (project.cardTitle ?? project.title)}</h3>
+    <p class="work-card-description">{project.cardLine ?? project.oneLiner}</p>
+    <div class="work-card-meta">{project.role && <span class="role-chip">{project.role}</span>}</div>
+    {project.hasPage && <a class="text-link work-card-link" href={href} aria-label={`Read case study: ${project.title}`}>Read case study <span aria-hidden="true">&#8594;</span></a>}
   </div>
 </article>

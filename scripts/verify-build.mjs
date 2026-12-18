@@ -8,6 +8,7 @@ const origin = 'https://ipranjal.com';
 const workSlugs = [
   'taskflo', 'travelbaba', '2xcrypto', 'bakbak', 'ordercoro',
   'clinical-study-portal', 'insurance-ai-workflows', 'insurance-document-extraction', 'corpusvision',
+  'metro-home', 'on-wheels', 'scrawler',
 ];
 const noteSlugs = ['optimising-token-usage', 'which-tasks-to-automate-with-ai', 'why-ai-pilots-fail'];
 const markdownPaths = new Set([
@@ -26,6 +27,11 @@ export function localTarget(value, page, siteOrigin = origin) {
   const url = new URL(value.replaceAll('&amp;', '&'), new URL(page, siteOrigin));
   if (url.origin !== siteOrigin) return null;
   return { path: decodeURIComponent(url.pathname), hash: decodeURIComponent(url.hash.slice(1)) };
+}
+
+export function internalHrefHasTrailingSlash(value, page) {
+  const target = localTarget(value, page);
+  return !target || target.path.endsWith('/') || Boolean(extname(target.path));
 }
 
 export function featuredProjectHasHero(source) {
@@ -63,6 +69,11 @@ function outputPath(pathname) {
 
 export async function verifyBuild(directory = 'dist') {
   const root = resolve(directory);
+  for (const entry of await readdir('src/assets/work', { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const files = await readdir(resolve('src/assets/work', entry.name));
+    assert(!files.includes('hero.png'), `Stale work image path: src/assets/work/${entry.name}/hero.png`);
+  }
   const workSourceDirectory = resolve('src/content/work');
   for (const name of await readdir(workSourceDirectory)) {
     if (!name.endsWith('.md')) continue;
@@ -129,6 +140,10 @@ export async function verifyBuild(directory = 'dist') {
 
     for (const jsonLd of source.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)) {
       assert.doesNotThrow(() => JSON.parse(jsonLd[1]), `Invalid JSON-LD: ${path}`);
+    }
+
+    for (const [, href] of source.matchAll(/\bhref="([^"]+)"/g)) {
+      assert(internalHrefHasTrailingSlash(href, `/${path.replace(/index\.html$/, '')}`), `Internal href missing trailing slash in ${path}: ${href}`);
     }
 
     for (const [, value] of source.matchAll(/\b(?:href|src|action)="([^"]+)"/g)) {

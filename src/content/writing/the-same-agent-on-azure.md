@@ -86,4 +86,4 @@ Before implementation, pin the API and SDK version, confirm current product name
 - [Private Link for Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/private-link-security)
 - [Amazon Bedrock VPC endpoints](https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html)
 
-For the product approach behind this pattern, see the [Taskflo AI case study](/work/taskflo/) and [book a free intro call](/call/).
+For the product approach behind this pattern, see the [Taskflo AI case study](/work/taskflo/) and [connect with me](/connect/).

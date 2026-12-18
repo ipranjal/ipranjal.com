@@ -1,0 +1,13 @@
+---
+import { doors } from '../data/site';
+---
+<section class="signal-doors band" aria-labelledby="doors-title">
+  <h2 id="doors-title">What brings you here?</h2>
+  <div class="signal-door-grid" data-stagger>
+    {doors.map((door, index) => <a href={door.href} class:list={['signal-door', { 'signal-door-violet': index === 0 }]}>
+      <h3>{door.title}</h3>
+      <p>{door.description}</p>
+      <span aria-hidden="true">→</span>
+    </a>)}
+  </div>
+</section>

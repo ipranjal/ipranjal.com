@@ -1,11 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
-import { featuredProjectHasHero, localTarget, verifyBuild } from '../scripts/verify-build.mjs';
+import { access, readFile, readdir } from 'node:fs/promises';
+import { featuredProjectHasHero, internalHrefHasTrailingSlash, localTarget, verifyBuild } from '../scripts/verify-build.mjs';
 
 const workSlugs = [
   'taskflo', 'travelbaba', '2xcrypto', 'bakbak', 'ordercoro',
   'clinical-study-portal', 'insurance-ai-workflows', 'insurance-document-extraction', 'corpusvision',
+  'metro-home', 'on-wheels', 'scrawler',
 ];
 const noteSlugs = ['optimising-token-usage', 'which-tasks-to-automate-with-ai', 'why-ai-pilots-fail'];
 const draftNoteSlugs = [
@@ -18,6 +19,26 @@ const draftNoteSlugs = [
 async function output(path) {
   return readFile(`dist/${path}`, 'utf8');
 }
+
+test('build excludes removed legacy assets and Syne 800', async () => {
+  await assert.rejects(access('dist/motion.js'));
+  const files = await readdir('dist', { recursive: true });
+  const removed = [
+    'motion.js', 'home.ts', 'reveal.ts', 'DeviceFrame.astro', 'Illustration.astro',
+    'Method.astro', 'TaskfloShowcase.astro', 'inline-svg.ts',
+    'choose-business.svg', 'cta-flow.svg', 'hero.svg', 'research.svg', 'taskflo.svg',
+    'method-build.svg', 'method-decide.svg',
+    'method-diagnose.svg', 'problem-habit.svg', 'problem-ideas.svg',
+    'problem-permissions.svg', 'taskflo-flow.svg',
+  ];
+  assert(!files.some(file => /syne-latin-800/i.test(file)));
+  assert(!files.some(file => removed.some(name => file.endsWith(name))));
+  for (const file of files.filter(file => /\.(?:html|css|js)$/.test(file))) {
+    const source = await output(file);
+    for (const name of removed) assert(!source.includes(name), `${file} references removed ${name}`);
+    assert(!/syne-latin-800/i.test(source), `${file} references Syne 800`);
+  }
+});
 
 function visibleText(source) {
   return source
@@ -50,6 +71,14 @@ test('local URL resolver handles relative links, fragments, entities and externa
   assert.equal(localTarget('mailto:hello@ipranjal.com', '/'), null);
 });
 
+test('internal page hrefs require trailing slashes while files and external URLs do not', () => {
+  assert.equal(internalHrefHasTrailingSlash('/work', '/'), false);
+  assert.equal(internalHrefHasTrailingSlash('/work/taskflo?ref=home', '/'), false);
+  assert.equal(internalHrefHasTrailingSlash('/work/taskflo/#details', '/'), true);
+  assert.equal(internalHrefHasTrailingSlash('/work.md', '/'), true);
+  assert.equal(internalHrefHasTrailingSlash('https://example.com/work', '/'), true);
+});
+
 test('build verifier requires hero frontmatter for featured projects', () => {
   assert.equal(featuredProjectHasHero('---\nfeatured: true\n---\n'), false);
   assert.equal(featuredProjectHasHero('---\nfeatured: true\nhero:\n---\n'), false);
@@ -59,20 +88,40 @@ test('build verifier requires hero frontmatter for featured projects', () => {
   assert.equal(featuredProjectHasHero('---\nfeatured: false\n---\n'), true);
 });
 
-test('every work project declares a framed hero with the approved alt text', async () => {
-  const guide = await readFile('docs/v4/IMAGES.md', 'utf8');
+test('new projects appear in order without unconfirmed roles or years', async () => {
+  const index = await output('work/index.html');
+  const expected = [
+    'Taskflo AI', 'Corpusvision Technologies', 'Insurance document AI',
+    'Insurance AI workflows', 'TravelBaba', '2xCrypto',
+    'BakBak', 'CORO', 'Metro Home', 'On Wheels',
+    'Clinical study portal', 'Scrawler',
+  ];
+  const cards = [...index.matchAll(/<article\b[^>]*data-work-card[\s\S]*?<\/article>/g)].map(([card]) => visibleText(card));
+  assert.equal(cards.length, expected.length);
+  expected.forEach((title, index) => assert(cards[index].includes(title), `Unexpected project at ${index + 1}`));
+  for (const slug of ['metro-home', 'on-wheels']) {
+    const markdown = await output(`work/${slug}.md`);
+    assert(!markdown.includes('**Role:**'));
+    assert(!markdown.includes('**Years:**'));
+    assert.match(markdown, /https:\/\/www\.youtube\.com\/shorts\//);
+  }
+});
+
+test('every work project declares a maker shot with the approved alt text', async () => {
+  const guide = await readFile('docs/v5/IMAGES.md', 'utf8');
   const approvedAlts = new Map([...guide.matchAll(/^\| `([^`]+)` \| [^|]+ \| [^|]+ \| (.+) \|$/gm)]
     .map(([, slug, alt]) => [slug, alt]));
   const names = [
     'taskflo', 'travelbaba', '2xcrypto', 'bakbak', 'ordercoro',
     'clinical-study-portal', 'insurance-ai-workflows', 'insurance-document-extraction', 'corpusvision',
+    'metro-home', 'on-wheels', 'scrawler',
   ];
   for (const name of names) {
     const source = await readFile(`src/content/work/${name}.md`, 'utf8');
-    assert.match(source, /hero:\s*\n\s+image: \.\.\/\.\.\/assets\/work\/[^/]+\/hero\.png/);
-    assert.match(source, /framed: true/);
+    assert.match(source, /hero:\s*\n\s+image: \.\.\/\.\.\/assets\/work\/[^/]+\/cover\.png/);
+    assert.doesNotMatch(source, /^\s+(?:framed|device):/m);
     const heroBlock = source.match(/^hero:\s*\n((?:\s+.*\n)*)/m)?.[1] ?? '';
-    const imageSlug = heroBlock.match(/image: \.\.\/\.\.\/assets\/work\/([^/]+)\/hero\.png/)?.[1];
+    const imageSlug = heroBlock.match(/image: \.\.\/\.\.\/assets\/work\/([^/]+)\/cover\.png/)?.[1];
     const alt = heroBlock.match(/^\s+alt: "(.*)"$/m)?.[1]?.replace(/\\"/g, '"');
     assert(imageSlug && approvedAlts.has(imageSlug), `Missing approved alt text in IMAGES.md: ${name}`);
     assert.equal(alt, approvedAlts.get(imageSlug), `Hero alt differs from IMAGES.md: ${name}`);
@@ -81,8 +130,8 @@ test('every work project declares a framed hero with the approved alt text', asy
 
 test('all case studies have complete sections and captions, while new notes stay review-only', async () => {
   const workIndex = await output('work/index.html');
-  assert.equal((workIndex.match(/work-card-large/g) ?? []).length, 0);
-  assert.equal((workIndex.match(/work-card-compact/g) ?? []).length, workSlugs.length);
+  assert.equal((workIndex.match(/work-card-feature/g) ?? []).length, 2);
+  assert.equal((workIndex.match(/work-card-compact/g) ?? []).length, workSlugs.length - 2);
 
   const home = await output('index.html');
   assert.equal((home.match(/data-writing-card/g) ?? []).length, 3);
@@ -90,15 +139,19 @@ test('all case studies have complete sections and captions, while new notes stay
   assert.equal(homeCards.length, 6);
   for (const [index, card] of homeCards.entries()) {
     assert.equal(card.includes('fetchpriority="high"'), index === 0, `Unexpected priority image on home card ${index + 1}`);
-    assert.equal(card.includes('loading="eager"'), index === 0, `Unexpected eager image on home card ${index + 1}`);
+    assert.equal(card.includes('loading="eager"'), index < 3, `Unexpected eager image on home card ${index + 1}`);
   }
 
   for (const slug of workSlugs) {
     const html = await output(`work/${slug}/index.html`);
-    for (const marker of ['overview-title', 'features-title', 'architecture-title', 'work-done-title', 'next-project-title']) {
+    const markers = ['overview-title', 'work-done-title', 'next-project-title'];
+    if (!['metro-home', 'on-wheels', 'scrawler'].includes(slug)) markers.push('features-title', 'architecture-title');
+    for (const marker of markers) {
       assert(html.includes(`id="${marker}"`), `Missing ${marker} in ${slug}`);
     }
-    assert.match(html, /<figcaption class="architecture-caption">[^<]+<\/figcaption>/, `Missing diagram caption in ${slug}`);
+    if (!['metro-home', 'on-wheels', 'scrawler'].includes(slug)) {
+      assert.match(html, /<figcaption class="architecture-caption">[^<]+<\/figcaption>/, `Missing diagram caption in ${slug}`);
+    }
   }
   assert(!(await output('work/2xcrypto/index.html')).includes('https://2xcrypto.com'));
 
@@ -188,21 +241,34 @@ test('core navigation, calls to action and Markdown alternates are present', asy
     ...workSlugs.map(slug => `work/${slug}/index.html`),
     ...noteSlugs.map(slug => `notes/${slug}/index.html`),
   ]) assert((await output(path)).includes('type="text/markdown"'), `Missing Markdown alternate: ${path}`);
-  assert((await output('index.html')).includes('Book a free intro call'));
-  assert((await output('call/index.html')).includes('https://cal.com/ipranjal/intro'));
+  assert((await output('index.html')).includes('Connect with me'));
+  assert((await output('call/index.html')).includes('0;url=/connect/'));
+  assert((await output('connect/index.html')).includes('https://cal.com/ipranjal/intro'));
+});
+
+test('contact labels and destinations are consistent across generated pages', async () => {
+  const files = await readdir('dist', { recursive: true });
+  for (const file of files.filter(file => file.endsWith('.html'))) {
+    const html = await output(file);
+    assert(!/book a free intro call/i.test(html), `Old contact label in ${file}`);
+    for (const [, href] of html.matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>\s*Connect with me\b/gi)) {
+      assert(['/connect/', '#connect'].includes(href), `${file} links Connect with me to ${href}`);
+    }
+  }
 });
 
 test('home, case studies, Work with me and About stay within copy budgets', async () => {
   let home = await output('index.html');
   home = home.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
   home = home
-    .replace(/<article\b[^>]*class="[^"]*work-card[^"]*"[^>]*>[\s\S]*?<\/article>/g, ' ')
+    .replace(/<article\b[^>]*class="[^"]*(?:work-card|company-card)[^"]*"[^>]*>[\s\S]*?<\/article>/g, ' ')
+    .replace(/<a\b[^>]*class="[^"]*signal-door(?:\s|")[^>]*>[\s\S]*?<\/a>/g, ' ')
     .replace(/<section\b[^>]*class="[^"]*global-cta[^"]*"[\s\S]*?<\/section>/g, ' ');
   assert(paragraphWordCount(home) <= 150, `Home prose exceeds 150 words: ${paragraphWordCount(home)}`);
 
   for (const slug of workSlugs) {
     const html = await output(`work/${slug}/index.html`);
-    const article = html.match(/<article class="wrap section-frame case-study">([\s\S]*?)<\/article>/)?.[1] ?? '';
+    const article = html.match(/<article class="wrap section-frame case-study"[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? '';
     assert(article, `Missing case study article: ${slug}`);
     assert(wordCount(article) <= 520, `${slug} copy exceeds 520 words: ${wordCount(article)}`);
   }
